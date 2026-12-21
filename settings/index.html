@@ -210,7 +210,7 @@
         }
 
         out.textContent = [
-          `Homey ID: ${res.homeyId}`,
+          `${Homey.__('settings.label_homey_id')}: ${res.homeyId}`,
           '',
           res.webhookUrl,
           res.webhookKnown ? '' : Homey.__('settings.identity_no_webhook')
@@ -289,12 +289,12 @@
           .join('\n');
 
         const lines = [
-          `${res.withings.ok ? '✓' : '✗'} Withings: ${res.withings.message}`,
-          `${res.webhook.ok ? '✓' : '✗'} Webhook: ${res.webhook.message}`,
+          `${res.withings.ok ? '✓' : '✗'} ${Homey.__('settings.label_withings')}: ${res.withings.message}`,
+          `${res.webhook.ok ? '✓' : '✗'} ${Homey.__('settings.label_webhook')}: ${res.webhook.message}`,
           '',
           `${Homey.__('settings.client_id')}: ${res.clientId || '?'}`,
           `${Homey.__('settings.source')}: ${source}`,
-          `Homey ID: ${res.homeyId || '?'}`,
+          `${Homey.__('settings.label_homey_id')}: ${res.homeyId || '?'}`,
           '',
           Homey.__('settings.env_probe'),
           probe

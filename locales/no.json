@@ -68,7 +68,10 @@
     "profiles_no_devices": "ingen. Denne innloggingen ser ingen enheter i det hele tatt; matten ligger på en profil Withings ikke viser deg.",
     "profiles_nights": "Scorede netter, siste 30 dager",
     "profiles_weight": "Siste veiing",
-    "profiles_error": "Fikk ikke spurt Withings"
+    "profiles_error": "Fikk ikke spurt Withings",
+    "label_homey_id": "Homey-ID",
+    "label_withings": "Withings",
+    "label_webhook": "Webhook"
   },
   "error": {
     "reauthorize": "Tilkoblingen til Withings må godkjennes på nytt. Fjern enheten og legg den til igjen.",

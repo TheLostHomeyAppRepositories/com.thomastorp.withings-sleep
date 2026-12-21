@@ -8,11 +8,33 @@
   ],
   "name": {
     "en": "Withings Sleep",
-    "no": "Withings Sleep"
+    "no": "Withings Sleep",
+    "nl": "Withings Sleep",
+    "de": "Withings Sleep",
+    "fr": "Withings Sleep",
+    "it": "Withings Sleep",
+    "sv": "Withings Sleep",
+    "es": "Withings Sleep",
+    "da": "Withings Sleep",
+    "ru": "Withings Sleep",
+    "pl": "Withings Sleep",
+    "ko": "Withings Sleep",
+    "ar": "Withings Sleep"
   },
   "description": {
     "en": "Let your home react when you get into bed and when you get up.",
-    "no": "La hjemmet reagere når du legger deg og når du står opp."
+    "no": "La hjemmet reagere når du legger deg og når du står opp.",
+    "nl": "Laat je huis reageren wanneer je in bed stapt en wanneer je opstaat.",
+    "de": "Lass dein Zuhause reagieren, wenn du ins Bett gehst und wenn du aufstehst.",
+    "fr": "Faites réagir votre maison quand vous vous couchez et quand vous vous levez.",
+    "it": "Fai reagire la tua casa quando vai a letto e quando ti alzi.",
+    "sv": "Låt ditt hem reagera när du lägger dig och när du går upp.",
+    "es": "Haz que tu casa reaccione cuando te acuestas y cuando te levantas.",
+    "da": "Lad dit hjem reagere, når du går i seng, og når du står op.",
+    "ru": "Пусть дом реагирует, когда вы ложитесь в постель и встаёте.",
+    "pl": "Spraw, by twój dom reagował, gdy kładziesz się do łóżka i gdy z niego wstajesz.",
+    "ko": "침대에 눕거나 일어날 때 집이 반응하게 해 보세요.",
+    "ar": "دع منزلك يتفاعل عندما تخلد إلى السرير وعندما تنهض منه."
   },
   "category": [
     "security"
@@ -36,6 +58,105 @@
       "tilstedeværelse",
       "sengesensor",
       "søvnmåling"
+    ],
+    "nl": [
+      "withings",
+      "slaap",
+      "sleep analyzer",
+      "bed",
+      "aanwezigheid",
+      "bedsensor",
+      "slaaptracking"
+    ],
+    "de": [
+      "withings",
+      "schlaf",
+      "sleep analyzer",
+      "bett",
+      "anwesenheit",
+      "bettsensor",
+      "schlafüberwachung"
+    ],
+    "fr": [
+      "withings",
+      "sommeil",
+      "sleep analyzer",
+      "lit",
+      "présence",
+      "capteur de lit",
+      "suivi du sommeil"
+    ],
+    "it": [
+      "withings",
+      "sonno",
+      "sleep analyzer",
+      "letto",
+      "presenza",
+      "sensore del letto",
+      "monitoraggio del sonno"
+    ],
+    "sv": [
+      "withings",
+      "sömn",
+      "sleep analyzer",
+      "säng",
+      "närvaro",
+      "sängsensor",
+      "sömnspårning"
+    ],
+    "es": [
+      "withings",
+      "sueño",
+      "sleep analyzer",
+      "cama",
+      "presencia",
+      "sensor de cama",
+      "seguimiento del sueño"
+    ],
+    "da": [
+      "withings",
+      "søvn",
+      "sleep analyzer",
+      "seng",
+      "tilstedeværelse",
+      "sengesensor",
+      "søvnmåling"
+    ],
+    "ru": [
+      "withings",
+      "сон",
+      "sleep analyzer",
+      "кровать",
+      "присутствие",
+      "датчик кровати",
+      "трекер сна"
+    ],
+    "pl": [
+      "withings",
+      "sen",
+      "sleep analyzer",
+      "łóżko",
+      "obecność",
+      "czujnik łóżka",
+      "monitorowanie snu"
+    ],
+    "ko": [
+      "withings",
+      "수면",
+      "sleep analyzer",
+      "침대",
+      "재실",
+      "침대 센서",
+      "수면 추적"
+    ],
+    "ar": [
+      "withings",
+      "نوم",
+      "sleep analyzer",
+      "سرير",
+      "تواجد",
+      "حساس السرير",
+      "تتبع النوم"
     ]
   },
   "permissions": [],
@@ -55,21 +176,21 @@
   },
   "author": {
     "name": "Thomas Torp",
-    "email": "torp93@users.noreply.github.com"
+    "email": "thotorp@users.noreply.github.com"
   },
   "contributors": {
     "developers": [
       {
         "name": "Thomas Torp",
-        "email": "torp93@users.noreply.github.com"
+        "email": "thotorp@users.noreply.github.com"
       }
     ]
   },
-  "source": "https://github.com/torp93/homey-withings-sleep",
-  "homepage": "https://github.com/torp93/homey-withings-sleep",
-  "support": "https://github.com/torp93/homey-withings-sleep/issues",
+  "source": "https://github.com/thotorp/homey-withings-sleep",
+  "homepage": "https://github.com/thotorp/homey-withings-sleep",
+  "support": "https://github.com/thotorp/homey-withings-sleep/issues",
   "bugs": {
-    "url": "https://github.com/torp93/homey-withings-sleep/issues"
+    "url": "https://github.com/thotorp/homey-withings-sleep/issues"
   },
   "images": {
     "small": "/assets/images/small.png",
@@ -81,7 +202,18 @@
       "type": "boolean",
       "title": {
         "en": "In bed",
-        "no": "I sengen"
+        "no": "I sengen",
+        "nl": "In bed",
+        "de": "Im Bett",
+        "fr": "Au lit",
+        "it": "A letto",
+        "sv": "I sängen",
+        "es": "En la cama",
+        "da": "I seng",
+        "ru": "В постели",
+        "pl": "W łóżku",
+        "ko": "침대에 있음",
+        "ar": "في السرير"
       },
       "getable": true,
       "setable": false,
@@ -93,7 +225,18 @@
       "type": "boolean",
       "title": {
         "en": "Notifications active",
-        "no": "Varsling aktiv"
+        "no": "Varsling aktiv",
+        "nl": "Meldingen actief",
+        "de": "Benachrichtigungen aktiv",
+        "fr": "Notifications actives",
+        "it": "Notifiche attive",
+        "sv": "Notiser aktiva",
+        "es": "Notificaciones activas",
+        "da": "Notifikationer aktive",
+        "ru": "Уведомления активны",
+        "pl": "Powiadomienia aktywne",
+        "ko": "알림 활성",
+        "ar": "الإشعارات نشطة"
       },
       "getable": true,
       "setable": false,
@@ -105,7 +248,18 @@
       "type": "number",
       "title": {
         "en": "Time in bed",
-        "no": "Tid i sengen"
+        "no": "Tid i sengen",
+        "nl": "Tijd in bed",
+        "de": "Zeit im Bett",
+        "fr": "Temps au lit",
+        "it": "Tempo a letto",
+        "sv": "Tid i sängen",
+        "es": "Tiempo en la cama",
+        "da": "Tid i seng",
+        "ru": "Время в постели",
+        "pl": "Czas w łóżku",
+        "ko": "침대에 있던 시간",
+        "ar": "المدة في السرير"
       },
       "getable": true,
       "setable": false,
@@ -113,7 +267,18 @@
       "uiComponent": "sensor",
       "units": {
         "en": "min",
-        "no": "min"
+        "no": "min",
+        "nl": "min",
+        "de": "min",
+        "fr": "min",
+        "it": "min",
+        "sv": "min",
+        "es": "min",
+        "da": "min",
+        "ru": "мин",
+        "pl": "min",
+        "ko": "분",
+        "ar": "د"
       },
       "decimals": 0,
       "min": 0,
@@ -123,7 +288,18 @@
       "type": "number",
       "title": {
         "en": "Time out of bed",
-        "no": "Tid ute av sengen"
+        "no": "Tid ute av sengen",
+        "nl": "Tijd uit bed",
+        "de": "Zeit außerhalb des Betts",
+        "fr": "Temps hors du lit",
+        "it": "Tempo fuori dal letto",
+        "sv": "Tid utanför sängen",
+        "es": "Tiempo fuera de la cama",
+        "da": "Tid ude af sengen",
+        "ru": "Время вне постели",
+        "pl": "Czas poza łóżkiem",
+        "ko": "침대 밖에 있던 시간",
+        "ar": "المدة خارج السرير"
       },
       "getable": true,
       "setable": false,
@@ -131,7 +307,18 @@
       "uiComponent": "sensor",
       "units": {
         "en": "min",
-        "no": "min"
+        "no": "min",
+        "nl": "min",
+        "de": "min",
+        "fr": "min",
+        "it": "min",
+        "sv": "min",
+        "es": "min",
+        "da": "min",
+        "ru": "мин",
+        "pl": "min",
+        "ko": "분",
+        "ar": "د"
       },
       "decimals": 0,
       "min": 0,
@@ -141,7 +328,18 @@
       "type": "number",
       "title": {
         "en": "Last night in bed",
-        "no": "Siste natt i sengen"
+        "no": "Siste natt i sengen",
+        "nl": "Afgelopen nacht in bed",
+        "de": "Letzte Nacht im Bett",
+        "fr": "Dernière nuit au lit",
+        "it": "Ultima notte a letto",
+        "sv": "Senaste natten i sängen",
+        "es": "Última noche en la cama",
+        "da": "Sidste nat i seng",
+        "ru": "Прошлая ночь в постели",
+        "pl": "Ostatnia noc w łóżku",
+        "ko": "어젯밤 침대에 있던 시간",
+        "ar": "الليلة الماضية في السرير"
       },
       "getable": true,
       "setable": false,
@@ -149,7 +347,18 @@
       "uiComponent": "sensor",
       "units": {
         "en": "min",
-        "no": "min"
+        "no": "min",
+        "nl": "min",
+        "de": "min",
+        "fr": "min",
+        "it": "min",
+        "sv": "min",
+        "es": "min",
+        "da": "min",
+        "ru": "мин",
+        "pl": "min",
+        "ko": "분",
+        "ar": "د"
       },
       "decimals": 0,
       "min": 0,
@@ -159,7 +368,18 @@
       "type": "string",
       "title": {
         "en": "Bedtime",
-        "no": "Leggetid"
+        "no": "Leggetid",
+        "nl": "Bedtijd",
+        "de": "Schlafenszeit",
+        "fr": "Heure du coucher",
+        "it": "Ora di coricarsi",
+        "sv": "Läggdags",
+        "es": "Hora de acostarse",
+        "da": "Sengetid",
+        "ru": "Время отхода ко сну",
+        "pl": "Pójście spać",
+        "ko": "취침 시간",
+        "ar": "وقت النوم"
       },
       "getable": true,
       "setable": false,
@@ -170,7 +390,18 @@
       "type": "string",
       "title": {
         "en": "Got up",
-        "no": "Stod opp"
+        "no": "Stod opp",
+        "nl": "Opgestaan",
+        "de": "Aufgestanden",
+        "fr": "Heure du lever",
+        "it": "Alzata",
+        "sv": "Gick upp",
+        "es": "Hora de levantarse",
+        "da": "Stod op",
+        "ru": "Время подъёма",
+        "pl": "Wstanie",
+        "ko": "일어난 시간",
+        "ar": "وقت النهوض"
       },
       "getable": true,
       "setable": false,
@@ -181,7 +412,18 @@
       "type": "string",
       "title": {
         "en": "Time in bed, readable",
-        "no": "Tid i sengen, lesbar"
+        "no": "Tid i sengen, lesbar",
+        "nl": "Tijd in bed, leesbaar",
+        "de": "Zeit im Bett, lesbar",
+        "fr": "Temps au lit, lisible",
+        "it": "Tempo a letto, leggibile",
+        "sv": "Tid i sängen, läsbar",
+        "es": "Tiempo en la cama, legible",
+        "da": "Tid i seng, læsbar",
+        "ru": "Время в постели, текстом",
+        "pl": "Czas w łóżku, czytelnie",
+        "ko": "침대에 있던 시간 (읽기 쉬운 형식)",
+        "ar": "المدة في السرير، بصيغة مقروءة"
       },
       "getable": true,
       "setable": false,
@@ -192,7 +434,18 @@
       "type": "string",
       "title": {
         "en": "Time out of bed, readable",
-        "no": "Tid ute av sengen, lesbar"
+        "no": "Tid ute av sengen, lesbar",
+        "nl": "Tijd uit bed, leesbaar",
+        "de": "Zeit außerhalb des Betts, lesbar",
+        "fr": "Temps hors du lit, lisible",
+        "it": "Tempo fuori dal letto, leggibile",
+        "sv": "Tid utanför sängen, läsbar",
+        "es": "Tiempo fuera de la cama, legible",
+        "da": "Tid ude af sengen, læsbar",
+        "ru": "Время вне постели, текстом",
+        "pl": "Czas poza łóżkiem, czytelnie",
+        "ko": "침대 밖에 있던 시간 (읽기 쉬운 형식)",
+        "ar": "المدة خارج السرير، بصيغة مقروءة"
       },
       "getable": true,
       "setable": false,
@@ -203,7 +456,18 @@
       "type": "string",
       "title": {
         "en": "Last night in bed, readable",
-        "no": "Siste natt i sengen, lesbar"
+        "no": "Siste natt i sengen, lesbar",
+        "nl": "Afgelopen nacht in bed, leesbaar",
+        "de": "Letzte Nacht im Bett, lesbar",
+        "fr": "Dernière nuit au lit, lisible",
+        "it": "Ultima notte a letto, leggibile",
+        "sv": "Senaste natten i sängen, läsbar",
+        "es": "Última noche en la cama, legible",
+        "da": "Sidste nat i seng, læsbar",
+        "ru": "Прошлая ночь в постели, текстом",
+        "pl": "Ostatnia noc w łóżku, czytelnie",
+        "ko": "어젯밤 침대에 있던 시간 (읽기 쉬운 형식)",
+        "ar": "الليلة الماضية في السرير، بصيغة مقروءة"
       },
       "getable": true,
       "setable": false,
@@ -214,7 +478,18 @@
       "type": "number",
       "title": {
         "en": "Sleep score",
-        "no": "Søvnscore"
+        "no": "Søvnscore",
+        "nl": "Slaapscore",
+        "de": "Schlafwert",
+        "fr": "Score de sommeil",
+        "it": "Punteggio del sonno",
+        "sv": "Sömnpoäng",
+        "es": "Puntuación de sueño",
+        "da": "Søvnscore",
+        "ru": "Оценка сна",
+        "pl": "Wynik snu",
+        "ko": "수면 점수",
+        "ar": "تقييم النوم"
       },
       "getable": true,
       "setable": false,
@@ -228,7 +503,18 @@
       "type": "number",
       "title": {
         "en": "Heart rate, night average",
-        "no": "Puls, snitt for natten"
+        "no": "Puls, snitt for natten",
+        "nl": "Hartslag, gemiddelde van de nacht",
+        "de": "Herzfrequenz, Nachtdurchschnitt",
+        "fr": "Fréquence cardiaque, moyenne de la nuit",
+        "it": "Frequenza cardiaca, media notturna",
+        "sv": "Puls, nattligt genomsnitt",
+        "es": "Frecuencia cardíaca, media nocturna",
+        "da": "Puls, natligt gennemsnit",
+        "ru": "Пульс, среднее за ночь",
+        "pl": "Tętno, średnia z nocy",
+        "ko": "심박수, 밤 평균",
+        "ar": "معدل ضربات القلب، متوسط الليل"
       },
       "getable": true,
       "setable": false,
@@ -236,7 +522,18 @@
       "uiComponent": "sensor",
       "units": {
         "en": "bpm",
-        "no": "slag/min"
+        "no": "slag/min",
+        "nl": "bpm",
+        "de": "bpm",
+        "fr": "bpm",
+        "it": "bpm",
+        "sv": "bpm",
+        "es": "bpm",
+        "da": "bpm",
+        "ru": "bpm",
+        "pl": "bpm",
+        "ko": "bpm",
+        "ar": "bpm"
       },
       "decimals": 0,
       "min": 0,
@@ -246,7 +543,18 @@
       "type": "number",
       "title": {
         "en": "Breathing rate, night average",
-        "no": "Pustefrekvens, snitt for natten"
+        "no": "Pustefrekvens, snitt for natten",
+        "nl": "Ademhalingsfrequentie, gemiddelde van de nacht",
+        "de": "Atemfrequenz, Nachtdurchschnitt",
+        "fr": "Fréquence respiratoire, moyenne de la nuit",
+        "it": "Frequenza respiratoria, media notturna",
+        "sv": "Andningsfrekvens, nattligt genomsnitt",
+        "es": "Frecuencia respiratoria, media nocturna",
+        "da": "Åndedrætsfrekvens, natligt gennemsnit",
+        "ru": "Частота дыхания, среднее за ночь",
+        "pl": "Częstość oddechów, średnia z nocy",
+        "ko": "호흡수, 밤 평균",
+        "ar": "معدل التنفس، متوسط الليل"
       },
       "getable": true,
       "setable": false,
@@ -254,7 +562,18 @@
       "uiComponent": "sensor",
       "units": {
         "en": "br/min",
-        "no": "pust/min"
+        "no": "pust/min",
+        "nl": "ademh./min",
+        "de": "Atemzüge/min",
+        "fr": "resp/min",
+        "it": "resp/min",
+        "sv": "andetag/min",
+        "es": "resp/min",
+        "da": "ånd/min",
+        "ru": "дых/мин",
+        "pl": "odd./min",
+        "ko": "회/분",
+        "ar": "نفس/د"
       },
       "decimals": 0,
       "min": 0,
@@ -267,7 +586,18 @@
         "id": "withings_bed_in",
         "title": {
           "en": "Someone gets into bed",
-          "no": "Noen legger seg i sengen"
+          "no": "Noen legger seg i sengen",
+          "nl": "Iemand stapt in bed",
+          "de": "Jemand legt sich ins Bett",
+          "fr": "Quelqu'un se couche",
+          "it": "Qualcuno va a letto",
+          "sv": "Någon går och lägger sig",
+          "es": "Alguien se acuesta",
+          "da": "Nogen går i seng",
+          "ru": "Кто-то ложится в постель",
+          "pl": "Ktoś kładzie się do łóżka",
+          "ko": "누군가 침대에 누웠을 때",
+          "ar": "شخص يخلد إلى السرير"
         },
         "args": [
           {
@@ -281,7 +611,18 @@
         "id": "withings_bed_out",
         "title": {
           "en": "Someone gets out of bed",
-          "no": "Noen står opp av sengen"
+          "no": "Noen står opp av sengen",
+          "nl": "Iemand stapt uit bed",
+          "de": "Jemand steht aus dem Bett auf",
+          "fr": "Quelqu'un se lève",
+          "it": "Qualcuno si alza dal letto",
+          "sv": "Någon går upp ur sängen",
+          "es": "Alguien se levanta de la cama",
+          "da": "Nogen står op af sengen",
+          "ru": "Кто-то встаёт с постели",
+          "pl": "Ktoś wstaje z łóżka",
+          "ko": "누군가 침대에서 일어났을 때",
+          "ar": "شخص ينهض من السرير"
         },
         "args": [
           {
@@ -295,7 +636,18 @@
         "id": "withings_subscription_lost",
         "title": {
           "en": "The Withings notification subscription is lost",
-          "no": "Withings-varslingsabonnementet mistes"
+          "no": "Withings-varslingsabonnementet mistes",
+          "nl": "Het meldingsabonnement van Withings is verloren",
+          "de": "Das Withings-Benachrichtigungsabonnement ist verloren gegangen",
+          "fr": "L'abonnement aux notifications Withings est perdu",
+          "it": "La sottoscrizione alle notifiche Withings è andata persa",
+          "sv": "Prenumerationen på Withings-notiser har gått förlorad",
+          "es": "Se pierde la suscripción de notificaciones de Withings",
+          "da": "Abonnementet på Withings-notifikationer går tabt",
+          "ru": "Подписка на уведомления Withings потеряна",
+          "pl": "Utracono subskrypcję powiadomień Withings",
+          "ko": "Withings 알림 구독이 끊겼을 때",
+          "ar": "فُقد اشتراك إشعارات Withings"
         },
         "args": [
           {
@@ -309,11 +661,33 @@
         "id": "withings_summary_ready",
         "title": {
           "en": "A new sleep summary is available",
-          "no": "En ny søvnoppsummering er klar"
+          "no": "En ny søvnoppsummering er klar",
+          "nl": "Er is een nieuw slaapoverzicht beschikbaar",
+          "de": "Eine neue Schlafzusammenfassung ist verfügbar",
+          "fr": "Un nouveau résumé de sommeil est disponible",
+          "it": "È disponibile un nuovo riepilogo del sonno",
+          "sv": "En ny sömnsammanfattning är tillgänglig",
+          "es": "Hay un nuevo resumen de sueño disponible",
+          "da": "Et nyt søvnresumé er tilgængeligt",
+          "ru": "Доступна новая сводка по сну",
+          "pl": "Dostępne jest nowe podsumowanie snu",
+          "ko": "새 수면 요약이 도착했을 때",
+          "ar": "ملخص نوم جديد متاح"
         },
         "hint": {
           "en": "Runs when Withings has finished scoring a night, which is usually a while after you get up. The tokens carry last night's numbers.",
-          "no": "Kjører når Withings er ferdig med å score en natt, som regel en stund etter at du står opp. Kortet gir deg tallene for natten."
+          "no": "Kjører når Withings er ferdig med å score en natt, som regel en stund etter at du står opp. Kortet gir deg tallene for natten.",
+          "nl": "Wordt uitgevoerd zodra Withings een nacht heeft beoordeeld, meestal een tijd nadat je bent opgestaan. De tokens bevatten de cijfers van afgelopen nacht.",
+          "de": "Wird ausgelöst, wenn Withings die Bewertung einer Nacht abgeschlossen hat, was meist eine Weile nach dem Aufstehen der Fall ist. Die Tokens enthalten die Werte der letzten Nacht.",
+          "fr": "Se déclenche lorsque Withings a fini d'évaluer une nuit, ce qui arrive généralement un moment après le lever. Les tokens contiennent les chiffres de la nuit dernière.",
+          "it": "Si attiva quando Withings ha finito di valutare una notte, di solito qualche tempo dopo che ti sei alzato. I token contengono i dati dell'ultima notte.",
+          "sv": "Körs när Withings har poängsatt en natt, vilket oftast sker en stund efter att du gått upp. Taggarna innehåller gårdagsnattens värden.",
+          "es": "Se ejecuta cuando Withings termina de puntuar una noche, normalmente un rato después de que te levantes. Los tokens contienen los datos de la última noche.",
+          "da": "Kører, når Withings er færdig med at bedømme en nat, hvilket som regel sker et stykke tid efter, at du er stået op. Tokens indeholder sidste nats tal.",
+          "ru": "Срабатывает, когда Withings закончил оценку ночи, обычно спустя некоторое время после подъёма. Токены содержат данные за прошлую ночь.",
+          "pl": "Uruchamia się, gdy Withings skończy oceniać noc, co zwykle następuje jakiś czas po twoim wstaniu. Tokeny zawierają dane z ostatniej nocy.",
+          "ko": "Withings가 한 밤의 점수 계산을 마치면 실행돼요. 보통 일어나고 한참 뒤예요. 토큰에는 어젯밤의 수치가 담겨 있어요.",
+          "ar": "يعمل عندما تنتهي Withings من تقييم ليلة، وغالباً بعد نهوضك بفترة. تحمل الرموز أرقام الليلة الماضية."
         },
         "args": [
           {
@@ -328,7 +702,18 @@
             "type": "number",
             "title": {
               "en": "Minutes in bed",
-              "no": "Minutter i sengen"
+              "no": "Minutter i sengen",
+              "nl": "Minuten in bed",
+              "de": "Minuten im Bett",
+              "fr": "Minutes au lit",
+              "it": "Minuti a letto",
+              "sv": "Minuter i sängen",
+              "es": "Minutos en la cama",
+              "da": "Minutter i seng",
+              "ru": "Минут в постели",
+              "pl": "Minuty w łóżku",
+              "ko": "침대에 있던 시간(분)",
+              "ar": "الدقائق في السرير"
             }
           },
           {
@@ -336,7 +721,18 @@
             "type": "string",
             "title": {
               "en": "Time in bed",
-              "no": "Tid i sengen"
+              "no": "Tid i sengen",
+              "nl": "Tijd in bed",
+              "de": "Zeit im Bett",
+              "fr": "Temps au lit",
+              "it": "Tempo a letto",
+              "sv": "Tid i sängen",
+              "es": "Tiempo en la cama",
+              "da": "Tid i seng",
+              "ru": "Время в постели",
+              "pl": "Czas w łóżku",
+              "ko": "침대에 있던 시간",
+              "ar": "المدة في السرير"
             }
           },
           {
@@ -344,7 +740,18 @@
             "type": "number",
             "title": {
               "en": "Sleep score",
-              "no": "Søvnscore"
+              "no": "Søvnscore",
+              "nl": "Slaapscore",
+              "de": "Schlafwert",
+              "fr": "Score de sommeil",
+              "it": "Punteggio del sonno",
+              "sv": "Sömnpoäng",
+              "es": "Puntuación de sueño",
+              "da": "Søvnscore",
+              "ru": "Оценка сна",
+              "pl": "Wynik snu",
+              "ko": "수면 점수",
+              "ar": "تقييم النوم"
             }
           },
           {
@@ -352,7 +759,18 @@
             "type": "number",
             "title": {
               "en": "Heart rate",
-              "no": "Puls"
+              "no": "Puls",
+              "nl": "Hartslag",
+              "de": "Herzfrequenz",
+              "fr": "Fréquence cardiaque",
+              "it": "Frequenza cardiaca",
+              "sv": "Puls",
+              "es": "Frecuencia cardíaca",
+              "da": "Puls",
+              "ru": "Пульс",
+              "pl": "Tętno",
+              "ko": "심박수",
+              "ar": "معدل ضربات القلب"
             }
           },
           {
@@ -360,7 +778,18 @@
             "type": "number",
             "title": {
               "en": "Breathing rate",
-              "no": "Pustefrekvens"
+              "no": "Pustefrekvens",
+              "nl": "Ademhalingsfrequentie",
+              "de": "Atemfrequenz",
+              "fr": "Fréquence respiratoire",
+              "it": "Frequenza respiratoria",
+              "sv": "Andningsfrekvens",
+              "es": "Frecuencia respiratoria",
+              "da": "Åndedrætsfrekvens",
+              "ru": "Частота дыхания",
+              "pl": "Częstość oddechów",
+              "ko": "호흡수",
+              "ar": "معدل التنفس"
             }
           }
         ]
@@ -369,11 +798,33 @@
         "id": "withings_reauthorize_needed",
         "title": {
           "en": "The Withings connection needs authorizing again",
-          "no": "Withings-tilkoblingen må godkjennes på nytt"
+          "no": "Withings-tilkoblingen må godkjennes på nytt",
+          "nl": "De Withings-verbinding moet opnieuw worden geautoriseerd",
+          "de": "Die Withings-Verbindung muss erneut autorisiert werden",
+          "fr": "La connexion Withings doit être autorisée à nouveau",
+          "it": "La connessione a Withings deve essere autorizzata di nuovo",
+          "sv": "Withings-anslutningen behöver auktoriseras på nytt",
+          "es": "La conexión con Withings necesita autorizarse de nuevo",
+          "da": "Withings-forbindelsen skal godkendes igen",
+          "ru": "Подключение к Withings нужно авторизовать заново",
+          "pl": "Połączenie z Withings wymaga ponownej autoryzacji",
+          "ko": "Withings 연결을 다시 인증해야 할 때",
+          "ar": "اتصال Withings يحتاج إلى تفويض جديد"
         },
         "hint": {
           "en": "Runs when Withings refuses the stored login and the device can no longer fetch data. Use it to send yourself a notification instead of finding out when a Flow does not run.",
-          "no": "Kjører når Withings avviser den lagrede innloggingen og enheten ikke lenger kan hente data. Bruk det til å varsle deg selv, i stedet for å oppdage det når en flyt ikke kjørte."
+          "no": "Kjører når Withings avviser den lagrede innloggingen og enheten ikke lenger kan hente data. Bruk det til å varsle deg selv, i stedet for å oppdage det når en flyt ikke kjørte.",
+          "nl": "Wordt uitgevoerd wanneer Withings de opgeslagen login weigert en het apparaat geen gegevens meer kan ophalen. Gebruik dit om jezelf een melding te sturen, in plaats van het pas te merken wanneer een Flow niet draait.",
+          "de": "Wird ausgelöst, wenn Withings die gespeicherte Anmeldung ablehnt und das Gerät keine Daten mehr abrufen kann. Nutze es, um dir selbst eine Benachrichtigung zu senden, statt erst zu merken, dass ein Flow nicht läuft.",
+          "fr": "Se déclenche lorsque Withings refuse la connexion enregistrée et que l'appareil ne peut plus récupérer de données. Utilisez-le pour vous envoyer une notification plutôt que de le constater quand un Flow ne s'exécute pas.",
+          "it": "Si attiva quando Withings rifiuta l'accesso memorizzato e il dispositivo non riesce più a recuperare i dati. Usalo per ricevere una notifica, invece di accorgertene quando un Flow non parte.",
+          "sv": "Körs när Withings avvisar den sparade inloggningen och enheten inte längre kan hämta data. Använd den för att skicka en notis till dig själv i stället för att upptäcka det när ett Flow inte körs.",
+          "es": "Se ejecuta cuando Withings rechaza el inicio de sesión guardado y el dispositivo ya no puede obtener datos. Úsalo para enviarte una notificación en lugar de descubrirlo cuando un Flow no se ejecuta.",
+          "da": "Kører, når Withings afviser det gemte login, og enheden ikke længere kan hente data. Brug den til at sende dig selv en notifikation, i stedet for at opdage det, når en Flow ikke kører.",
+          "ru": "Срабатывает, когда Withings отклоняет сохранённый вход и устройство больше не может получать данные. Используйте это, чтобы получить уведомление, а не узнавать о проблеме, когда Flow не запустился.",
+          "pl": "Uruchamia się, gdy Withings odrzuca zapisane logowanie i urządzenie nie może już pobierać danych. Użyj go, aby wysłać sobie powiadomienie, zamiast odkrywać problem, gdy Flow się nie uruchomi.",
+          "ko": "Withings가 저장된 로그인을 거부해서 기기가 더 이상 데이터를 가져올 수 없을 때 실행돼요. Flow가 실행되지 않는 것을 뒤늦게 알아차리는 대신 알림을 받도록 사용해 보세요.",
+          "ar": "يعمل عندما ترفض Withings تسجيل الدخول المحفوظ ولا يعود الجهاز قادراً على جلب البيانات. استخدمه لإرسال إشعار إلى نفسك بدلاً من اكتشاف الأمر عندما لا يعمل تدفق."
         },
         "args": [
           {
@@ -389,7 +840,18 @@
         "id": "withings_is_in_bed",
         "title": {
           "en": "Someone !{{is|isn't}} in bed",
-          "no": "Noen !{{er|er ikke}} i sengen"
+          "no": "Noen !{{er|er ikke}} i sengen",
+          "nl": "Iemand !{{is|is niet}} in bed",
+          "de": "Jemand !{{ist|ist nicht}} im Bett",
+          "fr": "Quelqu'un !{{est|n'est pas}} au lit",
+          "it": "Qualcuno !{{è|non è}} a letto",
+          "sv": "Någon !{{är|är inte}} i sängen",
+          "es": "Alguien !{{está|no está}} en la cama",
+          "da": "Nogen !{{er|er ikke}} i seng",
+          "ru": "Кто-то !{{в постели|не в постели}}",
+          "pl": "Ktoś !{{jest|nie jest}} w łóżku",
+          "ko": "누군가 침대에 !{{있음|없음}}",
+          "ar": "!{{يوجد|لا يوجد}} شخص في السرير"
         },
         "args": [
           {
@@ -403,11 +865,33 @@
         "id": "withings_in_bed_longer_than",
         "title": {
           "en": "Time in bed !{{is|is not}} more than",
-          "no": "Tid i sengen !{{er|er ikke}} mer enn"
+          "no": "Tid i sengen !{{er|er ikke}} mer enn",
+          "nl": "Tijd in bed !{{is|is niet}} meer dan",
+          "de": "Die Zeit im Bett !{{ist|ist nicht}} länger als",
+          "fr": "Le temps au lit !{{est|n'est pas}} supérieur à",
+          "it": "Il tempo a letto !{{è|non è}} superiore a",
+          "sv": "Tiden i sängen !{{är|är inte}} mer än",
+          "es": "El tiempo en la cama !{{es|no es}} mayor que",
+          "da": "Tid i seng !{{er|er ikke}} mere end",
+          "ru": "Время в постели !{{больше|не больше}}",
+          "pl": "Czas w łóżku !{{jest|nie jest}} dłuższy niż",
+          "ko": "침대에 있던 시간이 !{{초과함|초과하지 않음}}",
+          "ar": "المدة في السرير !{{تزيد|لا تزيد}} على"
         },
         "titleFormatted": {
           "en": "Time in bed !{{is|is not}} more than [[minutes]] min",
-          "no": "Tid i sengen !{{er|er ikke}} mer enn [[minutes]] min"
+          "no": "Tid i sengen !{{er|er ikke}} mer enn [[minutes]] min",
+          "nl": "Tijd in bed !{{is|is niet}} meer dan [[minutes]] min",
+          "de": "Die Zeit im Bett !{{ist|ist nicht}} länger als [[minutes]] min",
+          "fr": "Le temps au lit !{{est|n'est pas}} supérieur à [[minutes]] min",
+          "it": "Il tempo a letto !{{è|non è}} superiore a [[minutes]] min",
+          "sv": "Tiden i sängen !{{är|är inte}} mer än [[minutes]] min",
+          "es": "El tiempo en la cama !{{es|no es}} mayor que [[minutes]] min",
+          "da": "Tid i seng !{{er|er ikke}} mere end [[minutes]] min",
+          "ru": "Время в постели !{{больше|не больше}} [[minutes]] мин",
+          "pl": "Czas w łóżku !{{jest|nie jest}} dłuższy niż [[minutes]] min",
+          "ko": "침대에 있던 시간이 [[minutes]]분을 !{{초과함|초과하지 않음}}",
+          "ar": "المدة في السرير !{{تزيد|لا تزيد}} على [[minutes]] دقيقة"
         },
         "args": [
           {
@@ -423,7 +907,18 @@
             "step": 1,
             "placeholder": {
               "en": "Minutes",
-              "no": "Minutter"
+              "no": "Minutter",
+              "nl": "Minuten",
+              "de": "Minuten",
+              "fr": "Minutes",
+              "it": "Minuti",
+              "sv": "Minuter",
+              "es": "Minutos",
+              "da": "Minutter",
+              "ru": "Минуты",
+              "pl": "Minuty",
+              "ko": "분",
+              "ar": "دقائق"
             }
           }
         ]
@@ -434,7 +929,18 @@
         "id": "withings_resubscribe",
         "title": {
           "en": "Renew the Withings notification subscription",
-          "no": "Forny Withings-varslingsabonnementet"
+          "no": "Forny Withings-varslingsabonnementet",
+          "nl": "Het meldingsabonnement van Withings vernieuwen",
+          "de": "Withings-Benachrichtigungsabonnement erneuern",
+          "fr": "Renouveler l'abonnement aux notifications Withings",
+          "it": "Rinnova la sottoscrizione alle notifiche Withings",
+          "sv": "Förnya prenumerationen på Withings-notiser",
+          "es": "Renovar la suscripción de notificaciones de Withings",
+          "da": "Forny abonnementet på Withings-notifikationer",
+          "ru": "Обновить подписку на уведомления Withings",
+          "pl": "Odnów subskrypcję powiadomień Withings",
+          "ko": "Withings 알림 구독 갱신",
+          "ar": "تجديد اشتراك إشعارات Withings"
         },
         "args": [
           {
@@ -451,7 +957,18 @@
       "id": "sleep_analyzer",
       "name": {
         "en": "Sleep Analyzer",
-        "no": "Sleep Analyzer"
+        "no": "Sleep Analyzer",
+        "nl": "Sleep Analyzer",
+        "de": "Sleep Analyzer",
+        "fr": "Sleep Analyzer",
+        "it": "Sleep Analyzer",
+        "sv": "Sleep Analyzer",
+        "es": "Sleep Analyzer",
+        "da": "Sleep Analyzer",
+        "ru": "Sleep Analyzer",
+        "pl": "Sleep Analyzer",
+        "ko": "Sleep Analyzer",
+        "ar": "Sleep Analyzer"
       },
       "class": "sensor",
       "platforms": [
@@ -479,21 +996,65 @@
         "withings_in_bed": {
           "titleTrue": {
             "en": "In bed",
-            "no": "I sengen"
+            "no": "I sengen",
+            "nl": "In bed",
+            "de": "Im Bett",
+            "fr": "Au lit",
+            "it": "A letto",
+            "sv": "I sängen",
+            "es": "En la cama",
+            "da": "I seng",
+            "ru": "В постели",
+            "pl": "W łóżku",
+            "ko": "침대에 있음",
+            "ar": "في السرير"
           },
           "titleFalse": {
             "en": "Out of bed",
-            "no": "Ute av sengen"
+            "no": "Ute av sengen",
+            "nl": "Uit bed",
+            "de": "Nicht im Bett",
+            "fr": "Hors du lit",
+            "it": "Fuori dal letto",
+            "sv": "Utanför sängen",
+            "es": "Fuera de la cama",
+            "da": "Ude af sengen",
+            "ru": "Вне постели",
+            "pl": "Poza łóżkiem",
+            "ko": "침대 밖",
+            "ar": "خارج السرير"
           }
         },
         "withings_subscription_ok": {
           "titleTrue": {
             "en": "Active",
-            "no": "Aktiv"
+            "no": "Aktiv",
+            "nl": "Actief",
+            "de": "Aktiv",
+            "fr": "Actif",
+            "it": "Attiva",
+            "sv": "Aktiv",
+            "es": "Activa",
+            "da": "Aktivt",
+            "ru": "Активна",
+            "pl": "Aktywna",
+            "ko": "활성",
+            "ar": "نشط"
           },
           "titleFalse": {
             "en": "Lost",
-            "no": "Mistet"
+            "no": "Mistet",
+            "nl": "Verloren",
+            "de": "Verloren",
+            "fr": "Perdu",
+            "it": "Persa",
+            "sv": "Förlorad",
+            "es": "Perdida",
+            "da": "Tabt",
+            "ru": "Потеряна",
+            "pl": "Utracona",
+            "ko": "끊김",
+            "ar": "مفقود"
           }
         }
       },
@@ -522,11 +1083,33 @@
           "type": "number",
           "label": {
             "en": "Polling interval",
-            "no": "Pollingintervall"
+            "no": "Pollingintervall",
+            "nl": "Pollinginterval",
+            "de": "Abfrageintervall",
+            "fr": "Intervalle d'interrogation",
+            "it": "Intervallo di polling",
+            "sv": "Hämtningsintervall",
+            "es": "Intervalo de consulta",
+            "da": "Pollinginterval",
+            "ru": "Интервал опроса",
+            "pl": "Interwał odpytywania",
+            "ko": "확인 주기",
+            "ar": "فترة الاستعلام الدوري"
           },
           "hint": {
             "en": "How often the app asks Withings for the current bed state, 60 seconds by default. Withings does not publish a live sleep series for every mat: if yours stays empty, polling cannot detect bed presence at all, and the webhook is what makes the app work. Set one up under Settings, Show app, Settings, App settings, where the guide walks through it. Set to 0 to turn polling off.",
-            "no": "Hvor ofte appen spør Withings om sengetilstanden, som standard hvert 60. sekund. Withings publiserer ikke en løpende søvnserie for alle matter: er din tom, kan ikke polling oppdage sengetilstedeværelse i det hele tatt, og da er webhooken det som får appen til å virke. Den settes opp under Innstillinger, Vis app, Innstillinger, Appinnstillinger, der veiledningen tar deg gjennom det. Sett til 0 for å slå av polling."
+            "no": "Hvor ofte appen spør Withings om sengetilstanden, som standard hvert 60. sekund. Withings publiserer ikke en løpende søvnserie for alle matter: er din tom, kan ikke polling oppdage sengetilstedeværelse i det hele tatt, og da er webhooken det som får appen til å virke. Den settes opp under Innstillinger, Vis app, Innstillinger, Appinnstillinger, der veiledningen tar deg gjennom det. Sett til 0 for å slå av polling.",
+            "nl": "Hoe vaak de app Withings naar de actuele bedstatus vraagt, standaard 60 seconden. Withings publiceert niet voor elke mat een live slaapreeks: als die van jou leeg blijft, kan polling de aanwezigheid in bed helemaal niet detecteren en maakt de webhook de app bruikbaar. Stel er een in onder Instellingen, App tonen, Instellingen, App-instellingen, waar de handleiding je erdoorheen leidt. Stel in op 0 om polling uit te schakelen.",
+            "de": "Wie oft die App Withings nach dem aktuellen Bettstatus fragt, standardmäßig 60 Sekunden. Withings veröffentlicht nicht für jede Matte eine Live-Schlafreihe: Bleibt deine leer, kann die Abfrage die Bettbelegung gar nicht erkennen, und der Webhook ist es, der die App zum Funktionieren bringt. Richte einen ein unter Einstellungen, App anzeigen, Einstellungen, App-Einstellungen, wo dich die Anleitung Schritt für Schritt führt. Mit 0 wird die Abfrage ausgeschaltet.",
+            "fr": "Fréquence à laquelle l'app demande à Withings l'état actuel du lit, 60 secondes par défaut. Withings ne publie pas de série de sommeil en direct pour chaque tapis : si le vôtre reste vide, l'interrogation ne peut pas détecter la présence au lit, et c'est le webhook qui fait fonctionner l'app. Configurez-en un sous Réglages, Afficher l'app, Réglages, Réglages de l'app, où le guide vous accompagne. Mettez 0 pour désactiver l'interrogation.",
+            "it": "Ogni quanto l'app chiede a Withings lo stato attuale del letto, 60 secondi per impostazione predefinita. Withings non pubblica una serie del sonno in tempo reale per ogni materassino: se il tuo resta vuoto, il polling non può rilevare affatto la presenza a letto e a far funzionare l'app è il webhook. Configuralo in Impostazioni, Mostra app, Impostazioni, Impostazioni app, dove la guida ti accompagna passo dopo passo. Imposta 0 per disattivare il polling.",
+            "sv": "Hur ofta appen frågar Withings om aktuell sängstatus, som standard 60 sekunder. Withings publicerar inte en löpande sömnserie för varje matta: om din förblir tom kan regelbunden hämtning inte upptäcka närvaro i sängen alls, och då är webhooken det som gör att appen fungerar. Ställ in en under Inställningar, Visa app, Inställningar, Appinställningar, där guiden leder dig igenom det. Ange 0 för att stänga av regelbunden hämtning.",
+            "es": "Con qué frecuencia la app pregunta a Withings por el estado actual de la cama, 60 segundos por defecto. Withings no publica una serie de sueño en directo para todos los colchones sensores: si el tuyo se queda vacío, la consulta periódica no puede detectar la presencia en la cama y lo que hace funcionar la app es el webhook. Configúralo en Ajustes, Mostrar app, Ajustes, Ajustes de la app, donde la guía te explica cómo hacerlo. Pon 0 para desactivar la consulta periódica.",
+            "da": "Hvor ofte appen spørger Withings om sengens aktuelle tilstand, som standard hvert 60. sekund. Withings udgiver ikke en live søvnserie for alle måtter: hvis din forbliver tom, kan polling slet ikke registrere tilstedeværelse i sengen, og så er det webhooken, der får appen til at virke. Sæt en op under Indstillinger, Vis app, Indstillinger, App-indstillinger, hvor vejledningen guider dig igennem det. Sæt til 0 for at slå polling fra.",
+            "ru": "Как часто приложение запрашивает у Withings текущее состояние кровати, по умолчанию 60 секунд. Withings публикует непрерывные данные о сне не для каждого датчика: если у вас они остаются пустыми, опрос вообще не может определить присутствие в кровати, и приложение работает только благодаря webhook. Настройте его в разделе Настройки, Показать приложение, Настройки, Настройки приложения, где вас проведёт руководство. Значение 0 отключает опрос.",
+            "pl": "Jak często aplikacja pyta Withings o bieżący stan łóżka, domyślnie co 60 sekund. Withings nie udostępnia danych snu na żywo dla każdej maty: jeśli twoja pozostaje pusta, odpytywanie w ogóle nie wykryje obecności w łóżku, a aplikacja działa dzięki webhookowi. Skonfiguruj go w Ustawienia, Pokaż aplikację, Ustawienia, Ustawienia aplikacji, gdzie przewodnik przeprowadzi cię przez ten proces. Ustaw 0, aby wyłączyć odpytywanie.",
+            "ko": "앱이 Withings에 현재 침대 상태를 묻는 주기이며 기본값은 60초예요. Withings는 모든 매트에 대해 실시간 수면 데이터를 제공하지는 않아요. 매트의 데이터가 계속 비어 있다면 주기적 확인으로는 침대 재실을 전혀 감지할 수 없고, 앱이 작동하려면 웹훅이 필요해요. 설정, 앱 보기, 설정, 앱 설정에서 웹훅을 설정할 수 있고 안내 가이드가 방법을 알려 줘요. 0으로 설정하면 주기적 확인이 꺼져요.",
+            "ar": "عدد مرات سؤال التطبيق لـ Withings عن حالة السرير الحالية، والافتراضي 60 ثانية. لا تنشر Withings سلسلة نوم مباشرة لكل حصيرة: إذا بقيت سلسلتك فارغة فلا يمكن للاستعلام الدوري اكتشاف وجودك في السرير إطلاقاً، ويصبح webhook هو ما يجعل التطبيق يعمل. أعدّه ضمن الإعدادات، ثم عرض التطبيق، ثم الإعدادات، ثم إعدادات التطبيق، حيث يرشدك الدليل خطوة بخطوة. اضبط القيمة على 0 لإيقاف الاستعلام الدوري."
           },
           "value": 60,
           "min": 0,
@@ -534,7 +1117,18 @@
           "step": 10,
           "units": {
             "en": "s",
-            "no": "s"
+            "no": "s",
+            "nl": "s",
+            "de": "s",
+            "fr": "s",
+            "it": "s",
+            "sv": "s",
+            "es": "s",
+            "da": "s",
+            "ru": "с",
+            "pl": "s",
+            "ko": "초",
+            "ar": "ث"
           }
         },
         {
@@ -542,11 +1136,33 @@
           "type": "number",
           "label": {
             "en": "Bed presence window",
-            "no": "Vindu for sengetilstedeværelse"
+            "no": "Vindu for sengetilstedeværelse",
+            "nl": "Venster voor aanwezigheid in bed",
+            "de": "Zeitfenster für die Bettbelegung",
+            "fr": "Fenêtre de présence au lit",
+            "it": "Finestra di presenza a letto",
+            "sv": "Fönster för närvaro i sängen",
+            "es": "Ventana de presencia en la cama",
+            "da": "Tilstedeværelsesvindue i sengen",
+            "ru": "Окно присутствия в кровати",
+            "pl": "Okno obecności w łóżku",
+            "ko": "침대 재실 판단 시간 범위",
+            "ar": "نافذة وجود الشخص في السرير"
           },
           "hint": {
             "en": "How recent the sleep data must be for the bed to count as occupied. Withings is often a few minutes behind, so a short window can report an empty bed while you are lying in it. Leave this at 300 unless you know your mat updates faster.",
-            "no": "Hvor ferske søvndataene må være for at sengen skal regnes som opptatt. Withings ligger ofte noen minutter etter, så et kort vindu kan melde tom seng mens du ligger i den. La denne stå på 300 med mindre du vet at matta di oppdaterer raskere."
+            "no": "Hvor ferske søvndataene må være for at sengen skal regnes som opptatt. Withings ligger ofte noen minutter etter, så et kort vindu kan melde tom seng mens du ligger i den. La denne stå på 300 med mindre du vet at matta di oppdaterer raskere.",
+            "nl": "Hoe recent de slaapgegevens moeten zijn om het bed als bezet te beschouwen. Withings loopt vaak een paar minuten achter, dus met een kort venster kan een leeg bed worden gemeld terwijl je erin ligt. Laat dit op 300 staan, tenzij je weet dat je mat sneller bijwerkt.",
+            "de": "Wie aktuell die Schlafdaten sein müssen, damit das Bett als belegt gilt. Withings hinkt oft einige Minuten hinterher, daher kann ein kurzes Fenster ein leeres Bett melden, während du darin liegst. Lass den Wert bei 300, es sei denn, du weißt, dass deine Matte schneller aktualisiert.",
+            "fr": "Ancienneté maximale des données de sommeil pour que le lit soit considéré comme occupé. Withings a souvent quelques minutes de retard, et une fenêtre courte peut donc signaler un lit vide alors que vous y êtes couché. Laissez 300 sauf si vous savez que votre tapis se met à jour plus vite.",
+            "it": "Quanto devono essere recenti i dati del sonno perché il letto risulti occupato. Withings spesso è in ritardo di qualche minuto, quindi una finestra breve può segnalare il letto vuoto mentre ci sei sdraiato. Lascia 300, a meno che tu non sappia che il tuo materassino si aggiorna più in fretta.",
+            "sv": "Hur färsk sömndatan måste vara för att sängen ska räknas som upptagen. Withings ligger ofta några minuter efter, så ett kort fönster kan rapportera en tom säng medan du ligger i den. Låt det vara 300 om du inte vet att din matta uppdateras snabbare.",
+            "es": "Qué tan recientes deben ser los datos de sueño para que la cama cuente como ocupada. Withings suele ir unos minutos por detrás, así que una ventana corta puede indicar que la cama está vacía mientras estás acostado en ella. Déjalo en 300 salvo que sepas que tu colchón sensor se actualiza más rápido.",
+            "da": "Hvor friske søvndata skal være, for at sengen regnes som optaget. Withings er ofte nogle minutter bagud, så et kort vindue kan melde en tom seng, mens du ligger i den. Lad den stå på 300, medmindre du ved, at din måtte opdaterer hurtigere.",
+            "ru": "Насколько свежими должны быть данные о сне, чтобы кровать считалась занятой. Withings часто отстаёт на несколько минут, поэтому короткое окно может показать пустую кровать, пока вы в ней лежите. Оставьте 300, если не знаете, что ваш датчик обновляется быстрее.",
+            "pl": "Jak świeże muszą być dane o śnie, aby łóżko uznać za zajęte. Withings często spóźnia się o kilka minut, więc krótkie okno może pokazywać puste łóżko, gdy w nim leżysz. Zostaw 300, chyba że wiesz, że twoja mata aktualizuje się szybciej.",
+            "ko": "침대가 사용 중이라고 보려면 수면 데이터가 얼마나 최근 것이어야 하는지를 정해요. Withings는 몇 분씩 늦는 경우가 많아서, 범위가 짧으면 누워 있는데도 빈 침대로 보고할 수 있어요. 매트가 더 빠르게 업데이트된다는 것을 알지 못한다면 300으로 두세요.",
+            "ar": "مدى حداثة بيانات النوم اللازمة ليُعدّ السرير مشغولاً. كثيراً ما تتأخر Withings بضع دقائق، لذلك قد تُظهر النافذة القصيرة أن السرير فارغ وأنت مستلقٍ فيه. اترك القيمة 300 إلا إذا كنت تعلم أن حصيرتك تتحدّث أسرع."
           },
           "value": 300,
           "min": 60,
@@ -554,7 +1170,18 @@
           "step": 30,
           "units": {
             "en": "s",
-            "no": "s"
+            "no": "s",
+            "nl": "s",
+            "de": "s",
+            "fr": "s",
+            "it": "s",
+            "sv": "s",
+            "es": "s",
+            "da": "s",
+            "ru": "с",
+            "pl": "s",
+            "ko": "초",
+            "ar": "ث"
           }
         },
         {
@@ -562,11 +1189,33 @@
           "type": "number",
           "label": {
             "en": "Subscription check interval",
-            "no": "Intervall for abonnementssjekk"
+            "no": "Intervall for abonnementssjekk",
+            "nl": "Controle-interval van het abonnement",
+            "de": "Prüfintervall für das Abonnement",
+            "fr": "Intervalle de vérification de l'abonnement",
+            "it": "Intervallo di controllo della sottoscrizione",
+            "sv": "Kontrollintervall för prenumerationen",
+            "es": "Intervalo de comprobación de la suscripción",
+            "da": "Interval for abonnementstjek",
+            "ru": "Интервал проверки подписки",
+            "pl": "Interwał sprawdzania subskrypcji",
+            "ko": "구독 확인 주기",
+            "ar": "فترة التحقق من الاشتراك"
           },
           "hint": {
             "en": "How often to verify the bed-in and bed-out subscriptions still exist at Withings, and recreate them if not.",
-            "no": "Hvor ofte abonnementene for seng inn og seng ut verifiseres hos Withings, og gjenopprettes hvis de mangler."
+            "no": "Hvor ofte abonnementene for seng inn og seng ut verifiseres hos Withings, og gjenopprettes hvis de mangler.",
+            "nl": "Hoe vaak wordt gecontroleerd of de abonnementen voor in bed en uit bed nog bij Withings bestaan, en ze opnieuw worden aangemaakt als dat niet zo is.",
+            "de": "Wie oft geprüft wird, ob die Abonnements für Ins-Bett-Gehen und Aufstehen bei Withings noch existieren, und sie bei Bedarf neu angelegt werden.",
+            "fr": "Fréquence à laquelle vérifier que les abonnements coucher et lever existent toujours chez Withings, et les recréer si ce n'est pas le cas.",
+            "it": "Ogni quanto verificare che le sottoscrizioni di ingresso e uscita dal letto esistano ancora presso Withings, e ricrearle se mancano.",
+            "sv": "Hur ofta appen kontrollerar att prenumerationerna för lägga sig och gå upp fortfarande finns hos Withings, och skapar om dem om de saknas.",
+            "es": "Con qué frecuencia se verifica que las suscripciones de entrada y salida de la cama siguen existiendo en Withings, y se vuelven a crear si no es así.",
+            "da": "Hvor ofte det kontrolleres, at abonnementerne på ind i seng og ud af seng stadig findes hos Withings, og de oprettes igen, hvis ikke.",
+            "ru": "Как часто проверять, что подписки на события «лёг в постель» и «встал с постели» всё ещё существуют в Withings, и создавать их заново, если нет.",
+            "pl": "Jak często sprawdzać, czy subskrypcje położenia się do łóżka i wstania z łóżka nadal istnieją w Withings, i tworzyć je ponownie, jeśli ich brakuje.",
+            "ko": "침대에 눕기와 일어나기 구독이 Withings에 아직 있는지 확인하고, 없으면 다시 만드는 주기예요.",
+            "ar": "عدد مرات التحقق من أن اشتراكَي دخول السرير والخروج منه لا يزالان قائمين لدى Withings، وإعادة إنشائهما إن لم يكونا كذلك."
           },
           "value": 6,
           "min": 1,
@@ -574,7 +1223,18 @@
           "step": 1,
           "units": {
             "en": "h",
-            "no": "t"
+            "no": "t",
+            "nl": "u",
+            "de": "h",
+            "fr": "h",
+            "it": "h",
+            "sv": "h",
+            "es": "h",
+            "da": "t",
+            "ru": "ч",
+            "pl": "godz.",
+            "ko": "시간",
+            "ar": "س"
           }
         },
         {
@@ -582,7 +1242,18 @@
           "type": "group",
           "label": {
             "en": "Maintenance",
-            "no": "Vedlikehold"
+            "no": "Vedlikehold",
+            "nl": "Onderhoud",
+            "de": "Wartung",
+            "fr": "Maintenance",
+            "it": "Manutenzione",
+            "sv": "Underhåll",
+            "es": "Mantenimiento",
+            "da": "Vedligeholdelse",
+            "ru": "Обслуживание",
+            "pl": "Konserwacja",
+            "ko": "유지 관리",
+            "ar": "الصيانة"
           },
           "children": [
             {
@@ -591,11 +1262,33 @@
               "value": false,
               "label": {
                 "en": "Refresh status on save",
-                "no": "Oppdater status ved lagring"
+                "no": "Oppdater status ved lagring",
+                "nl": "Status verversen bij opslaan",
+                "de": "Status beim Speichern aktualisieren",
+                "fr": "Actualiser l'état à l'enregistrement",
+                "it": "Aggiorna lo stato al salvataggio",
+                "sv": "Uppdatera status vid sparande",
+                "es": "Actualizar el estado al guardar",
+                "da": "Opdater status ved gem",
+                "ru": "Обновить статус при сохранении",
+                "pl": "Odśwież status przy zapisie",
+                "ko": "저장 시 상태 새로 고침",
+                "ar": "تحديث الحالة عند الحفظ"
               },
               "hint": {
                 "en": "Asks Withings for the latest completed night and corrects bedtime, wake-up and duration. If the bed still shows as occupied but Withings has since scored a finished night, the state is corrected too. Use this when an event was missed, for instance after a power cut.",
-                "no": "Spør Withings om siste fullførte natt og retter leggetid, oppvåkning og varighet. Står sengen fortsatt som opptatt mens Withings har scoret en ferdig natt, rettes også tilstanden. Bruk denne når en hendelse har gått tapt, for eksempel etter strømbrudd."
+                "no": "Spør Withings om siste fullførte natt og retter leggetid, oppvåkning og varighet. Står sengen fortsatt som opptatt mens Withings har scoret en ferdig natt, rettes også tilstanden. Bruk denne når en hendelse har gått tapt, for eksempel etter strømbrudd.",
+                "nl": "Vraagt Withings om de laatst voltooide nacht en corrigeert bedtijd, opstaantijd en duur. Als het bed nog als bezet wordt getoond terwijl Withings inmiddels een afgeronde nacht heeft beoordeeld, wordt ook de status gecorrigeerd. Gebruik dit wanneer een gebeurtenis is gemist, bijvoorbeeld na een stroomstoring.",
+                "de": "Fragt bei Withings die letzte abgeschlossene Nacht ab und korrigiert Schlafenszeit, Aufstehzeit und Dauer. Wenn das Bett noch als belegt angezeigt wird, Withings inzwischen aber eine abgeschlossene Nacht bewertet hat, wird auch der Zustand korrigiert. Nutze das, wenn ein Ereignis verpasst wurde, zum Beispiel nach einem Stromausfall.",
+                "fr": "Demande à Withings la dernière nuit terminée et corrige l'heure du coucher, du lever et la durée. Si le lit apparaît encore comme occupé alors que Withings a depuis évalué une nuit terminée, l'état est lui aussi corrigé. Utilisez cette option lorsqu'un événement a été manqué, par exemple après une coupure de courant.",
+                "it": "Chiede a Withings l'ultima notte completata e corregge ora di coricarsi, risveglio e durata. Se il letto risulta ancora occupato ma Withings ha nel frattempo valutato una notte conclusa, viene corretto anche lo stato. Usalo quando un evento è andato perso, per esempio dopo un'interruzione di corrente.",
+                "sv": "Ber Withings om den senaste avslutade natten och rättar läggdags, uppvakning och varaktighet. Om sängen fortfarande visas som upptagen men Withings sedan dess har poängsatt en avslutad natt, rättas även statusen. Använd detta när en händelse har missats, till exempel efter ett strömavbrott.",
+                "es": "Pide a Withings la última noche completada y corrige la hora de acostarse, la de levantarse y la duración. Si la cama sigue apareciendo como ocupada pero Withings ya ha puntuado una noche terminada, el estado también se corrige. Úsalo cuando se haya perdido un evento, por ejemplo tras un corte de luz.",
+                "da": "Spørger Withings om den seneste afsluttede nat og retter sengetid, opvågning og varighed. Hvis sengen stadig vises som optaget, men Withings siden har bedømt en afsluttet nat, rettes tilstanden også. Brug den, når en hændelse er blevet misset, for eksempel efter et strømsvigt.",
+                "ru": "Запрашивает у Withings последнюю завершённую ночь и исправляет время отхода ко сну, подъёма и длительность. Если кровать всё ещё показана как занятая, но Withings уже оценил завершённую ночь, состояние тоже исправляется. Используйте, если событие было пропущено, например после отключения электричества.",
+                "pl": "Pobiera z Withings ostatnią zakończoną noc i poprawia godzinę pójścia spać, godzinę wstania i czas trwania. Jeśli łóżko nadal jest pokazywane jako zajęte, ale Withings ocenił już zakończoną noc, stan również zostanie poprawiony. Użyj tego, gdy pominięto zdarzenie, na przykład po awarii zasilania.",
+                "ko": "Withings에서 가장 최근에 완료된 밤을 가져와 취침 시간, 기상 시간, 수면 시간을 바로잡아요. 침대가 아직 사용 중으로 표시되는데 Withings가 이미 끝난 밤의 점수를 계산했다면 상태도 함께 바로잡아요. 정전 후처럼 이벤트를 놓쳤을 때 사용하세요.",
+                "ar": "يطلب من Withings آخر ليلة مكتملة ويصحّح وقت النوم ووقت الاستيقاظ والمدة. وإذا كان السرير لا يزال يظهر مشغولاً بينما قيّمت Withings ليلة منتهية، تُصحَّح الحالة أيضاً. استخدمه عند فوات حدث، مثلاً بعد انقطاع الكهرباء."
               }
             },
             {
@@ -604,11 +1297,33 @@
               "value": false,
               "label": {
                 "en": "Renew subscription on save",
-                "no": "Forny abonnement ved lagring"
+                "no": "Forny abonnement ved lagring",
+                "nl": "Abonnement vernieuwen bij opslaan",
+                "de": "Abonnement beim Speichern erneuern",
+                "fr": "Renouveler l'abonnement à l'enregistrement",
+                "it": "Rinnova la sottoscrizione al salvataggio",
+                "sv": "Förnya prenumerationen vid sparande",
+                "es": "Renovar la suscripción al guardar",
+                "da": "Forny abonnement ved gem",
+                "ru": "Обновить подписку при сохранении",
+                "pl": "Odnów subskrypcję przy zapisie",
+                "ko": "저장 시 구독 갱신",
+                "ar": "تجديد الاشتراك عند الحفظ"
               },
               "hint": {
                 "en": "Verifies the bed-in and bed-out subscriptions at Withings and recreates any that are missing, then clears itself. Use this when Notifications shows Lost and you do not want to wait for the scheduled check.",
-                "no": "Verifiserer abonnementene for seng inn og seng ut hos Withings og gjenoppretter dem som mangler, og nullstiller seg selv. Bruk denne når Varsling viser Mistet og du ikke vil vente på den planlagte sjekken."
+                "no": "Verifiserer abonnementene for seng inn og seng ut hos Withings og gjenoppretter dem som mangler, og nullstiller seg selv. Bruk denne når Varsling viser Mistet og du ikke vil vente på den planlagte sjekken.",
+                "nl": "Controleert de abonnementen voor in bed en uit bed bij Withings en maakt ontbrekende opnieuw aan, waarna de instelling zichzelf uitschakelt. Gebruik dit wanneer Meldingen Verloren toont en je niet op de geplande controle wilt wachten.",
+                "de": "Prüft die Abonnements für Ins-Bett-Gehen und Aufstehen bei Withings und legt fehlende neu an, danach setzt sich die Option selbst zurück. Nutze das, wenn bei den Benachrichtigungen Verloren steht und du nicht auf die geplante Prüfung warten willst.",
+                "fr": "Vérifie les abonnements coucher et lever chez Withings et recrée ceux qui manquent, puis se désactive de lui-même. Utilisez cette option lorsque Notifications affiche Perdu et que vous ne voulez pas attendre la vérification planifiée.",
+                "it": "Verifica presso Withings le sottoscrizioni di ingresso e uscita dal letto e ricrea quelle mancanti, poi si disattiva da solo. Usalo quando Notifiche mostra Persa e non vuoi aspettare il controllo programmato.",
+                "sv": "Kontrollerar prenumerationerna för lägga sig och gå upp hos Withings och skapar om de som saknas, och nollställer sig sedan själv. Använd detta när Notiser visar Förlorad och du inte vill vänta på den schemalagda kontrollen.",
+                "es": "Verifica las suscripciones de entrada y salida de la cama en Withings y vuelve a crear las que falten, y después se desactiva solo. Úsalo cuando Notificaciones muestre Perdida y no quieras esperar a la comprobación programada.",
+                "da": "Kontrollerer abonnementerne på ind i seng og ud af seng hos Withings og opretter dem igen, hvis nogen mangler, og nulstiller sig derefter selv. Brug den, når Notifikationer viser Tabt, og du ikke vil vente på det planlagte tjek.",
+                "ru": "Проверяет подписки на события «лёг в постель» и «встал с постели» в Withings и создаёт заново недостающие, после чего сам сбрасывается. Используйте, когда в уведомлениях показано «Потеряна», а ждать плановой проверки не хочется.",
+                "pl": "Sprawdza w Withings subskrypcje położenia się do łóżka i wstania z łóżka oraz tworzy ponownie te, których brakuje, a potem sam się wyłącza. Użyj tego, gdy Powiadomienia pokazują Utracona, a nie chcesz czekać na zaplanowane sprawdzenie.",
+                "ko": "침대에 눕기와 일어나기 구독이 Withings에 있는지 확인하고 없는 것은 다시 만든 다음 스스로 꺼져요. 알림이 끊김으로 표시되는데 예약된 확인을 기다리고 싶지 않을 때 사용하세요.",
+                "ar": "يتحقق من اشتراكَي دخول السرير والخروج منه لدى Withings ويعيد إنشاء ما هو مفقود منهما، ثم يعيد ضبط نفسه. استخدمه عندما تُظهر الإشعارات الحالة مفقود ولا تريد انتظار الفحص المجدول."
               }
             }
           ]
@@ -629,7 +1344,7 @@
   "contributing": {
     "donate": {
       "githubSponsors": {
-        "username": "torp93"
+        "username": "thotorp"
       },
       "paypal": {
         "username": "torpthomas"

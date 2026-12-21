@@ -68,7 +68,10 @@
     "profiles_no_devices": "none. This login sees no devices at all; the mat is on a profile Withings is not showing you.",
     "profiles_nights": "Scored nights, last 30 days",
     "profiles_weight": "Latest weighing",
-    "profiles_error": "Could not ask Withings"
+    "profiles_error": "Could not ask Withings",
+    "label_homey_id": "Homey ID",
+    "label_withings": "Withings",
+    "label_webhook": "Webhook"
   },
   "error": {
     "reauthorize": "The connection to Withings must be authorized again. Remove the device and add it back.",

@@ -1,4 +1,19 @@
 {
+  "1.7.13": {
+    "en": "Withings Sleep is now available in Dutch, German, French, Italian, Swedish, Spanish, Danish, Russian, Polish, Korean and Arabic, in addition to English and Norwegian. The app follows the language set in your Homey.",
+    "no": "Withings Sleep er nå tilgjengelig på nederlandsk, tysk, fransk, italiensk, svensk, spansk, dansk, russisk, polsk, koreansk og arabisk, i tillegg til engelsk og norsk. Appen følger språket du har valgt i Homey.",
+    "nl": "Withings Sleep is nu beschikbaar in het Nederlands, Duits, Frans, Italiaans, Zweeds, Spaans, Deens, Russisch, Pools, Koreaans en Arabisch, naast Engels en Noors. De app volgt de taal die je in Homey hebt ingesteld.",
+    "de": "Withings Sleep ist jetzt auf Niederländisch, Deutsch, Französisch, Italienisch, Schwedisch, Spanisch, Dänisch, Russisch, Polnisch, Koreanisch und Arabisch verfügbar, zusätzlich zu Englisch und Norwegisch. Die App folgt der Sprache, die du in Homey eingestellt hast.",
+    "fr": "Withings Sleep est désormais disponible en néerlandais, allemand, français, italien, suédois, espagnol, danois, russe, polonais, coréen et arabe, en plus de l'anglais et du norvégien. L'application suit la langue que vous avez réglée dans Homey.",
+    "it": "Withings Sleep è ora disponibile in olandese, tedesco, francese, italiano, svedese, spagnolo, danese, russo, polacco, coreano e arabo, oltre che in inglese e norvegese. L'app segue la lingua impostata in Homey.",
+    "sv": "Withings Sleep finns nu på nederländska, tyska, franska, italienska, svenska, spanska, danska, ryska, polska, koreanska och arabiska, utöver engelska och norska. Appen följer språket du har valt i Homey.",
+    "es": "Withings Sleep ya está disponible en neerlandés, alemán, francés, italiano, sueco, español, danés, ruso, polaco, coreano y árabe, además de inglés y noruego. La app sigue el idioma que hayas elegido en Homey.",
+    "da": "Withings Sleep er nu tilgængelig på hollandsk, tysk, fransk, italiensk, svensk, spansk, dansk, russisk, polsk, koreansk og arabisk, ud over engelsk og norsk. Appen følger det sprog, du har valgt i Homey.",
+    "ru": "Withings Sleep теперь доступен на нидерландском, немецком, французском, итальянском, шведском, испанском, датском, русском, польском, корейском и арабском языках, помимо английского и норвежского. Приложение использует язык, выбранный в Homey.",
+    "pl": "Withings Sleep jest teraz dostępny w językach: niderlandzkim, niemieckim, francuskim, włoskim, szwedzkim, hiszpańskim, duńskim, rosyjskim, polskim, koreańskim i arabskim, oprócz angielskiego i norweskiego. Aplikacja korzysta z języka ustawionego w Homey.",
+    "ko": "Withings Sleep는 이제 영어와 노르웨이어에 더해 네덜란드어, 독일어, 프랑스어, 이탈리아어, 스웨덴어, 스페인어, 덴마크어, 러시아어, 폴란드어, 한국어, 아랍어를 지원합니다. 앱은 Homey에서 설정한 언어를 따릅니다.",
+    "ar": "أصبح Withings Sleep متاحًا الآن باللغات الهولندية والألمانية والفرنسية والإيطالية والسويدية والإسبانية والدنماركية والروسية والبولندية والكورية والعربية، إلى جانب الإنجليزية والنرويجية. يتبع التطبيق اللغة التي حددتها في Homey."
+  },
   "1.7.12": {
     "en": "Fixes more than one Sleep Analyzer on the same Homey: only the most recently added mat reported getting in and out of bed, and the others stayed silent. Every mat now receives its own bed events, including mats on different Withings profiles. Just update; there is no need to remove or re-pair anything. Thanks to the user whose diagnostics report showed exactly this.",
     "no": "Retter flere Sleep Analyzer-matter på samme Homey: bare den sist tillagte matta meldte at du la deg og sto opp, mens de andre var stille. Nå får hver matte sine egne sengehendelser, også matter på forskjellige Withings-profiler. Bare oppdater; du trenger ikke fjerne eller pare noe på nytt. Takk til brukeren som sendte diagnoserapporten som viste akkurat dette."

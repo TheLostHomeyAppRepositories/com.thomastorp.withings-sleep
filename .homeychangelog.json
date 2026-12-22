@@ -1,4 +1,19 @@
 {
+  "1.7.14": {
+    "en": "Corrects the translations added in 1.7.13: spelling, grammar and wording in the new languages. Nothing changes in how the app works.",
+    "no": "Retter oversettelsene fra 1.7.13: stavefeil, grammatikk og formuleringer i de nye språkene. Ingenting endres i hvordan appen virker.",
+    "nl": "Corrigeert de vertalingen uit 1.7.13: spelling, grammatica en formuleringen in de nieuwe talen. Er verandert niets aan de werking van de app.",
+    "de": "Korrigiert die Übersetzungen aus 1.7.13: Rechtschreibung, Grammatik und Formulierungen in den neuen Sprachen. An der Funktion der App ändert sich nichts.",
+    "fr": "Corrige les traductions ajoutées dans la 1.7.13 : orthographe, grammaire et formulations dans les nouvelles langues. Le fonctionnement de l'application ne change pas.",
+    "it": "Corregge le traduzioni aggiunte nella 1.7.13: ortografia, grammatica e formulazioni nelle nuove lingue. Il funzionamento dell'app non cambia.",
+    "sv": "Rättar översättningarna från 1.7.13: stavning, grammatik och formuleringar på de nya språken. Ingenting ändras i hur appen fungerar.",
+    "es": "Corrige las traducciones añadidas en la 1.7.13: ortografía, gramática y redacción en los nuevos idiomas. No cambia el funcionamiento de la app.",
+    "da": "Retter oversættelserne fra 1.7.13: stavning, grammatik og formuleringer i de nye sprog. Der ændres intet i, hvordan appen virker.",
+    "ru": "Исправляет переводы, добавленные в 1.7.13: орфографию, грамматику и формулировки на новых языках. Работа приложения не меняется.",
+    "pl": "Poprawia tłumaczenia dodane w 1.7.13: pisownię, gramatykę i sformułowania w nowych językach. Działanie aplikacji się nie zmienia.",
+    "ko": "1.7.13에서 추가한 번역의 맞춤법, 문법, 표현을 바로잡습니다. 앱의 동작은 바뀌지 않습니다.",
+    "ar": "يصحح الترجمات المضافة في 1.7.13: الإملاء والنحو والصياغة في اللغات الجديدة. لا يتغير طريقة عمل التطبيق."
+  },
   "1.7.13": {
     "en": "Withings Sleep is now available in Dutch, German, French, Italian, Swedish, Spanish, Danish, Russian, Polish, Korean and Arabic, in addition to English and Norwegian. The app follows the language set in your Homey.",
     "no": "Withings Sleep er nå tilgjengelig på nederlandsk, tysk, fransk, italiensk, svensk, spansk, dansk, russisk, polsk, koreansk og arabisk, i tillegg til engelsk og norsk. Appen følger språket du har valgt i Homey.",

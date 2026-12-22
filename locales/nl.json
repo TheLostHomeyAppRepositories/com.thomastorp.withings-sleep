@@ -2,7 +2,7 @@
   "pair": {
     "title": "Inloggen bij Withings",
     "instructions": "Er opent een Withings-inlogvenster. Geef toegang tot je slaapgebeurtenissen en keer daarna hierheen terug.",
-    "missing_credentials": "De Withings Client ID en het geheim zijn niet ingesteld. Open eerst de app-instellingen en vul ze in.",
+    "missing_credentials": "De Withings Client ID en het Client secret zijn niet ingesteld. Open eerst de app-instellingen en vul ze in.",
     "not_authorized": "De autorisatie is niet voltooid. Probeer het opnieuw."
   },
   "settings": {
@@ -37,7 +37,7 @@
     "copied": "Gekopieerd",
     "copy_failed": "Kopiëren is niet gelukt, selecteer de tekst handmatig",
     "source": "Bron",
-    "no_webhook_url": "Nog geen abonnements-URL. Vul de Webhook ID in en sla op, dan verschijnt hij hier.",
+    "no_webhook_url": "Nog geen abonnements-URL. Vul het Webhook-ID in en sla op, dan verschijnt hij hier.",
     "guide_step2_full": "Elke installatie abonneert zich met zijn eigen Homey-ID erachter. De basis-URL hierboven dekt ze allemaal, dus deze hoef je normaal gesproken niet te registreren:",
     "no_source": "geen bron, client secret ontbreekt",
     "env_probe": "Omgevingscontrole, welke sleutels elke bron daadwerkelijk aanlevert:",

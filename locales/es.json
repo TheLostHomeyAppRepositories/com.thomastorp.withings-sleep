@@ -18,7 +18,7 @@
     "test": "Probar la conexión",
     "testing": "Probando…",
     "test_failed": "No se pudo ejecutar la prueba",
-    "webhook_url_hint": "Esta es la URL de suscripción de este Homey. Si necesitas registrar la forma completa en Withings, esta es la cadena que debes pegar:",
+    "webhook_url_hint": "Esta es la URL de suscripción de este Homey. Si necesitas registrar la versión completa en Withings, esta es la cadena que debes pegar:",
     "guide_desktop": "Esto funciona bien desde el móvil, pero es más fácil desde un ordenador. Las claves largas son más sencillas de pegar, y de todos modos estarás en un navegador en Withings. Las herramientas para desarrolladores de Homey tienen los mismos campos en Ajustes de la app:",
     "guide_order": "Sigue los pasos en este orden, porque el ID del webhook forma parte de la URL que registras en Withings, así que el webhook tiene que existir primero.",
     "guide_step1": "1. Crea un webhook en Homey",
@@ -65,10 +65,10 @@
     "profiles_none": "Todavía no hay ningún dispositivo emparejado, así que no hay ningún inicio de sesión de Withings que consultar.",
     "profiles_user": "perfil",
     "profiles_devices": "Dispositivos",
-    "profiles_no_devices": "ninguno. Este inicio de sesión no ve ningún dispositivo; el colchón sensor está en un perfil que Withings no te muestra.",
+    "profiles_no_devices": "ninguno. Este inicio de sesión no ve ningún dispositivo; el sensor de sueño está en un perfil que Withings no te muestra.",
     "profiles_nights": "Noches puntuadas, últimos 30 días",
     "profiles_weight": "Último pesaje",
-    "profiles_error": "No se pudo consultar a Withings",
+    "profiles_error": "No se pudo consultar Withings",
     "label_homey_id": "ID de Homey",
     "label_withings": "Withings",
     "label_webhook": "Webhook"
@@ -76,7 +76,7 @@
   "error": {
     "reauthorize": "Hay que volver a autorizar la conexión con Withings. Elimina el dispositivo y vuelve a añadirlo.",
     "subscription_degraded": "Las notificaciones en tiempo real de Withings no funcionan. La presencia en la cama sigue actualizándose, pero con retraso.",
-    "no_mat": "El perfil de Withings con el que iniciaste sesión no tiene ningún colchón sensor de sueño. Si tu cuenta tiene varios perfiles, repara el dispositivo e inicia sesión con el perfil al que pertenece el colchón sensor. Si solo tiene uno, Withings tiene el colchón sensor asociado a un perfil que ya no muestra: en la app de Withings, abre los ajustes del colchón sensor y reasígnalo a ti mismo, o elimínalo y vuelve a añadirlo, y después repara el dispositivo.",
+    "no_mat": "El perfil de Withings con el que iniciaste sesión no tiene ningún sensor de sueño. Si tu cuenta tiene varios perfiles, repara el dispositivo e inicia sesión con el perfil al que pertenece el sensor de sueño. Si solo tiene uno, Withings tiene el sensor de sueño asociado a un perfil que ya no muestra: en la app de Withings, abre los ajustes del sensor de sueño y asígnalo a tu perfil, o elimínalo y vuelve a añadirlo, y después repara el dispositivo.",
     "missing_scope": "Withings no concedió acceso a los eventos de la cama. Repara el dispositivo y acepta todos los permisos que solicita."
   },
   "units": {

@@ -40,7 +40,7 @@
     "no_webhook_url": "Nessun URL di sottoscrizione per ora. Inserisci l'ID del webhook e salva: comparirà qui.",
     "guide_step2_full": "Ogni installazione si iscrive con il proprio ID di Homey aggiunto in coda. L'URL di base qui sopra li copre tutti, quindi di norma non serve registrare questo:",
     "no_source": "nessuna fonte, client secret mancante",
-    "env_probe": "Sonda dell'ambiente, quali chiavi fornisce davvero ogni fonte:",
+    "env_probe": "Sonda dell'ambiente: quali chiavi fornisce davvero ogni fonte:",
     "renew_started": "Rinnovo avviato. Controlla lo stato Notifiche sul dispositivo tra qualche secondo.",
     "refresh_started": "Aggiornamento avviato. Controlla lo stato sul dispositivo tra qualche secondo.",
     "title": "Withings Sleep",
@@ -65,7 +65,7 @@
     "profiles_none": "Nessun dispositivo ancora associato, quindi non c'è alcun accesso Withings da interrogare.",
     "profiles_user": "profilo",
     "profiles_devices": "Dispositivi",
-    "profiles_no_devices": "nessuno. Questo accesso non vede alcun dispositivo: il materasso è su un profilo che Withings non ti mostra.",
+    "profiles_no_devices": "nessuno. Questo accesso non vede alcun dispositivo: il materassino è su un profilo che Withings non ti mostra che Withings non ti mostra.",
     "profiles_nights": "Notti valutate, ultimi 30 giorni",
     "profiles_weight": "Ultima pesata",
     "profiles_error": "Impossibile interrogare Withings",
@@ -76,7 +76,7 @@
   "error": {
     "reauthorize": "La connessione a Withings deve essere autorizzata di nuovo. Rimuovi il dispositivo e aggiungilo di nuovo.",
     "subscription_degraded": "Le notifiche in tempo reale di Withings non funzionano. La presenza a letto si aggiorna comunque, ma con ritardo.",
-    "no_mat": "Il profilo Withings con cui hai effettuato l'accesso non ha alcun materassino per il sonno. Se il tuo account ha più profili, ripara il dispositivo e accedi con quello a cui appartiene il materassino. Se ne ha uno solo, Withings ha il materassino collegato a un profilo che non mostra più: nell'app Withings apri le impostazioni del materassino e riassegnalo a te stesso, oppure rimuovilo e aggiungilo di nuovo, poi ripara il dispositivo.",
+    "no_mat": "Il profilo Withings con cui hai effettuato l'accesso non ha alcun materassino per il sonno. Se il tuo account ha più profili, ripara il dispositivo e accedi con quello a cui appartiene il materassino. Se ne ha uno solo, Withings ha il materassino collegato a un profilo che non mostra più: nell'app Withings apri le impostazioni del materassino e riassegnalo al tuo profilo, oppure rimuovilo e aggiungilo di nuovo, poi ripara il dispositivo.",
     "missing_scope": "Withings non ha concesso l'accesso agli eventi del letto. Ripara il dispositivo e accetta tutte le autorizzazioni richieste."
   },
   "units": {
@@ -84,7 +84,7 @@
     "minute": "min"
   },
   "repair": {
-    "title": "Riconnetti a Withings",
+    "title": "Riconnettiti a Withings",
     "instructions": "Si aprirà una finestra di accesso a Withings. Accedi con lo stesso account con cui è stato aggiunto il dispositivo e concedi di nuovo l'accesso.",
     "done": "La connessione è stata rinnovata.",
     "wrong_account": "Era un account Withings diverso da quello con cui è stato aggiunto il dispositivo. Accedi con lo stesso account, oppure aggiungi un nuovo dispositivo per l'altro account.",

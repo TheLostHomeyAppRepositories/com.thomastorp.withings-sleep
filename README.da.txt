@@ -1,3 +1,3 @@
 Lad dit hjem vide, når du går i seng, og når du står op. Withings Sleep Analyzer under din madras registrerer det allerede, og denne app bringer det ind i Homey, så lys, varme, alarmer og alt muligt andet kan følge med.
 
-Tilføj enheden, log ind på din Withings-konto, og så er du færdig. Ud over tilstedeværelse i sengen får du sengetid, opvågningstidspunkt, tid i seng samt sidste nats søvnscore, gennemsnitlig puls og gennemsnitlig åndedrætsfrekvens, klar til brug i Flows.
+Tilføj enheden, log ind på din Withings-konto, og så er du færdig. Ud over tilstedeværelse i sengen får du sengetid, opvågningstidspunkt, tid i seng samt sidste nats søvnscore, gennemsnitlig puls og gennemsnitlig åndedrætsfrekvens, klar til brug i Flows. Withings leverer desuden samlet søvn, vågen tid, opvågninger, let, dyb og REM-søvn, søvneffektivitet, tid til at falde i søvn, vågen tid efter indsovning og gange ude af sengen, alt tilgængeligt i Flows og Insights.

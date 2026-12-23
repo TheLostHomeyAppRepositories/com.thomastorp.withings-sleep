@@ -331,9 +331,12 @@ test('readMetrics keeps missing measurements missing', () => {
 test('readMetrics survives a summary with no data at all', () => {
   const m = readMetrics(undefined);
 
-  assert.deepStrictEqual(m, {
-    sleepScore: null, heartRate: null, breathingRate: null
-  });
+  assert.strictEqual(m.sleepScore, null);
+  assert.strictEqual(m.heartRate, null);
+  assert.strictEqual(m.breathingRate, null);
+  for (const value of Object.values(m)) {
+    assert.strictEqual(value, null);
+  }
 });
 
 test('readMetrics ignores values that are not numbers', () => {

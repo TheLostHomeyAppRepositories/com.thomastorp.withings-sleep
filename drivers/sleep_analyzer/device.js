@@ -2,6 +2,7 @@
 
 const Homey = require('homey');
 const { WithingsApi, sleepMonitors, summariseDevices } = require('../../lib/withings-api');
+const { SLEEP_METRICS, METRIC_CAPABILITIES } = require('../../lib/sleep-metrics');
 const {
   parseNotification,
   deriveBedState,
@@ -170,7 +171,8 @@ class SleepAnalyzerDevice extends Homey.Device {
       'withings_last_sleep_text',
       'withings_sleep_score',
       'withings_heart_rate',
-      'withings_breathing_rate'
+      'withings_breathing_rate',
+      ...METRIC_CAPABILITIES
     ];
 
     // Capabilities dropped from the app stay on devices that already have
@@ -429,6 +431,10 @@ class SleepAnalyzerDevice extends Homey.Device {
       withings_breathing_rate: metrics && metrics.breathingRate
     };
 
+    for (const metric of SLEEP_METRICS) {
+      map[metric.capability] = metrics && metrics[metric.key];
+    }
+
     const written = [];
 
     for (const [capability, value] of Object.entries(map)) {
@@ -566,12 +572,18 @@ class SleepAnalyzerDevice extends Homey.Device {
       this._chaseTimers = [];
 
       const m = night.metrics || {};
+      // Like score above, a metric Withings did not report reaches the Flow as 0.
+      const metricTokens = Object.fromEntries(
+        SLEEP_METRICS.map(metric => [metric.token, m[metric.key] ?? 0])
+      );
+
       this.driver.summaryReadyTrigger.trigger(this, {
         minutes: night.minutes,
         readable: formatDuration(night.minutes, this._durationUnits) || '',
         score: m.sleepScore ?? 0,
         heart_rate: m.heartRate ?? 0,
-        breathing_rate: m.breathingRate ?? 0
+        breathing_rate: m.breathingRate ?? 0,
+        ...metricTokens
       }).catch(err => this.error('Summary trigger failed:', err.message));
     }
 

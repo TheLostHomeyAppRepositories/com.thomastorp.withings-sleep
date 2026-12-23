@@ -65,8 +65,9 @@ test('the sleep summary trigger keeps its id and its remaining tokens', () => {
   const trigger = manifest.flow.triggers.find(t => t.id === 'withings_summary_ready');
 
   assert.ok(trigger, 'the trigger still exists');
+  // Existing tokens keep their names and order. New ones may be appended (issue #2).
   assert.deepStrictEqual(
-    trigger.tokens.map(t => t.name),
+    trigger.tokens.map(t => t.name).slice(0, 5),
     ['minutes', 'readable', 'score', 'heart_rate', 'breathing_rate']
   );
 });

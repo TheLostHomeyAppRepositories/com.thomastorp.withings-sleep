@@ -3,7 +3,9 @@
 const test = require('node:test');
 const assert = require('node:assert');
 
-const { parseNotification, deriveBedState, shouldPoll } = require('../lib/bed-state');
+const {
+  parseNotification, deriveBedState, shouldPoll, shouldForceResubscribe
+} = require('../lib/bed-state');
 
 test('parseNotification reads a bed-in event', () => {
   const event = parseNotification({ userid: '12345678', appli: '50', startdate: '1700000000' });
@@ -410,4 +412,66 @@ test('polling resumes once the webhook has gone quiet for too long', () => {
   // covered by last night's event.
   const sameDay = { ...POLL_BASE, nowMs: POLL_BASE.lastEventMs + 20 * 60 * 60 * 1000 };
   assert.strictEqual(shouldPoll(sameDay), false);
+});
+
+
+const FORCE_BASE = {
+  lastEventMs: 1_000_000_000_000,
+  lastForcedMs: null,
+  nowMs: 1_000_000_000_000 + 60_000,
+  trustedMs: 30 * 60 * 60 * 1000
+};
+
+test('a webhook that is still delivering is left alone', () => {
+  assert.strictEqual(shouldForceResubscribe(FORCE_BASE), false);
+});
+
+test('a device that has never seen a bed event is not rebuilt', () => {
+  // Its subscriptions may be a minute old. Tearing them down on the first
+  // renewal after pairing would break the one case that is working.
+  assert.strictEqual(
+    shouldForceResubscribe({ ...FORCE_BASE, lastEventMs: null }), false);
+});
+
+test('silence beyond the trusted window rebuilds the subscriptions', () => {
+  // The reported fault: Withings answered that both categories were subscribed
+  // for forty hours straight while not one callback arrived, so every renewal
+  // reported success and changed nothing.
+  const dead = {
+    ...FORCE_BASE,
+    nowMs: FORCE_BASE.lastEventMs + 40 * 60 * 60 * 1000
+  };
+
+  assert.strictEqual(shouldForceResubscribe(dead), true);
+});
+
+test('a night away from home is not treated as a dead subscription', () => {
+  const away = {
+    ...FORCE_BASE,
+    nowMs: FORCE_BASE.lastEventMs + 29 * 60 * 60 * 1000
+  };
+
+  assert.strictEqual(shouldForceResubscribe(away), false);
+});
+
+test('a rebuild is not repeated on the next renewal', () => {
+  // Renewals run every six hours; a revoke and a subscribe per category on
+  // each of them would be four extra calls a day for an unplugged mat.
+  const justRebuilt = {
+    ...FORCE_BASE,
+    nowMs: FORCE_BASE.lastEventMs + 40 * 60 * 60 * 1000,
+    lastForcedMs: FORCE_BASE.lastEventMs + 39 * 60 * 60 * 1000
+  };
+
+  assert.strictEqual(shouldForceResubscribe(justRebuilt), false);
+});
+
+test('continued silence rebuilds again once the window has passed', () => {
+  const stillDead = {
+    ...FORCE_BASE,
+    nowMs: FORCE_BASE.lastEventMs + 80 * 60 * 60 * 1000,
+    lastForcedMs: FORCE_BASE.lastEventMs + 40 * 60 * 60 * 1000
+  };
+
+  assert.strictEqual(shouldForceResubscribe(stillDead), true);
 });

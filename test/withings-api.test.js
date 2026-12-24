@@ -594,3 +594,159 @@ test('getMeasures decodes Withings\' integer-and-exponent values and sorts newes
   assert.strictEqual(call.params.meastypes, '1,6');
   assert.strictEqual(call.params.category, '1');
 });
+
+
+/** The live tokens every subscription test below runs on. */
+function liveTokens() {
+  return { accessToken: 'good', refreshToken: 'r', expiresAt: Date.now() + 3600_000 };
+}
+
+test('force rebuilds a category Withings still lists', async () => {
+  // The reported fault. Both categories were listed for forty hours while no
+  // callback arrived, and because they were listed, nothing was ever rebuilt.
+  const callbackUrl = 'https://webhooks.athom.com/webhook/abc?homey=xyz';
+  const revoked = [];
+  const subscribed = [];
+
+  const fetchImpl = fakeFetch([
+    {
+      path: '/notify',
+      action: 'list',
+      body: () => ({ status: 0, body: { profiles: [{ callbackurl: callbackUrl }] } })
+    },
+    {
+      path: '/notify',
+      action: 'revoke',
+      body: params => { revoked.push(Number(params.appli)); return { status: 0, body: {} }; }
+    },
+    {
+      path: '/notify',
+      action: 'subscribe',
+      body: params => { subscribed.push(Number(params.appli)); return { status: 0, body: {} }; }
+    }
+  ]);
+
+  const api = new WithingsApi({
+    clientId: CLIENT_ID, clientSecret: CLIENT_SECRET, tokens: liveTokens(), fetchImpl
+  });
+
+  const created = await api.ensureSubscriptions(callbackUrl, undefined, { force: true });
+
+  assert.deepStrictEqual(created, [50, 51]);
+  assert.deepStrictEqual(revoked, [50, 51]);
+  assert.deepStrictEqual(subscribed, [50, 51]);
+});
+
+test('a forced revoke uses the URL Withings holds, not ours', async () => {
+  // We subscribe with a trailing slash before the query; Withings hands it
+  // back without one. Revoking with our own spelling is accepted and does
+  // nothing, which would leave the dead subscription in place.
+  const ours = 'https://webhooks.athom.com/webhook/abc123/?homey=xyz';
+  const theirs = 'https://webhooks.athom.com/webhook/abc123?homey=xyz';
+  const revokedUrls = [];
+
+  const fetchImpl = fakeFetch([
+    {
+      path: '/notify',
+      action: 'list',
+      body: () => ({ status: 0, body: { profiles: [{ callbackurl: theirs }] } })
+    },
+    {
+      path: '/notify',
+      action: 'revoke',
+      body: params => { revokedUrls.push(params.callbackurl); return { status: 0, body: {} }; }
+    },
+    { path: '/notify', action: 'subscribe', body: { status: 0, body: {} } }
+  ]);
+
+  const api = new WithingsApi({
+    clientId: CLIENT_ID, clientSecret: CLIENT_SECRET, tokens: liveTokens(), fetchImpl
+  });
+
+  await api.ensureSubscriptions(ours, undefined, { force: true });
+
+  assert.deepStrictEqual(revokedUrls, [theirs, theirs]);
+});
+
+test('force does not revoke a category that is already missing', async () => {
+  const callbackUrl = 'https://webhooks.athom.com/webhook/abc?homey=xyz';
+  const revoked = [];
+  const subscribed = [];
+
+  const fetchImpl = fakeFetch([
+    { path: '/notify', action: 'list', body: () => ({ status: 0, body: { profiles: [] } }) },
+    {
+      path: '/notify',
+      action: 'revoke',
+      body: params => { revoked.push(Number(params.appli)); return { status: 0, body: {} }; }
+    },
+    {
+      path: '/notify',
+      action: 'subscribe',
+      body: params => { subscribed.push(Number(params.appli)); return { status: 0, body: {} }; }
+    }
+  ]);
+
+  const api = new WithingsApi({
+    clientId: CLIENT_ID, clientSecret: CLIENT_SECRET, tokens: liveTokens(), fetchImpl
+  });
+
+  await api.ensureSubscriptions(callbackUrl, undefined, { force: true });
+
+  assert.deepStrictEqual(revoked, []);
+  assert.deepStrictEqual(subscribed, [50, 51]);
+});
+
+test('a rebuild that fails to resubscribe leaves the category missing', async () => {
+  // The better of the two failures: the next ordinary renewal creates whatever
+  // is missing, while a listed-but-dead category would never be touched again.
+  const callbackUrl = 'https://webhooks.athom.com/webhook/abc?homey=xyz';
+  const revoked = [];
+
+  const fetchImpl = fakeFetch([
+    {
+      path: '/notify',
+      action: 'list',
+      body: () => ({ status: 0, body: { profiles: [{ callbackurl: callbackUrl }] } })
+    },
+    {
+      path: '/notify',
+      action: 'revoke',
+      body: params => { revoked.push(Number(params.appli)); return { status: 0, body: {} }; }
+    },
+    { path: '/notify', action: 'subscribe', body: { status: 503, error: 'unavailable' } }
+  ]);
+
+  const api = new WithingsApi({
+    clientId: CLIENT_ID, clientSecret: CLIENT_SECRET, tokens: liveTokens(), fetchImpl
+  });
+
+  await assert.rejects(
+    () => api.ensureSubscriptions(callbackUrl, undefined, { force: true }),
+    err => err instanceof WithingsError);
+
+  assert.deepStrictEqual(revoked, [50]);
+});
+
+test('without force the listing is still trusted', async () => {
+  // The ordinary six-hourly renewal must stay as cheap as it was.
+  const callbackUrl = 'https://webhooks.athom.com/webhook/abc?homey=xyz';
+  const touched = [];
+
+  const fetchImpl = fakeFetch([
+    {
+      path: '/notify',
+      action: 'list',
+      body: () => ({ status: 0, body: { profiles: [{ callbackurl: callbackUrl }] } })
+    },
+    { path: '/notify', action: 'revoke', body: params => { touched.push('revoke'); return { status: 0, body: {} }; } },
+    { path: '/notify', action: 'subscribe', body: params => { touched.push('subscribe'); return { status: 0, body: {} }; } }
+  ]);
+
+  const api = new WithingsApi({
+    clientId: CLIENT_ID, clientSecret: CLIENT_SECRET, tokens: liveTokens(), fetchImpl
+  });
+
+  assert.deepStrictEqual(await api.ensureSubscriptions(callbackUrl), []);
+  assert.deepStrictEqual(touched, []);
+});

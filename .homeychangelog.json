@@ -1,4 +1,19 @@
 {
+  "1.8.2": {
+    "en": "Fixes bed events that stop arriving for good. Withings keeps listing a subscription after it has stopped delivering to it, and the app trusted that listing, so the failure was never repaired. After a day and a half of silence the subscriptions are now rebuilt instead.",
+    "no": "Retter sengehendelser som slutter å komme for godt. Withings fortsetter å liste et abonnement etter at det har sluttet å levere til det, og appen stolte på den lista, så feilen ble aldri rettet. Etter halvannet døgn med stillhet bygges abonnementene nå opp på nytt.",
+    "nl": "Lost bedgebeurtenissen op die definitief wegblijven. Withings blijft een abonnement tonen nadat er niets meer wordt bezorgd, en de app vertrouwde die lijst, waardoor de storing nooit werd verholpen. Na anderhalve dag stilte worden de abonnementen nu opnieuw opgebouwd.",
+    "de": "Behebt Bettereignisse, die endgültig ausbleiben. Withings führt ein Abonnement weiter, auch wenn nichts mehr zugestellt wird, und die App vertraute dieser Liste, sodass der Fehler nie behoben wurde. Nach anderthalb Tagen Stille werden die Abonnements jetzt neu aufgebaut.",
+    "fr": "Corrige les événements de lit qui cessent définitivement d'arriver. Withings continue de répertorier un abonnement après avoir cessé de l'alimenter, et l'application se fiait à cette liste, si bien que la panne n'était jamais réparée. Après un jour et demi de silence, les abonnements sont désormais recréés.",
+    "it": "Corregge gli eventi del letto che smettono di arrivare per sempre. Withings continua a elencare un abbonamento dopo aver smesso di inviargli qualcosa, e l'app si fidava di quell'elenco, quindi il guasto non veniva mai riparato. Dopo un giorno e mezzo di silenzio gli abbonamenti vengono ora ricostruiti.",
+    "sv": "Rättar sänghändelser som slutar komma för gott. Withings fortsätter att lista en prenumeration efter att den slutat leverera, och appen litade på den listan, så felet åtgärdades aldrig. Efter ett och ett halvt dygns tystnad byggs prenumerationerna nu upp på nytt.",
+    "es": "Corrige los eventos de cama que dejan de llegar definitivamente. Withings sigue mostrando una suscripción después de dejar de enviarle nada, y la aplicación confiaba en ese listado, así que el fallo nunca se reparaba. Tras día y medio de silencio, las suscripciones ahora se recrean.",
+    "da": "Retter sengehændelser, der holder op med at komme for altid. Withings bliver ved med at vise et abonnement, efter at det er holdt op med at levere, og appen stolede på den liste, så fejlen blev aldrig rettet. Efter halvandet døgns stilhed bygges abonnementerne nu op igen.",
+    "ru": "Исправлены события кровати, которые перестают приходить навсегда. Withings продолжает показывать подписку после того, как перестал доставлять по ней данные, а приложение доверяло этому списку, поэтому сбой никогда не устранялся. Теперь после полутора суток тишины подписки создаются заново.",
+    "pl": "Naprawia zdarzenia łóżka, które przestają docierać na dobre. Withings nadal wykazuje subskrypcję po tym, jak przestał na nią dostarczać dane, a aplikacja ufała tej liście, więc awaria nigdy nie była naprawiana. Po półtora doby ciszy subskrypcje są teraz tworzone od nowa.",
+    "ko": "침대 이벤트가 영영 도착하지 않는 문제를 고칩니다. Withings는 전달을 멈춘 뒤에도 구독을 계속 목록에 남겨 두는데, 앱이 그 목록을 믿었기 때문에 고장이 복구된 적이 없었습니다. 이제 하루 반 동안 아무 소식이 없으면 구독을 다시 만듭니다.",
+    "ar": "يصلح أحداث السرير التي تتوقف عن الوصول نهائياً. تواصل Withings إدراج الاشتراك بعد أن تتوقف عن التسليم إليه، وكان التطبيق يثق بتلك القائمة، فلم يُصلَح العطل قط. وبعد يوم ونصف من الصمت تُعاد الآن بناء الاشتراكات."
+  },
   "1.8.1": {
     "en": "Corrects the translations of the new sleep metrics. Nothing changes in how the app works.",
     "no": "Retter oversettelsene av de nye søvnmålene. Ingenting endres i hvordan appen virker.",

@@ -9,6 +9,7 @@ const {
   shouldAcceptEvent,
   rememberEvent,
   shouldPoll,
+  shouldForceResubscribe,
   summariseLastNight,
   formatDuration
 } = require('../../lib/bed-state');
@@ -712,9 +713,31 @@ class SleepAnalyzerDevice extends Homey.Device {
       return false;
     }
 
+    // Silence past the window the webhook is trusted for is the one symptom a
+    // dead-but-listed subscription produces, and rebuilding it is the only
+    // repair. Decided before the call so the log says which kind of renewal
+    // this was even when the call then fails.
+    const force = shouldForceResubscribe({
+      lastEventMs: Number(this.getStoreValue('lastEventMs')) || null,
+      lastForcedMs: Number(this.getStoreValue('lastForcedMs')) || null,
+      nowMs: Date.now(),
+      trustedMs: WEBHOOK_TRUSTED_MS
+    });
+
+    if (force) {
+      this.log(`Webhook silent beyond the trusted window (${this._sinceLastEvent()}). `
+        + 'Rebuilding the bed subscriptions instead of trusting the listing.');
+    }
+
     try {
-      const created = await this.api.ensureSubscriptions(this.webhookUrl);
+      const created = await this.api.ensureSubscriptions(
+        this.webhookUrl, WithingsApi.BED_APPLIS, { force });
       const wasOk = this.getCapabilityValue('withings_subscription_ok');
+
+      // Recorded only on success. A rebuild that threw leaves the category
+      // missing, which the next ordinary renewal repairs on its own, so it
+      // must not consume the window that spaces these out.
+      if (force) await this.setStoreValue('lastForcedMs', Date.now()).catch(this.error);
 
       // Count only. The profiles carry callback URLs with identifiers in them.
       for (const appli of WithingsApi.BED_APPLIS) {
@@ -730,8 +753,11 @@ class SleepAnalyzerDevice extends Homey.Device {
         this.log(`Recreated subscriptions for appli: ${created.join(', ')}`);
 
         // Only alert if we had previously confirmed a healthy subscription;
-        // creating them for the first time is not a fault.
-        if (wasOk === true) {
+        // creating them for the first time is not a fault. A rebuild is not
+        // one either: Withings had the subscription listed, so whether it was
+        // really lost is exactly what we could not find out. Reporting it as
+        // lost would turn every quiet spell away from home into an alert.
+        if (wasOk === true && !force) {
           this.driver.subscriptionLostTrigger.trigger(this).catch(this.error);
         }
       }

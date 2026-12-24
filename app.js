@@ -210,7 +210,7 @@ class WithingsSleepApp extends Homey.App {
 
     this.homey.flow
       .getActionCard('withings_resubscribe')
-      .registerRunListener(({ device }) => device.renewSubscriptions());
+      .registerRunListener(({ device }) => device.renewSubscriptions({ force: true }));
   }
 }
 

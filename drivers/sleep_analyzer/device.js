@@ -256,7 +256,7 @@ class SleepAnalyzerDevice extends Homey.Device {
 
     // Prove the new tokens work, and put the subscriptions back if the lapse
     // outlived them.
-    this.renewSubscriptions()
+    this.renewSubscriptions({ force: true })
       .catch(err => this.error('Post-repair subscribe failed:', err.message))
       .then(() => this._probeProfile());
   }
@@ -707,7 +707,7 @@ class SleepAnalyzerDevice extends Homey.Device {
    * recreates any that vanished. This is the whole point of the app: the
    * official integration subscribes once at pair time and never checks again.
    */
-  async renewSubscriptions() {
+  async renewSubscriptions({ force: requested = false } = {}) {
     if (!this.webhookUrl) {
       await this.setCapabilityValue('withings_subscription_ok', false).catch(this.error);
       return false;
@@ -717,7 +717,12 @@ class SleepAnalyzerDevice extends Homey.Device {
     // dead-but-listed subscription produces, and rebuilding it is the only
     // repair. Decided before the call so the log says which kind of renewal
     // this was even when the call then fails.
-    const force = shouldForceResubscribe({
+    // An explicit request always rebuilds. The spacing rule below exists to
+    // stop the six-hourly timer from spending calls on a mat that is simply
+    // unplugged; it has no business overruling someone who has just pressed
+    // the button that asks for exactly this repair, and silently doing nothing
+    // is the worst answer a repair button can give.
+    const force = requested || shouldForceResubscribe({
       lastEventMs: Number(this.getStoreValue('lastEventMs')) || null,
       lastForcedMs: Number(this.getStoreValue('lastForcedMs')) || null,
       nowMs: Date.now(),
@@ -725,8 +730,10 @@ class SleepAnalyzerDevice extends Homey.Device {
     });
 
     if (force) {
-      this.log(`Webhook silent beyond the trusted window (${this._sinceLastEvent()}). `
-        + 'Rebuilding the bed subscriptions instead of trusting the listing.');
+      this.log(requested
+        ? 'Rebuild requested by hand. Revoking and resubscribing the bed categories.'
+        : `Webhook silent beyond the trusted window (${this._sinceLastEvent()}). `
+          + 'Rebuilding the bed subscriptions instead of trusting the listing.');
     }
 
     try {
@@ -933,7 +940,7 @@ class SleepAnalyzerDevice extends Homey.Device {
         await this.setSettings({ renew_now: false }).catch(this.error);
 
         this.log('Manual subscription renewal requested from device settings.');
-        const ok = await this.renewSubscriptions().catch(err => {
+        const ok = await this.renewSubscriptions({ force: true }).catch(err => {
           this.error('Manual renewal failed:', err);
           return false;
         });

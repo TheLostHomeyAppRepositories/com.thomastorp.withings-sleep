@@ -1,4 +1,19 @@
 {
+  "1.8.3": {
+    "en": "The renewal button in the device settings and the renew Flow card now always rebuild the bed subscriptions. The rule that spaces out automatic rebuilds was holding them back as well, so pressing them could quietly do nothing.",
+    "no": "Fornyelsesknappen i enhetsinnstillingene og flow-kortet for fornyelse bygger nå alltid abonnementene opp på nytt. Regelen som sprer de automatiske gjenoppbyggingene holdt dem igjen også, så et trykk kunne stille gjøre ingenting.",
+    "nl": "De vernieuwknop in de apparaatinstellingen en de vernieuw-Flowkaart bouwen de bedabonnementen nu altijd opnieuw op. De regel die automatische herbouw spreidt, hield ook hen tegen, waardoor een druk op de knop stilletjes niets kon doen.",
+    "de": "Die Erneuerungsschaltfläche in den Geräteeinstellungen und die Erneuerungs-Flow-Karte bauen die Bettabonnements jetzt immer neu auf. Die Regel, die automatische Neuaufbauten zeitlich verteilt, bremste auch sie aus, sodass ein Druck stillschweigend nichts bewirken konnte.",
+    "fr": "Le bouton de renouvellement dans les réglages de l'appareil et la carte Flow de renouvellement recréent désormais toujours les abonnements de lit. La règle qui espace les reconstructions automatiques les bloquait aussi, si bien qu'un appui pouvait ne rien faire du tout.",
+    "it": "Il pulsante di rinnovo nelle impostazioni del dispositivo e la scheda Flow di rinnovo ora ricostruiscono sempre gli abbonamenti del letto. La regola che distanzia le ricostruzioni automatiche frenava anche loro, quindi premerli poteva non fare nulla.",
+    "sv": "Förnyelseknappen i enhetsinställningarna och Flow-kortet för förnyelse bygger nu alltid upp sängprenumerationerna på nytt. Regeln som sprider ut de automatiska ombyggnaderna höll tillbaka även dem, så en tryckning kunde tyst göra ingenting.",
+    "es": "El botón de renovación en los ajustes del dispositivo y la tarjeta de Flow de renovación ahora siempre recrean las suscripciones de cama. La regla que espacia las reconstrucciones automáticas también los frenaba, así que pulsarlos podía no hacer nada.",
+    "da": "Fornyelsesknappen i enhedsindstillingerne og Flow-kortet til fornyelse bygger nu altid sengeabonnementerne op igen. Reglen, der spreder de automatiske genopbygninger, holdt også dem tilbage, så et tryk kunne stille og roligt gøre ingenting.",
+    "ru": "Кнопка обновления в настройках устройства и карточка Flow для обновления теперь всегда пересоздают подписки на события кровати. Правило, разносящее автоматические пересоздания по времени, сдерживало и их, поэтому нажатие могло тихо ничего не делать.",
+    "pl": "Przycisk odnowienia w ustawieniach urządzenia i karta Flow do odnawiania zawsze odtwarzają teraz subskrypcje łóżka. Reguła rozkładająca automatyczne odtworzenia w czasie blokowała również je, więc naciśnięcie mogło po cichu nic nie zrobić.",
+    "ko": "기기 설정의 갱신 버튼과 갱신 Flow 카드가 이제 항상 침대 구독을 다시 만듭니다. 자동 재생성의 간격을 두는 규칙이 이 둘까지 막고 있어서, 눌러도 아무 일도 일어나지 않을 수 있었습니다.",
+    "ar": "يعيد الآن زر التجديد في إعدادات الجهاز وبطاقة Flow للتجديد بناء اشتراكات السرير دائماً. كانت القاعدة التي تباعد بين عمليات إعادة البناء التلقائية تكبحهما أيضاً، فكان الضغط عليهما قد لا يفعل شيئاً بصمت."
+  },
   "1.8.2": {
     "en": "Fixes bed events that stop arriving for good. Withings keeps listing a subscription after it has stopped delivering to it, and the app trusted that listing, so the failure was never repaired. After a day and a half of silence the subscriptions are now rebuilt instead.",
     "no": "Retter sengehendelser som slutter å komme for godt. Withings fortsetter å liste et abonnement etter at det har sluttet å levere til det, og appen stolte på den lista, så feilen ble aldri rettet. Etter halvannet døgn med stillhet bygges abonnementene nå opp på nytt.",

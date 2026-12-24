@@ -245,9 +245,34 @@
             return lines.join('\n');
           }
 
-          lines.push(`  ${Homey.__('settings.profiles_devices')}: ${p.devices.length
-            ? p.devices.map(d => (d.model ? `${d.type} (${d.model})` : d.type)).join(', ')
-            : Homey.__('settings.profiles_no_devices')}`);
+          // One device per line, each with the time Withings last heard from
+          // it underneath. Joined with commas this fitted on a single line,
+          // but a timestamp per device does not, and the timestamp is the
+          // reason to open this screen at all.
+          if (!p.devices.length) {
+            lines.push(`  ${Homey.__('settings.profiles_devices')}: ${Homey.__('settings.profiles_no_devices')}`);
+          } else {
+            lines.push(`  ${Homey.__('settings.profiles_devices')}:`);
+
+            p.devices.forEach(d => {
+              lines.push(`    ${d.model ? `${d.type} (${d.model})` : d.type}`);
+
+              // The absolute time is formatted here so it lands in the
+              // reader's own locale and time zone; the age came worded from
+              // the app, which knows the language the page is running in.
+              lines.push(d.reportedAt
+                ? `      ${Homey.__('settings.profiles_reported')}: ${new Date(d.reportedAt).toLocaleString()} (${d.reportedAge})`
+                : `      ${Homey.__('settings.profiles_reported_never')}`);
+
+              // Stated, not diagnosed, and only in the one direction that is
+              // safe to state: silence is a fact, while a recent timestamp
+              // proves nothing about the rest of the chain.
+              if (d.reportedSilent) {
+                lines.push(`      ${Homey.__('settings.profiles_silent')}`);
+              }
+            });
+          }
+
           lines.push(`  ${Homey.__('settings.profiles_nights')}: ${p.nights}`);
 
           if (p.weighedAt) {

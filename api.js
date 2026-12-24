@@ -1,6 +1,7 @@
 'use strict';
 
 const { WithingsApi } = require('./lib/withings-api');
+const { toMillis, formatAge, isSilent } = require('./lib/session-age');
 
 /** Never echo a secret back to the settings page; say only whether one exists. */
 function describe(value, homey) {
@@ -42,15 +43,30 @@ module.exports = {
       };
 
       try {
+        const now = Date.now();
         const list = await device.api.getDevices();
+
         // Withings still files every sleep mat under the name of the 2014
         // sensor it descends from, which no user recognises. Say what it is.
-        entry.devices = list.map(d => ({
-          type: String(d.type || '?'),
-          model: /aura sensor v2/i.test(String(d.model)) ? 'Sleep / Sleep Analyzer' : String(d.model || '')
-        }));
+        entry.devices = list.map(d => {
+          // The field that would have ended a two-day hunt in five seconds:
+          // when Withings last heard from this device. Everything else on this
+          // screen describes what the login can see, which stays correct while
+          // a mat sits silent. No verdict is attached to it on purpose; the
+          // number is shown and the reader judges it.
+          const reportedAt = toMillis(d.last_session_date);
 
-        const now = Date.now();
+          return {
+            type: String(d.type || '?'),
+            model: /aura sensor v2/i.test(String(d.model)) ? 'Sleep / Sleep Analyzer' : String(d.model || ''),
+            reportedAt,
+            // Worded here rather than in the page so the arithmetic is testable
+            // and the age is measured against the app's clock, not the phone's.
+            reportedAge: formatAge(reportedAt, now, (key, tokens) => homey.__(key, tokens)),
+            reportedSilent: isSilent(reportedAt, now)
+          };
+        });
+
         const nights = await device.api.getSleepSummary(device._ymd(now - 30 * 24 * 3600 * 1000), device._ymd(now));
         entry.nights = Array.isArray(nights) ? nights.length : 0;
 

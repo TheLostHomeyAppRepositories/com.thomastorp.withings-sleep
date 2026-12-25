@@ -160,12 +160,25 @@ Access tokens last 3 hours, refresh tokens 1 year.
 | --- | --- |
 | Trigger | Someone gets into bed |
 | Trigger | Someone gets out of bed |
+| Trigger | An out-of-bed event went missing |
 | Trigger | The Withings notification subscription is lost |
+| Trigger | A new sleep summary is available |
+| Trigger | Withings needs to be authorized again |
 | Condition | Someone is / isn't in bed |
 | Action | Renew the Withings notification subscription |
 
-The third trigger is the point: if the subscription ever lapses again, you get
-told rather than discovering it weeks later.
+The subscription triggers are the point: if the callback ever lapses or starts
+dropping deliveries, you get told rather than discovering it weeks later.
+
+"An out-of-bed event went missing" fires when Withings has scored a night that
+no out-of-bed notification arrived for. The app corrects the state itself at
+that moment, silently, because replaying the transition as live would run a
+morning routine hours late. The trigger exists for the things that must simply
+be true regardless, such as a sleeping flag, and it carries the time Withings
+says you got up along with how late the correction was. The same evidence also
+rebuilds the notification subscriptions at once: Withings will happily list a
+subscription that no longer delivers, so a scored night with no bed-out is the
+only proof that the pipe dropped something.
 
 ## Development
 

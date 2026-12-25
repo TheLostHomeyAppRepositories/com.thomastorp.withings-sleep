@@ -7,6 +7,7 @@ class SleepAnalyzerDriver extends Homey.Driver {
   async onInit() {
     this.bedInTrigger = this.homey.flow.getDeviceTriggerCard('withings_bed_in');
     this.bedOutTrigger = this.homey.flow.getDeviceTriggerCard('withings_bed_out');
+    this.bedOutMissedTrigger = this.homey.flow.getDeviceTriggerCard('withings_bed_out_missed');
     this.subscriptionLostTrigger = this.homey.flow.getDeviceTriggerCard('withings_subscription_lost');
     this.summaryReadyTrigger = this.homey.flow.getDeviceTriggerCard('withings_summary_ready');
     this.reauthorizeTrigger = this.homey.flow.getDeviceTriggerCard('withings_reauthorize_needed');

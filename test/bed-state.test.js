@@ -475,3 +475,61 @@ test('continued silence rebuilds again once the window has passed', () => {
 
   assert.strictEqual(shouldForceResubscribe(stillDead), true);
 });
+
+// A scored night with no bed-out is proof rather than suspicion, so it does
+// not wait out the silence window. 25 Dec 2026: the mat reported, Withings
+// scored the night, the app was up the whole time, and the subscription was
+// listed as healthy. Only the delivery was missing, and silence could not
+// have caught it until the following morning.
+const MISS_BASE = {
+  ...FORCE_BASE,
+  missedEventMs: FORCE_BASE.lastEventMs + 11 * 60 * 60 * 1000
+};
+
+test('a scored night with no bed-out rebuilds at once', () => {
+  // The bed-in that opened the missed night is itself recent, so the silence
+  // rule alone would vouch for a pipe just caught dropping half a night.
+  assert.strictEqual(shouldForceResubscribe(FORCE_BASE), false);
+  assert.strictEqual(shouldForceResubscribe({
+    ...MISS_BASE,
+    nowMs: MISS_BASE.missedEventMs + 60_000
+  }), true);
+});
+
+test('a missed night rebuilds exactly once', () => {
+  // Spaced by comparison, not by a window: renewals run every six hours, and
+  // the same night must not cost a revoke and a subscribe on each of them.
+  const rebuilt = {
+    ...MISS_BASE,
+    nowMs: MISS_BASE.missedEventMs + 2 * 60 * 60 * 1000,
+    lastForcedMs: MISS_BASE.missedEventMs + 60_000
+  };
+
+  assert.strictEqual(shouldForceResubscribe(rebuilt), false);
+});
+
+test('a second missed night rebuilds again', () => {
+  // A pipe that dropped last night and tonight has not been repaired by the
+  // first rebuild, and the next delivery due is the one that matters.
+  const again = {
+    ...MISS_BASE,
+    lastForcedMs: MISS_BASE.missedEventMs + 60_000,
+    missedEventMs: MISS_BASE.missedEventMs + 24 * 60 * 60 * 1000,
+    nowMs: MISS_BASE.missedEventMs + 25 * 60 * 60 * 1000
+  };
+
+  assert.strictEqual(shouldForceResubscribe(again), true);
+});
+
+test('no recorded miss leaves the silence rule exactly as it was', () => {
+  for (const missedEventMs of [null, undefined, 0]) {
+    assert.strictEqual(shouldForceResubscribe({ ...FORCE_BASE, missedEventMs }), false);
+
+    const dead = {
+      ...FORCE_BASE,
+      missedEventMs,
+      nowMs: FORCE_BASE.lastEventMs + 40 * 60 * 60 * 1000
+    };
+    assert.strictEqual(shouldForceResubscribe(dead), true);
+  }
+});

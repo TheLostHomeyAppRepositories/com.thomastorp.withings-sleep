@@ -1,6 +1,6 @@
 {
   "id": "com.thomastorp.withings-sleep",
-  "version": "1.8.4",
+  "version": "1.8.5",
   "compatibility": ">=12.2.0",
   "sdk": 3,
   "platforms": [
@@ -999,6 +999,86 @@
             "name": "device",
             "type": "device",
             "filter": "driver_id=sleep_analyzer"
+          }
+        ]
+      },
+      {
+        "id": "withings_bed_out_missed",
+        "title": {
+          "en": "An out-of-bed event went missing",
+          "no": "En oppstigning kom aldri fram",
+          "nl": "Een uit-bed-melding is nooit aangekomen",
+          "de": "Eine Aufsteh-Meldung ist nie angekommen",
+          "fr": "Une notification de lever n'est jamais arrivée",
+          "it": "Una notifica di alzata non è mai arrivata",
+          "sv": "En uppstigningsavisering kom aldrig fram",
+          "es": "Una notificación de levantarse nunca llegó",
+          "da": "En besked om at stå op kom aldrig frem",
+          "ru": "Уведомление о подъёме не пришло",
+          "pl": "Powiadomienie o wstaniu nie dotarło",
+          "ko": "기상 알림이 도착하지 않았을 때",
+          "ar": "لم يصل إشعار النهوض من السرير"
+        },
+        "hint": {
+          "en": "Runs when Withings scored a night that no out-of-bed notification arrived for, so the app corrected the state on its own. The correction has already happened and the event itself is older, so use this to keep things true, not to start a morning routine.",
+          "no": "Kjører når Withings har scoret en natt det aldri kom noen oppstigningsvarsling for, så appen rettet tilstanden selv. Rettingen er alt gjort, og selve hendelsen er eldre, så bruk dette til å holde ting riktige, ikke til å starte en morgenrutine.",
+          "nl": "Wordt uitgevoerd wanneer Withings een nacht heeft beoordeeld waarvoor geen uit-bed-melding is aangekomen, waarna de app de status zelf heeft gecorrigeerd. De correctie is al gedaan en de gebeurtenis zelf is ouder, dus gebruik dit om zaken kloppend te houden, niet om een ochtendroutine te starten.",
+          "de": "Wird ausgelöst, wenn Withings eine Nacht bewertet hat, für die keine Aufsteh-Meldung ankam, und die App den Zustand selbst korrigiert hat. Die Korrektur ist bereits erfolgt und das Ereignis liegt länger zurück. Nutze dies, um Zustände richtig zu halten, nicht um eine Morgenroutine zu starten.",
+          "fr": "Se déclenche lorsque Withings a évalué une nuit pour laquelle aucune notification de lever n'est arrivée, et que l'app a corrigé l'état elle-même. La correction est déjà faite et l'événement est plus ancien : utilisez ceci pour garder les états justes, pas pour lancer une routine matinale.",
+          "it": "Si attiva quando Withings ha valutato una notte per cui non è mai arrivata una notifica di alzata e l'app ha corretto lo stato da sola. La correzione è già avvenuta e l'evento è più vecchio, quindi usalo per mantenere gli stati corretti, non per avviare una routine mattutina.",
+          "sv": "Körs när Withings har poängsatt en natt som ingen uppstigningsavisering kom fram för, varpå appen rättade tillståndet själv. Rättelsen är redan gjord och själva händelsen är äldre, så använd detta för att hålla tillstånd korrekta, inte för att starta en morgonrutin.",
+          "es": "Se ejecuta cuando Withings ha puntuado una noche para la que no llegó ninguna notificación de levantarse y la app corrigió el estado por su cuenta. La corrección ya está hecha y el evento es anterior, así que úsalo para mantener los estados correctos, no para iniciar una rutina matinal.",
+          "da": "Kører, når Withings har bedømt en nat, som der aldrig kom en besked om at stå op for, hvorefter appen rettede tilstanden selv. Rettelsen er allerede sket, og selve hændelsen er ældre, så brug det til at holde tilstande korrekte, ikke til at starte en morgenrutine.",
+          "ru": "Срабатывает, когда Withings оценил ночь, по которой не пришло уведомление о подъёме, и приложение само исправило состояние. Исправление уже выполнено, а само событие произошло раньше, поэтому используйте это для поддержания верных состояний, а не для запуска утренней рутины.",
+          "pl": "Uruchamia się, gdy Withings ocenił noc, dla której nie dotarło powiadomienie o wstaniu, a aplikacja sama poprawiła stan. Poprawka już nastąpiła, a samo zdarzenie jest starsze, więc używaj tego do utrzymywania poprawnych stanów, a nie do uruchamiania porannej rutyny.",
+          "ko": "Withings가 하룻밤의 점수를 계산했지만 기상 알림이 도착하지 않아 앱이 스스로 상태를 보정했을 때 실행됩니다. 보정은 이미 끝났고 실제 사건은 그보다 이전이므로, 아침 루틴을 시작하는 데가 아니라 상태를 올바르게 유지하는 데 사용하세요.",
+          "ar": "يعمل عندما يقيّم Withings ليلة لم يصل عنها أي إشعار بالنهوض من السرير، فيصحّح التطبيق الحالة بنفسه. التصحيح قد تمّ بالفعل والحدث نفسه أقدم، لذا استخدم هذا للحفاظ على صحة الحالات لا لبدء روتين صباحي."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=sleep_analyzer"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "clock",
+            "type": "string",
+            "title": {
+              "en": "Time you got up",
+              "no": "Tidspunktet du sto opp",
+              "nl": "Tijd waarop je opstond",
+              "de": "Uhrzeit des Aufstehens",
+              "fr": "Heure du lever",
+              "it": "Ora in cui ti sei alzato",
+              "sv": "Tiden du gick upp",
+              "es": "Hora en que te levantaste",
+              "da": "Tidspunktet du stod op",
+              "ru": "Время подъёма",
+              "pl": "Godzina wstania",
+              "ko": "기상 시각",
+              "ar": "وقت النهوض"
+            }
+          },
+          {
+            "name": "late_minutes",
+            "type": "number",
+            "title": {
+              "en": "Minutes before it was corrected",
+              "no": "Minutter før det ble rettet",
+              "nl": "Minuten voordat het werd gecorrigeerd",
+              "de": "Minuten bis zur Korrektur",
+              "fr": "Minutes avant la correction",
+              "it": "Minuti prima della correzione",
+              "sv": "Minuter innan det rättades",
+              "es": "Minutos antes de la corrección",
+              "da": "Minutter før det blev rettet",
+              "ru": "Минут до исправления",
+              "pl": "Minuty do poprawienia",
+              "ko": "보정까지 걸린 시간(분)",
+              "ar": "الدقائق قبل التصحيح"
+            }
           }
         ]
       },

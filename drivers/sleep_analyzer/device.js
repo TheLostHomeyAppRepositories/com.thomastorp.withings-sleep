@@ -596,12 +596,36 @@ class SleepAnalyzerDevice extends Homey.Device {
     const since = Number(this.getStoreValue('stateSince')) || 0;
 
     if (this.getCapabilityValue('withings_in_bed') === true && night.endMs > since) {
-      this.log('Backfill: Withings has scored a completed night since the last change, correcting to out of bed.');
+      const lateMinutes = Math.max(0, Math.round((Date.now() - night.endMs) / 60000));
+
+      this.log('Backfill: Withings has scored a completed night since the last change, '
+        + `correcting to out of bed (${lateMinutes} min after the fact).`);
       await this._setBedState(false, night.endMs, { silent: true });
 
-      if (!this.getCapabilityValue('withings_wakeup_time')) {
-        await this.setCapabilityValue('withings_wakeup_time', this._formatClock(night.endMs)).catch(this.error);
-      }
+      // Withings' own scoring is the better reading, and the value it replaces
+      // is a brief get-up from earlier in the same night. Leaving it made the
+      // device report a wake-up time older than its own bedtime, which reads
+      // as "still asleep" to anyone looking at the tile. Written
+      // unconditionally, unlike the blank-filling above: there the existing
+      // value is the only one there is, here it is known to be stale.
+      await this.setCapabilityValue('withings_wakeup_time', this._formatClock(night.endMs)).catch(this.error);
+
+      // Proof that a notification was owed and never arrived. Silence alone
+      // cannot tell a dead callback from a quiet night, and on a mat that
+      // reports once a day the silence window is longer than the night it
+      // would have to save. This is the signal that does not have to wait.
+      await this.setStoreValue('missedBedOutMs', night.endMs).catch(this.error);
+
+      this.driver.bedOutMissedTrigger.trigger(this, {
+        clock: this._formatClock(night.endMs),
+        late_minutes: lateMinutes
+      }).catch(err => this.error('Missed bed-out trigger failed:', err.message));
+
+      // Rebuild now rather than on the next six-hourly tick. A miss found in
+      // the afternoon would otherwise sit there until evening, and the very
+      // next delivery this pipe owes is tonight's bed-in.
+      await this.renewSubscriptions().catch(err =>
+        this.error('Renewal after a missed bed-out failed:', err.message));
     }
   }
 
@@ -713,27 +737,44 @@ class SleepAnalyzerDevice extends Homey.Device {
       return false;
     }
 
-    // Silence past the window the webhook is trusted for is the one symptom a
-    // dead-but-listed subscription produces, and rebuilding it is the only
-    // repair. Decided before the call so the log says which kind of renewal
-    // this was even when the call then fails.
+    // A dead-but-listed subscription announces itself two ways, and only one
+    // of them is proof. A night Withings scored that produced no bed-out here
+    // means a delivery was dropped; silence past the trusted window only means
+    // nobody has slept on the mat, which on this hardware is also what a
+    // holiday looks like. Rebuilding is the only repair for either. Decided
+    // before the call so the log says which kind of renewal this was even when
+    // the call then fails.
     // An explicit request always rebuilds. The spacing rule below exists to
     // stop the six-hourly timer from spending calls on a mat that is simply
     // unplugged; it has no business overruling someone who has just pressed
     // the button that asks for exactly this repair, and silently doing nothing
     // is the worst answer a repair button can give.
+    const missedEventMs = Number(this.getStoreValue('missedBedOutMs')) || null;
+    const lastForcedMs = Number(this.getStoreValue('lastForcedMs')) || null;
+
     const force = requested || shouldForceResubscribe({
       lastEventMs: Number(this.getStoreValue('lastEventMs')) || null,
-      lastForcedMs: Number(this.getStoreValue('lastForcedMs')) || null,
+      lastForcedMs,
+      missedEventMs,
       nowMs: Date.now(),
       trustedMs: WEBHOOK_TRUSTED_MS
     });
 
     if (force) {
-      this.log(requested
-        ? 'Rebuild requested by hand. Revoking and resubscribing the bed categories.'
-        : `Webhook silent beyond the trusted window (${this._sinceLastEvent()}). `
+      const proven = Boolean(missedEventMs) && (!lastForcedMs || missedEventMs > lastForcedMs);
+
+      if (requested) {
+        this.log('Rebuild requested by hand. Revoking and resubscribing the bed categories.');
+      } else if (proven) {
+        // Says which evidence it acted on, because the two are worth very
+        // different amounts when reading a log after the fact.
+        this.log('Withings scored a night this device never got a bed-out for. '
+          + 'The callback dropped a delivery, so the listing is worthless: '
+          + 'rebuilding the bed subscriptions.');
+      } else {
+        this.log(`Webhook silent beyond the trusted window (${this._sinceLastEvent()}). `
           + 'Rebuilding the bed subscriptions instead of trusting the listing.');
+      }
     }
 
     try {

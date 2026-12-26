@@ -13,6 +13,7 @@ const {
   summariseLastNight,
   formatDuration
 } = require('../../lib/bed-state');
+const { toMillis, isDeliveryBroken, deliveryCheckWorthwhile } = require('../../lib/session-age');
 
 /** Enough of an identifier to correlate log lines, too little to identify anyone. */
 function tag(value) {
@@ -727,6 +728,58 @@ class SleepAnalyzerDevice extends Homey.Device {
   }
 
   /**
+   * Asks the mat itself, through the one path the callback has nothing to do
+   * with, whether a delivery has been dropped.
+   *
+   * Withings reports `last_session_date` for every device on the profile, and
+   * the mat updates it by reporting in, not by the callback firing. So a mat
+   * that reported minutes ago while this device has not accepted an event in
+   * half a day is proof the pipe is dead, which is exactly the state the
+   * subscription listing reports as healthy. Three nights in December 2026
+   * were lost to trusting the listing alone.
+   *
+   * Costs one request, and is only called when local state already looks
+   * wrong, so a healthy device never pays for it. A failure to reach Withings
+   * returns false: this is a second opinion, and an unavailable second opinion
+   * must never be read as a verdict.
+   *
+   * @returns {Promise<boolean>}
+   */
+  async _deliveryLooksBroken() {
+    let reportedAtMs = null;
+
+    try {
+      const mats = sleepMonitors(await this.api.getDevices());
+
+      // Highest wins. More than one mat on a profile is a guest bed or a
+      // replaced unit, and the question is whether ANY of them reported.
+      for (const mat of mats) {
+        const ms = toMillis(mat.last_session_date);
+        if (ms !== null && (reportedAtMs === null || ms > reportedAtMs)) reportedAtMs = ms;
+      }
+    } catch (err) {
+      this.log(`Could not read the mat's own report, so the callback gets the benefit of the doubt: ${err.message}`);
+      return false;
+    }
+
+    const broken = isDeliveryBroken({
+      reportedAtMs,
+      lastEventMs: Number(this.getStoreValue('lastEventMs')) || null,
+      subscribedSinceMs: Number(this.getStoreValue('subscribedSinceMs')) || null,
+      bedOccupied: this.getCapabilityValue('withings_in_bed') === true,
+      nowMs: Date.now()
+    });
+
+    if (broken) {
+      const age = Math.round((Date.now() - reportedAtMs) / 60000);
+      this.log(`The mat reported to Withings ${age} min ago, but no bed event has arrived here `
+        + `in ${this._sinceLastEvent()}. Two sources disagree, so the subscription listing is wrong.`);
+    }
+
+    return broken;
+  }
+
+  /**
    * Verifies the bed-in and bed-out subscriptions still exist at Withings and
    * recreates any that vanished. This is the whole point of the app: the
    * official integration subscribes once at pair time and never checks again.
@@ -752,7 +805,7 @@ class SleepAnalyzerDevice extends Homey.Device {
     const missedEventMs = Number(this.getStoreValue('missedBedOutMs')) || null;
     const lastForcedMs = Number(this.getStoreValue('lastForcedMs')) || null;
 
-    const force = requested || shouldForceResubscribe({
+    let force = requested || shouldForceResubscribe({
       lastEventMs: Number(this.getStoreValue('lastEventMs')) || null,
       lastForcedMs,
       missedEventMs,
@@ -760,11 +813,31 @@ class SleepAnalyzerDevice extends Homey.Device {
       trustedMs: WEBHOOK_TRUSTED_MS
     });
 
+    let disagreed = false;
+    // Second source, and the one that would have caught December 2026 before
+    // the night was lost rather than after. The listing cannot be trusted and
+    // silence is weak, but the mat reports to Withings over a path the
+    // callback plays no part in, so the two can be made to disagree. Asked
+    // only when local state already looks wrong, and only when nothing has
+    // already decided to rebuild, so the healthy case costs no requests.
+    if (!force && deliveryCheckWorthwhile({
+      bedOccupied: this.getCapabilityValue('withings_in_bed') === true,
+      lastEventMs: Number(this.getStoreValue('lastEventMs')) || null,
+      subscribedSinceMs: Number(this.getStoreValue('subscribedSinceMs')) || null,
+      nowMs: Date.now()
+    })) {
+      disagreed = await this._deliveryLooksBroken();
+      if (disagreed) force = true;
+    }
+
     if (force) {
       const proven = Boolean(missedEventMs) && (!lastForcedMs || missedEventMs > lastForcedMs);
 
       if (requested) {
         this.log('Rebuild requested by hand. Revoking and resubscribing the bed categories.');
+      } else if (disagreed) {
+        this.log('The mat is reporting to Withings while nothing reaches this device. '
+          + 'That is a dropped delivery, not a quiet bed: rebuilding the bed subscriptions.');
       } else if (proven) {
         // Says which evidence it acted on, because the two are worth very
         // different amounts when reading a log after the fact.
@@ -786,6 +859,13 @@ class SleepAnalyzerDevice extends Homey.Device {
       // missing, which the next ordinary renewal repairs on its own, so it
       // must not consume the window that spaces these out.
       if (force) await this.setStoreValue('lastForcedMs', Date.now()).catch(this.error);
+
+      // A device that has never accepted a bed event has nothing for the
+      // two-source check to measure against, which is the worst case of all:
+      // a subscription that has never once delivered. This is that baseline.
+      if (!Number(this.getStoreValue('subscribedSinceMs'))) {
+        await this.setStoreValue('subscribedSinceMs', Date.now()).catch(this.error);
+      }
 
       // Count only. The profiles carry callback URLs with identifiers in them.
       for (const appli of WithingsApi.BED_APPLIS) {

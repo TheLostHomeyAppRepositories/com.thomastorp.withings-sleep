@@ -3,7 +3,9 @@
 const test = require('node:test');
 const assert = require('node:assert');
 
-const { toMillis, formatAge, isSilent, SILENT_AFTER } = require('../lib/session-age');
+const {
+  toMillis, formatAge, isSilent, isDeliveryBroken, deliveryCheckWorthwhile, SILENT_AFTER
+} = require('../lib/session-age');
 
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
@@ -167,4 +169,104 @@ test('the Norwegian wording keeps its Norwegian letters', () => {
 
   assert.strictEqual(strings.settings.profiles_age_days, '__n__ døgn siden');
   assert.match(strings.settings.profiles_silent, /døgn/);
+});
+
+// --- isDeliveryBroken -----------------------------------------------------
+
+/**
+ * The night of 26 December 2026, by its real numbers. The mat had reported to
+ * Withings 21 minutes earlier, the app had not accepted a bed event in 13.8
+ * hours, and the subscription listing said everything was fine. Three nights
+ * went that way before anyone compared the two.
+ */
+const BROKEN_NIGHT = {
+  reportedAtMs: 1798257423000,
+  lastEventMs: 1798257423000 - Math.round(13.8 * HOUR),
+  bedOccupied: false,
+  nowMs: 1798257423000 + 21 * MINUTE
+};
+
+test('a mat reporting while nothing arrives is a dropped delivery', () => {
+  assert.strictEqual(isDeliveryBroken(BROKEN_NIGHT), true);
+});
+
+test('an ordinary bed-out and the report behind it are not a disagreement', () => {
+  // The two land within minutes of each other when the pipe works, which is
+  // the case that must never trip this: it happens every single morning.
+  const now = BROKEN_NIGHT.nowMs;
+  assert.strictEqual(isDeliveryBroken({
+    reportedAtMs: now - 5 * MINUTE,
+    lastEventMs: now - 6 * MINUTE,
+    bedOccupied: false,
+    nowMs: now
+  }), false);
+});
+
+test('an occupied bed is never judged this way', () => {
+  // The mat reports for as long as someone lies on it, so the lag grows
+  // through the night with nothing wrong. A bed-in with no bed-out behind it
+  // is a different fault, caught by missedEventMs in bed-state.
+  assert.strictEqual(isDeliveryBroken({ ...BROKEN_NIGHT, bedOccupied: true }), false);
+});
+
+test('a mat that has itself gone quiet is a different fault', () => {
+  // Four days away. Nothing reported, nothing delivered, nothing to repair by
+  // rebuilding a subscription.
+  const now = BROKEN_NIGHT.nowMs;
+  assert.strictEqual(isDeliveryBroken({
+    reportedAtMs: now - 4 * DAY,
+    lastEventMs: now - 4 * DAY,
+    bedOccupied: false,
+    nowMs: now
+  }), false);
+});
+
+test('a missing report is not evidence of anything', () => {
+  assert.strictEqual(isDeliveryBroken({ ...BROKEN_NIGHT, reportedAtMs: null }), false);
+});
+
+test('a subscription that has never once delivered is still caught', () => {
+  // The worst case, and the one the silence rule in bed-state cannot see:
+  // lastEventMs is null, so there is no last event to measure against.
+  // subscribedSinceMs is the baseline that makes it visible.
+  const now = BROKEN_NIGHT.nowMs;
+  assert.strictEqual(isDeliveryBroken({
+    reportedAtMs: now - 10 * MINUTE,
+    lastEventMs: null,
+    subscribedSinceMs: now - 2 * DAY,
+    bedOccupied: false,
+    nowMs: now
+  }), true);
+});
+
+test('a freshly paired device is given time before it is accused', () => {
+  const now = BROKEN_NIGHT.nowMs;
+  assert.strictEqual(isDeliveryBroken({
+    reportedAtMs: now - MINUTE,
+    lastEventMs: null,
+    subscribedSinceMs: now - 5 * MINUTE,
+    bedOccupied: false,
+    nowMs: now
+  }), false);
+});
+
+// --- deliveryCheckWorthwhile ----------------------------------------------
+
+test('the cheap pre-check keeps a healthy device from spending a request', () => {
+  const now = BROKEN_NIGHT.nowMs;
+
+  // Event minutes old: nothing to suspect, so Withings is never asked.
+  assert.strictEqual(deliveryCheckWorthwhile({
+    bedOccupied: false, lastEventMs: now - 10 * MINUTE, nowMs: now
+  }), false);
+
+  // Half a day of nothing, with the bed empty: worth one request.
+  assert.strictEqual(deliveryCheckWorthwhile({
+    bedOccupied: false, lastEventMs: now - 12 * HOUR, nowMs: now
+  }), true);
+
+  // Nothing known at all. No baseline, no question to ask.
+  assert.strictEqual(deliveryCheckWorthwhile({
+    bedOccupied: false, lastEventMs: null, subscribedSinceMs: null, nowMs: now
+  }), false);
 });

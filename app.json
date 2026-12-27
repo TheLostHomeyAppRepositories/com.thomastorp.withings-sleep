@@ -927,19 +927,19 @@
     "withings_out_of_bed_count": {
       "type": "number",
       "title": {
-        "en": "Times out of bed last night",
-        "no": "Ganger ut av sengen i natt",
-        "nl": "Keer uit bed afgelopen nacht",
-        "de": "Aufstehvorgänge aus dem Bett letzte Nacht",
-        "fr": "Sorties du lit la nuit dernière",
-        "it": "Uscite dal letto ultima notte",
-        "sv": "Gånger ut ur sängen senaste natten",
-        "es": "Veces fuera de la cama anoche",
-        "da": "Gange ude af sengen sidste nat",
-        "ru": "Выходы из постели за ночь",
-        "pl": "Wyjścia z łóżka ostatniej nocy",
-        "ko": "어젯밤 침대에서 나온 횟수",
-        "ar": "مرات الخروج من السرير الليلة الماضية"
+        "en": "Times out of bed (Withings)",
+        "no": "Ganger ut av sengen (Withings)",
+        "nl": "Keer uit bed (Withings)",
+        "de": "Wie oft aufgestanden (Withings)",
+        "fr": "Sorties du lit (Withings)",
+        "it": "Uscite dal letto (Withings)",
+        "sv": "Gånger uppe (Withings)",
+        "es": "Veces fuera de la cama (Withings)",
+        "da": "Gange ude af sengen (Withings)",
+        "ru": "Выходы из постели (Withings)",
+        "pl": "Wyjścia z łóżka (Withings)",
+        "ko": "침대에서 나온 횟수 (Withings)",
+        "ar": "مرات الخروج من السرير (Withings)"
       },
       "getable": true,
       "setable": false,
@@ -992,6 +992,31 @@
       "setable": false,
       "uiComponent": "sensor",
       "icon": "/assets/capability-icons/notifications.svg"
+    },
+    "withings_bed_trips": {
+      "type": "number",
+      "title": {
+        "en": "Times out of bed last night",
+        "no": "Ganger ut av sengen i natt",
+        "nl": "Keer uit bed afgelopen nacht",
+        "de": "Wie oft nachts aufgestanden",
+        "fr": "Sorties du lit la nuit dernière",
+        "it": "Uscite dal letto ultima notte",
+        "sv": "Gånger uppe senaste natten",
+        "es": "Veces fuera de la cama anoche",
+        "da": "Gange ude af sengen sidste nat",
+        "ru": "Выходы из постели за ночь",
+        "pl": "Wyjścia z łóżka ostatniej nocy",
+        "ko": "어젯밤 침대에서 나온 횟수",
+        "ar": "مرات الخروج من السرير الليلة الماضية"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "decimals": 0,
+      "min": 0,
+      "icon": "/assets/capability-icons/time-out-of-bed.svg"
     }
   },
   "flow": {
@@ -1461,19 +1486,19 @@
             "name": "out_of_bed_count",
             "type": "number",
             "title": {
-              "en": "Times out of bed last night",
-              "no": "Ganger ut av sengen i natt",
-              "nl": "Keer uit bed afgelopen nacht",
-              "de": "Aufstehvorgänge aus dem Bett letzte Nacht",
-              "fr": "Sorties du lit la nuit dernière",
-              "it": "Uscite dal letto ultima notte",
-              "sv": "Gånger ut ur sängen senaste natten",
-              "es": "Veces fuera de la cama anoche",
-              "da": "Gange ude af sengen sidste nat",
-              "ru": "Выходы из постели за ночь",
-              "pl": "Wyjścia z łóżka ostatniej nocy",
-              "ko": "어젯밤 침대에서 나온 횟수",
-              "ar": "مرات الخروج من السرير الليلة الماضية"
+              "en": "Times out of bed (Withings)",
+              "no": "Ganger ut av sengen (Withings)",
+              "nl": "Keer uit bed (Withings)",
+              "de": "Wie oft aufgestanden (Withings)",
+              "fr": "Sorties du lit (Withings)",
+              "it": "Uscite dal letto (Withings)",
+              "sv": "Gånger uppe (Withings)",
+              "es": "Veces fuera de la cama (Withings)",
+              "da": "Gange ude af sengen (Withings)",
+              "ru": "Выходы из постели (Withings)",
+              "pl": "Wyjścia z łóżka (Withings)",
+              "ko": "침대에서 나온 횟수 (Withings)",
+              "ar": "مرات الخروج من السرير (Withings)"
             }
           }
         ]
@@ -1686,7 +1711,8 @@
         "withings_waso",
         "withings_out_of_bed_count",
         "withings_data_fetched",
-        "withings_last_bed_event"
+        "withings_last_bed_event",
+        "withings_bed_trips"
       ],
       "capabilitiesOptions": {
         "withings_in_bed": {

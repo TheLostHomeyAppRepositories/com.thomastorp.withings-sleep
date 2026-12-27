@@ -13,6 +13,8 @@ const {
   summariseLastNight,
   summaryOwnsTiles,
   countsAsNight,
+  tripsAfterReturn,
+  tripsFromEvents,
   formatDuration
 } = require('../../lib/bed-state');
 const { toMillis, isDeliveryBroken, deliveryCheckWorthwhile } = require('../../lib/session-age');
@@ -79,6 +81,7 @@ class SleepAnalyzerDevice extends Homey.Device {
     // Known from before an update that added the tile, and rewritten on every
     // start so it follows a change of language or timezone.
     await this._showMoment('withings_last_bed_event', this.getStoreValue('lastEventMs'));
+    await this._seedBedTrips();
 
     // Without a starting point the counters would sit empty until the next bed
     // event, which can be a whole day away. Anchor them to now instead; the
@@ -182,7 +185,8 @@ class SleepAnalyzerDevice extends Homey.Device {
       'withings_breathing_rate',
       ...METRIC_CAPABILITIES,
       'withings_data_fetched',
-      'withings_last_bed_event'
+      'withings_last_bed_event',
+      'withings_bed_trips'
     ];
 
     // Capabilities dropped from the app stay on devices that already have
@@ -414,8 +418,12 @@ class SleepAnalyzerDevice extends Homey.Device {
 
     this.log(`Webhook: appli ${event.appli}, ${event.inBed ? 'in bed' : 'out of bed'}, ${delivery}`);
 
-    this._recordEvent(verdict.key, eventMs)
+    // One at a time. Deliveries queued up during an outage arrive together, and
+    // a bed-in handled halfway through the bed-out before it reads old times.
+    this._bedEvents = (this._bedEvents || Promise.resolve())
+      .then(() => this._recordEvent(verdict.key, eventMs))
       .then(() => this._setBedState(event.inBed, eventMs))
+      .then(() => (event.inBed ? null : this._rememberBedOut(eventMs)))
       .catch(err => this.error('Could not handle bed event:', err));
   }
 
@@ -428,6 +436,16 @@ class SleepAnalyzerDevice extends Homey.Device {
     // Deliveries only. A bed state found by polling must not move this tile,
     // or it would hide the dead callback it is there to reveal.
     await this._showMoment('withings_last_bed_event', eventMs);
+  }
+
+  /**
+   * When the bed was last left. Not the same as stateSince: if a bed-in goes
+   * missing, the next bed-out changes no state but is still the one to measure
+   * the following return from.
+   */
+  async _rememberBedOut(ms) {
+    const known = Number(this.getStoreValue('lastBedOutMs')) || 0;
+    if (ms > known) await this.setStoreValue('lastBedOutMs', ms).catch(this.error);
   }
 
   /**
@@ -714,6 +732,15 @@ class SleepAnalyzerDevice extends Homey.Device {
     });
   }
 
+  /** Fill the trip count once, from the events already remembered. */
+  async _seedBedTrips() {
+    const shown = this.getCapabilityValue('withings_bed_trips');
+    if (shown !== null && shown !== undefined) return;
+
+    const trips = tripsFromEvents(this.getStoreValue('seenEvents'));
+    if (trips !== null) await this.setCapabilityValue('withings_bed_trips', trips).catch(this.error);
+  }
+
   /**
    * Show when something last happened; leave the tile blank if it never has.
    * Never throws: this runs in the path of a live bed event, and a tile that
@@ -742,6 +769,21 @@ class SleepAnalyzerDevice extends Homey.Device {
   async _setBedState(inBed, eventMs = Date.now(), { silent = false } = {}) {
     const previous = this.getCapabilityValue('withings_in_bed');
     await this.setCapabilityValue('withings_in_bed', inBed).catch(this.error);
+
+    // Before the silent branch: a return found after a restart is still a trip.
+    // Only from a known empty bed, since a new device has no night behind it.
+    if (inBed && previous !== true) {
+      const trips = tripsAfterReturn({
+        trips: this.getCapabilityValue('withings_bed_trips'),
+        outMs: previous === false
+          ? Math.max(Number(this.getStoreValue('lastBedOutMs')) || 0, Number(this.getStoreValue('stateSince')) || 0)
+          : null,
+        inMs: eventMs
+      });
+      await this.setCapabilityValue('withings_bed_trips', trips).catch(this.error);
+    }
+
+    if (previous === true && !inBed) await this._rememberBedOut(eventMs);
 
     if (silent && previous !== inBed) {
       this.log(`State reconciled to ${inBed ? 'in bed' : 'out of bed'} without firing Flows.`);
@@ -1046,7 +1088,13 @@ class SleepAnalyzerDevice extends Homey.Device {
       const silent = !this._reconciled;
       this._reconciled = true;
 
-      const inBed = deriveBedState(series, now, window);
+      let inBed = deriveBedState(series, now, window);
+
+      // Sleep data that ends when the bed was left is recent, but it is not
+      // someone in bed. A restart just after getting up used to read it as a
+      // return, and nothing would correct that until the next night.
+      const latestEndMs = Math.max(0, ...series.map(entry => Number(entry && entry.enddate) || 0)) * 1000;
+      if (inBed && latestEndMs <= (Number(this.getStoreValue('lastBedOutMs')) || 0)) inBed = null;
 
       // The one line that shows whether polling sees anything at all: without
       // it a silent webhook and an empty sleep series look identical.

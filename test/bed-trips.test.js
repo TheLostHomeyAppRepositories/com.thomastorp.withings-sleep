@@ -159,6 +159,7 @@ test('the two counts cannot be mistaken for each other in any language', () => {
   for (const language of Object.keys(manifest.name)) {
     assert.ok(ours.title[language], language);
     assert.ok(!ours.title[language].includes('Withings'), language);
+    assert.match(ours.title[language], /\(.+\)$/, language);
     assert.ok(theirs.title[language].includes('Withings'), language);
   }
 });

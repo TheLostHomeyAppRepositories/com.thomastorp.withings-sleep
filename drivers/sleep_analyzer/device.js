@@ -76,6 +76,10 @@ class SleepAnalyzerDevice extends Homey.Device {
 
     await this._addMissingCapabilities();
 
+    // Known from before an update that added the tile, and rewritten on every
+    // start so it follows a change of language or timezone.
+    await this._showMoment('withings_last_bed_event', this.getStoreValue('lastEventMs'));
+
     // Without a starting point the counters would sit empty until the next bed
     // event, which can be a whole day away. Anchor them to now instead; the
     // first real event replaces this with a true timestamp.
@@ -176,7 +180,9 @@ class SleepAnalyzerDevice extends Homey.Device {
       'withings_sleep_score',
       'withings_heart_rate',
       'withings_breathing_rate',
-      ...METRIC_CAPABILITIES
+      ...METRIC_CAPABILITIES,
+      'withings_data_fetched',
+      'withings_last_bed_event'
     ];
 
     // Capabilities dropped from the app stay on devices that already have
@@ -418,6 +424,10 @@ class SleepAnalyzerDevice extends Homey.Device {
     const seen = rememberEvent(key, this.getStoreValue('seenEvents') || []);
     await this.setStoreValue('seenEvents', seen).catch(this.error);
     await this.setStoreValue('lastEventMs', eventMs).catch(this.error);
+
+    // Deliveries only. A bed state found by polling must not move this tile,
+    // or it would hide the dead callback it is there to reveal.
+    await this._showMoment('withings_last_bed_event', eventMs);
   }
 
   /**
@@ -540,11 +550,19 @@ class SleepAnalyzerDevice extends Homey.Device {
       return;
     }
 
+    // Homey only moves a capability's own timestamp when the value changes, so
+    // a count that is 0 two nights running looks as if it stopped updating.
+    // This says when the figures were last read, whether or not they moved.
+    await this._showMoment('withings_data_fetched', now);
+
     if (night.endMs < newerThanMs) {
       // The night already on display is still being revised by Withings for a
       // while after it first appears, so the hourly sweep refreshes its figures
       // here. Metrics only: bedtime, the Flow card and the announce stay put.
-      if (night.endMs === this._summarySeenMs) {
+      // The stored value counts too: after a restart whose first fetch failed
+      // it is the only record of which night is on display.
+      const shownMs = this._summarySeenMs || Number(this.getStoreValue('summarySeenMs')) || 0;
+      if (night.endMs === shownMs) {
         await this._writeMetrics(night.metrics);
       }
 
@@ -675,6 +693,41 @@ class SleepAnalyzerDevice extends Homey.Device {
       minute: '2-digit',
       hour12: false
     });
+  }
+
+  /**
+   * Date as well as time, in Homey's language: these tiles exist to reveal that
+   * something stopped, and a bare "07:32" looks fresh on any day. The month is
+   * spelled out because 05.06 is read differently from country to country.
+   */
+  _formatMoment(epochMs) {
+    const i18n = this.homey.i18n;
+    const language = (i18n && i18n.getLanguage()) || 'en';
+
+    return new Date(epochMs).toLocaleString(`${language}-u-nu-latn`, {
+      timeZone: this.homey.clock.getTimezone(),
+      day: 'numeric',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23'
+    });
+  }
+
+  /**
+   * Show when something last happened; leave the tile blank if it never has.
+   * Never throws: this runs in the path of a live bed event, and a tile that
+   * cannot be drawn must not cost anyone the event itself.
+   */
+  async _showMoment(capability, epochMs) {
+    const ms = Number(epochMs);
+    if (!ms) return;
+
+    try {
+      await this.setCapabilityValue(capability, this._formatMoment(ms));
+    } catch (err) {
+      this.error(`Could not show ${capability}:`, err.message);
+    }
   }
 
   /**

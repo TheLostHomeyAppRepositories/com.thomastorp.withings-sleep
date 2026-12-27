@@ -1,6 +1,6 @@
 {
   "id": "com.thomastorp.withings-sleep",
-  "version": "1.8.10",
+  "version": "1.8.11",
   "compatibility": ">=12.2.0",
   "sdk": 3,
   "platforms": [
@@ -948,6 +948,50 @@
       "decimals": 0,
       "min": 0,
       "icon": "/assets/capability-icons/time-out-of-bed.svg"
+    },
+    "withings_data_fetched": {
+      "type": "string",
+      "title": {
+        "en": "Sleep data fetched",
+        "no": "Søvndata hentet",
+        "nl": "Slaapgegevens opgehaald",
+        "de": "Schlafdaten abgerufen",
+        "fr": "Données sommeil reçues",
+        "it": "Dati del sonno ricevuti",
+        "sv": "Sömndata hämtad",
+        "es": "Datos de sueño recibidos",
+        "da": "Søvndata hentet",
+        "ru": "Данные о сне получены",
+        "pl": "Pobrano dane snu",
+        "ko": "수면 데이터 수신",
+        "ar": "آخر جلب لبيانات النوم"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/last-night.svg"
+    },
+    "withings_last_bed_event": {
+      "type": "string",
+      "title": {
+        "en": "Last bed event",
+        "no": "Siste sengehendelse",
+        "nl": "Laatste bedgebeurtenis",
+        "de": "Letztes Bettereignis",
+        "fr": "Dernier signal du lit",
+        "it": "Ultimo evento del letto",
+        "sv": "Senaste sänghändelse",
+        "es": "Último evento de la cama",
+        "da": "Seneste sengehændelse",
+        "ru": "Последний сигнал кровати",
+        "pl": "Ostatni sygnał z łóżka",
+        "ko": "마지막 침대 알림",
+        "ar": "آخر إشعار من السرير"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/notifications.svg"
     }
   },
   "flow": {
@@ -1640,7 +1684,9 @@
         "withings_sleep_efficiency",
         "withings_sleep_latency",
         "withings_waso",
-        "withings_out_of_bed_count"
+        "withings_out_of_bed_count",
+        "withings_data_fetched",
+        "withings_last_bed_event"
       ],
       "capabilitiesOptions": {
         "withings_in_bed": {

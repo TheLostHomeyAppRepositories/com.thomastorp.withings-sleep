@@ -3,6 +3,10 @@
 Bed presence from the Withings Sleep Analyzer, built to survive the failure that
 kills the official integration.
 
+## Install
+
+In the Homey App Store: <https://homey.app/a/com.thomastorp.withings-sleep/>
+
 ## Why this exists
 
 Withings' notification API uses a **separate subscription per data category**
@@ -19,10 +23,11 @@ visible instead of silent.
 ## Screenshots
 
 <p>
-  <a href="docs/screenshots/device.jpg"><img src="docs/screenshots/device.jpg" alt="Device view" width="250"></a>
-  <a href="docs/screenshots/insights.jpg"><img src="docs/screenshots/insights.jpg" alt="Insights" width="250"></a>
-  <a href="docs/screenshots/timeline.jpg"><img src="docs/screenshots/timeline.jpg" alt="Timeline" width="250"></a>
+  <a href="docs/screenshots/device.png"><img src="docs/screenshots/device.png" alt="Bed presence" width="250"></a>
+  <a href="docs/screenshots/sleep-data.png"><img src="docs/screenshots/sleep-data.png" alt="Sleep data" width="250"></a>
 </p>
+
+The times and sleep values shown are sample data.
 
 ## Setup
 
@@ -163,8 +168,9 @@ Access tokens last 3 hours, refresh tokens 1 year.
 | Trigger | An out-of-bed event went missing |
 | Trigger | The Withings notification subscription is lost |
 | Trigger | A new sleep summary is available |
-| Trigger | Withings needs to be authorized again |
+| Trigger | The Withings connection needs authorizing again |
 | Condition | Someone is / isn't in bed |
+| Condition | Time in bed is / is not more than |
 | Action | Renew the Withings notification subscription |
 
 The subscription triggers are the point: if the callback ever lapses or starts
@@ -193,8 +199,6 @@ and requires Docker Desktop to be running; `--remote` uploads straight to the
 Homey Pro instead and needs no Docker.
 
 ## Publishing
-
-The app is at 1.7.11 and passes `homey app validate --level publish`.
 
 ```bash
 npm test

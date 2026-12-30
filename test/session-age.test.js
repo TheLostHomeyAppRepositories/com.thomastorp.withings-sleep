@@ -23,13 +23,13 @@ function translate(key, tokens) {
 // --- toMillis -------------------------------------------------------------
 
 test('toMillis turns Withings seconds into milliseconds', () => {
-  // 2026-12-24T12:06:36Z, the reading that ended the December 2026 outage.
-  assert.strictEqual(toMillis(1766577996), 1766577996000);
+  // 2023-11-14T22:13:20Z.
+  assert.strictEqual(toMillis(1700000000), 1700000000000);
 });
 
 test('toMillis accepts the seconds as a string', () => {
   // Withings is inconsistent about quoting its numbers across endpoints.
-  assert.strictEqual(toMillis('1766577996'), 1766577996000);
+  assert.strictEqual(toMillis('1700000000'), 1700000000000);
 });
 
 test('toMillis returns null when the field is missing or unusable', () => {
@@ -72,7 +72,7 @@ test('formatAge switches to hours exactly at the hour', () => {
 test('formatAge reports hours below a day', () => {
   const now = 2_000_000_000_000;
 
-  // The reading Thomas needs to recognise at a glance.
+  // The reading a user needs to recognise at a glance.
   assert.strictEqual(formatAge(now - 8 * HOUR, now, translate), 'settings.profiles_age_hours:8');
   assert.strictEqual(formatAge(now - 23 * HOUR, now, translate), 'settings.profiles_age_hours:23');
   // 7.9 hours is 7 hours, not 8: the unit is whole steps.
@@ -174,16 +174,15 @@ test('the Norwegian wording keeps its Norwegian letters', () => {
 // --- isDeliveryBroken -----------------------------------------------------
 
 /**
- * The night of 26 December 2026, by its real numbers. The mat had reported to
- * Withings 21 minutes earlier, the app had not accepted a bed event in 13.8
- * hours, and the subscription listing said everything was fine. Three nights
- * went that way before anyone compared the two.
+ * A night where the mat reports to Withings but no bed event reaches the app:
+ * the report is 20 minutes old, the last accepted event 14 hours older than
+ * that, and the subscription listing says everything is fine.
  */
 const BROKEN_NIGHT = {
-  reportedAtMs: 1798257423000,
-  lastEventMs: 1798257423000 - Math.round(13.8 * HOUR),
+  reportedAtMs: 1700000000000,
+  lastEventMs: 1700000000000 - 14 * HOUR,
   bedOccupied: false,
-  nowMs: 1798257423000 + 21 * MINUTE
+  nowMs: 1700000000000 + 20 * MINUTE
 };
 
 test('a mat reporting while nothing arrives is a dropped delivery', () => {
@@ -240,8 +239,8 @@ test('a subscription that has never once delivered is still caught', () => {
 });
 
 test('a morning report is still seen by a renewal that runs hours later', () => {
-  // The night that went unseen: the mat reported at wake-up and the next
-  // six-hourly renewal came too late for a six-hour window. A day covers it.
+  // A night can go unseen when the mat reports at wake-up and the next
+  // six-hourly renewal comes too late for a six-hour window. A day covers it.
   const now = BROKEN_NIGHT.nowMs;
   assert.strictEqual(isDeliveryBroken({
     reportedAtMs: now - 10 * HOUR,

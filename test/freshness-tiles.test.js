@@ -15,7 +15,7 @@ Module._load = originalLoad;
 
 const manifest = require('../app.json');
 
-const NIGHT_END = Date.UTC(2026, 11, 27, 6, 25);
+const NIGHT_END = Date.UTC(2026, 0, 15, 6, 0);
 const FETCHED = 'withings_data_fetched';
 const EVENT = 'withings_last_bed_event';
 
@@ -23,7 +23,7 @@ function makeDevice({ language = 'no', store = {}, getSleepSummary } = {}) {
   const device = new SleepAnalyzerDevice();
   const card = { trigger: async () => {} };
   const night = {
-    startdate: NIGHT_END / 1000 - 407 * 60,
+    startdate: NIGHT_END / 1000 - 420 * 60,
     enddate: NIGHT_END / 1000,
     data: { out_of_bed_count: 0 }
   };
@@ -59,13 +59,13 @@ async function at(ms, fn) {
 
 test('the fetched tile moves even when every figure is the same', async () => {
   const device = makeDevice();
-  await at(Date.UTC(2026, 11, 27, 6, 31), () => device._sweepForNewNight());
+  await at(Date.UTC(2026, 0, 15, 6, 6), () => device._sweepForNewNight());
   const first = device.caps[FETCHED];
 
-  await at(Date.UTC(2026, 11, 27, 7, 31), () => device._sweepForNewNight());
+  await at(Date.UTC(2026, 0, 15, 7, 6), () => device._sweepForNewNight());
 
-  assert.match(first, /27.*07:31/);
-  assert.match(device.caps[FETCHED], /27.*08:31/);
+  assert.match(first, /15.*07:06/);
+  assert.match(device.caps[FETCHED], /15.*08:06/);
   assert.strictEqual(device.caps.withings_out_of_bed_count, 0);
 });
 
@@ -88,10 +88,10 @@ test('a failed or empty answer does not count as fetched', async () => {
 
 test('an accepted bed event shows the time Withings stamped it', async () => {
   const device = makeDevice();
-  await device._recordEvent('key', Date.UTC(2026, 11, 27, 6, 32));
+  await device._recordEvent('key', Date.UTC(2026, 0, 15, 6, 7));
 
-  assert.match(device.caps[EVENT], /27.*07:32/);
-  assert.strictEqual(device.store.lastEventMs, Date.UTC(2026, 11, 27, 6, 32));
+  assert.match(device.caps[EVENT], /15.*07:07/);
+  assert.strictEqual(device.store.lastEventMs, Date.UTC(2026, 0, 15, 6, 7));
 });
 
 test('a mat that never reported an event keeps a blank tile', async () => {
@@ -109,7 +109,7 @@ test('a tile that cannot be drawn does not cost the bed event', async () => {
 
 test('the moment carries the date and 24-hour digits in every language', () => {
   for (const language of Object.keys(manifest.name)) {
-    const text = makeDevice({ language })._formatMoment(Date.UTC(2026, 11, 26, 23, 5));
+    const text = makeDevice({ language })._formatMoment(Date.UTC(2026, 0, 26, 23, 5));
     assert.match(text, /27/, language);
     // Danish writes 00.05, and that is correct Danish.
     assert.match(text, /00[:.]05/, language);

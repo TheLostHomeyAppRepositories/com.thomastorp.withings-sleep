@@ -368,8 +368,8 @@ test('an empty webhook body is not an event, so the caller can look elsewhere', 
 });
 
 test('a bed event parses the same from a query object as from a form body', () => {
-  const form = parseNotification('appli=50&userid=4819&date=1788621129');
-  const query = parseNotification({ appli: '50', userid: '4819', date: '1788621129' });
+  const form = parseNotification('appli=50&userid=12345678&date=1700000000');
+  const query = parseNotification({ appli: '50', userid: '12345678', date: '1700000000' });
 
   assert.deepStrictEqual(query, form);
   assert.strictEqual(query.inBed, true);
@@ -434,9 +434,9 @@ test('a device that has never seen a bed event is not rebuilt', () => {
 });
 
 test('silence beyond the trusted window rebuilds the subscriptions', () => {
-  // The reported fault: Withings answered that both categories were subscribed
-  // for forty hours straight while not one callback arrived, so every renewal
-  // reported success and changed nothing.
+  // The fault: Withings can answer that both categories are subscribed for days
+  // while not one callback arrives, so every renewal reports success and
+  // changes nothing.
   const dead = {
     ...FORCE_BASE,
     nowMs: FORCE_BASE.lastEventMs + 40 * 60 * 60 * 1000
@@ -477,10 +477,9 @@ test('continued silence rebuilds again once the window has passed', () => {
 });
 
 // A scored night with no bed-out is proof rather than suspicion, so it does
-// not wait out the silence window. 25 Dec 2026: the mat reported, Withings
-// scored the night, the app was up the whole time, and the subscription was
-// listed as healthy. Only the delivery was missing, and silence could not
-// have caught it until the following morning.
+// not wait out the silence window. The mat can report and Withings can score
+// the night, with the app up and the subscription listed as healthy, while no
+// bed event was delivered. Silence could not catch that until much later.
 const MISS_BASE = {
   ...FORCE_BASE,
   missedEventMs: FORCE_BASE.lastEventMs + 11 * 60 * 60 * 1000

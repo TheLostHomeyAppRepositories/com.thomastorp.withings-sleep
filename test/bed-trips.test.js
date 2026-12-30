@@ -17,11 +17,11 @@ const { tripsFromEvents } = require('../lib/bed-state');
 const manifest = require('../app.json');
 
 const TRIPS = 'withings_bed_trips';
-const at = (day, hour, minute) => Date.UTC(2026, 11, day, hour, minute);
+const at = (day, hour, minute) => Date.UTC(2026, 0, day, hour, minute);
 
-// Real sequences from a mat, true for into bed and false for out of it.
-const QUIET_THEN_ONE = [[true, at(26, 15, 46)], [false, at(26, 15, 48)], [true, at(26, 23, 37)], [false, at(27, 6, 26)], [true, at(27, 6, 32)]];
-const TWO_TRIPS = [[true, at(25, 1, 22)], [false, at(25, 1, 37)], [true, at(25, 1, 48)], [false, at(25, 2, 11)], [true, at(25, 3, 6)], [false, at(25, 14, 32)]];
+// Example sequences, true for into bed and false for out of it.
+const QUIET_THEN_ONE = [[true, at(26, 14, 0)], [false, at(26, 14, 5)], [true, at(26, 22, 0)], [false, at(27, 5, 30)], [true, at(27, 5, 40)]];
+const TWO_TRIPS = [[true, at(25, 1, 0)], [false, at(25, 1, 20)], [true, at(25, 1, 30)], [false, at(25, 2, 0)], [true, at(25, 2, 45)], [false, at(25, 7, 0)]];
 
 const keys = events => events.map(([inBed, ms]) => `${inBed ? 50 : 51}:1:mat:${ms / 1000}`);
 

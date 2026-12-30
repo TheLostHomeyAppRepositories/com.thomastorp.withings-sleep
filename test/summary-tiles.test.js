@@ -6,7 +6,7 @@ const assert = require('node:assert');
 const { summaryOwnsTiles } = require('../lib/bed-state');
 
 const HOUR = 60 * 60 * 1000;
-const bedOutAt = Date.UTC(2026, 11, 26, 6, 0); // the live bed-out, 06:00 UTC
+const bedOutAt = Date.UTC(2026, 0, 15, 6, 0); // the live bed-out, 06:00 UTC
 
 test('a scored night sets the tiles when the device is out of bed and the night ended with the bed-out', () => {
   assert.strictEqual(summaryOwnsTiles({

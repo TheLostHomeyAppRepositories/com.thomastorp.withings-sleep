@@ -49,10 +49,10 @@ module.exports = {
         // Withings still files every sleep mat under the name of the 2014
         // sensor it descends from, which no user recognises. Say what it is.
         entry.devices = list.map(d => {
-          // The field that would have ended a two-day hunt in five seconds:
-          // when Withings last heard from this device. Everything else on this
-          // screen describes what the login can see, which stays correct while
-          // a mat sits silent. No verdict is attached to it on purpose; the
+          // The field that shows at once whether the mat itself has stopped
+          // reporting: when Withings last heard from this device. Everything
+          // else on this screen describes what the login can see, which stays
+          // correct while a mat sits silent. No verdict is attached to it on purpose; the
           // number is shown and the reader judges it.
           const reportedAt = toMillis(d.last_session_date);
 

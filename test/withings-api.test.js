@@ -570,8 +570,8 @@ test('getMeasures decodes Withings\' integer-and-exponent values and sorts newes
     path: '/measure',
     action: 'getmeas',
     body: { status: 0, body: { measuregrps: [
-      { date: 1700000000, deviceid: 'dev1', measures: [{ type: 1, value: 84300, unit: -3 }] },
-      { date: 1700086400, deviceid: 'dev1', measures: [{ type: 1, value: 991, unit: -1 }, { type: 6, value: 2345, unit: -2 }] }
+      { date: 1700000000, deviceid: 'dev1', measures: [{ type: 1, value: 70000, unit: -3 }] },
+      { date: 1700086400, deviceid: 'dev1', measures: [{ type: 1, value: 715, unit: -1 }, { type: 6, value: 2000, unit: -2 }] }
     ] } }
   }]);
   const api = new WithingsApi({
@@ -583,12 +583,12 @@ test('getMeasures decodes Withings\' integer-and-exponent values and sorts newes
 
   const groups = await api.getMeasures({ types: [1, 6] });
 
-  // A weight of 84.3 kg arrives as 84300 with unit -3; the caller sees kilograms.
+  // A weight of 70 kg arrives as 70000 with unit -3; the caller sees kilograms.
   assert.strictEqual(groups.length, 2);
   assert.strictEqual(groups[0].date, 1700086400);
-  assert.ok(Math.abs(groups[0].values[1] - 99.1) < 1e-9);
-  assert.ok(Math.abs(groups[0].values[6] - 23.45) < 1e-9);
-  assert.ok(Math.abs(groups[1].values[1] - 84.3) < 1e-9);
+  assert.ok(Math.abs(groups[0].values[1] - 71.5) < 1e-9);
+  assert.ok(Math.abs(groups[0].values[6] - 20) < 1e-9);
+  assert.ok(Math.abs(groups[1].values[1] - 70) < 1e-9);
 
   const call = fetchImpl.calls.find(c => c.url.includes('/measure'));
   assert.strictEqual(call.params.meastypes, '1,6');
@@ -602,8 +602,8 @@ function liveTokens() {
 }
 
 test('force rebuilds a category Withings still lists', async () => {
-  // The reported fault. Both categories were listed for forty hours while no
-  // callback arrived, and because they were listed, nothing was ever rebuilt.
+  // Both categories can be listed as active while no callback arrives, and
+  // because they are listed, nothing would ever be rebuilt.
   const callbackUrl = 'https://webhooks.athom.com/webhook/abc?homey=xyz';
   const revoked = [];
   const subscribed = [];

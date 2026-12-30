@@ -684,7 +684,7 @@ class SleepAnalyzerDevice extends Homey.Device {
 
     // Out of bed, bedtime should be the start of the night that just ended, as
     // Withings scored it. A bed-in during the night has overwritten it with the
-    // return to bed, so a 6 h 42 min night could show a bedtime 3 h 40 min
+    // return to bed, so a 7 h night could show a bedtime only 4 h
     // before its wake-up time. Written here, after any reconciliation above, so
     // the state it reads is the corrected one.
     //
@@ -715,7 +715,7 @@ class SleepAnalyzerDevice extends Homey.Device {
 
   /**
    * Date as well as time, in Homey's language: these tiles exist to reveal that
-   * something stopped, and a bare "07:32" looks fresh on any day. The month is
+   * something stopped, and a bare "07:07" looks fresh on any day. The month is
    * spelled out because 05.06 is read differently from country to country.
    */
   _formatMoment(epochMs) {
@@ -875,8 +875,8 @@ class SleepAnalyzerDevice extends Homey.Device {
    * the mat updates it by reporting in, not by the callback firing. So a mat
    * that reported minutes ago while this device has not accepted an event in
    * half a day is proof the pipe is dead, which is exactly the state the
-   * subscription listing reports as healthy. Three nights in December 2026
-   * were lost to trusting the listing alone.
+   * subscription listing reports as healthy. Trusting the
+   * listing alone can lose whole nights.
    *
    * Costs one request, and is only called when local state already looks
    * wrong, so a healthy device never pays for it. A failure to reach Withings
@@ -954,8 +954,8 @@ class SleepAnalyzerDevice extends Homey.Device {
     });
 
     let disagreed = false;
-    // Second source, and the one that would have caught December 2026 before
-    // the night was lost rather than after. The listing cannot be trusted and
+    // Second source, and the one that catches the fault before a night is
+    // lost rather than after. The listing cannot be trusted and
     // silence is weak, but the mat reports to Withings over a path the
     // callback plays no part in, so the two can be made to disagree. Asked
     // only when local state already looks wrong, and only when nothing has

@@ -146,7 +146,7 @@ test('getSleepSummary requests the extended field list by default', async () => 
     return { series: [] };
   };
 
-  await api.getSleepSummary('2026-12-01', '2026-12-02');
+  await api.getSleepSummary('2026-01-01', '2026-01-02');
 
   assert.strictEqual(seen.length, 1);
   assert.deepStrictEqual(seen[0].split(','), [...SUMMARY_FIELDS, ...EXTRA_SUMMARY_FIELDS]);
@@ -163,7 +163,7 @@ test('if Withings rejects the extended field list, the original list is used', a
     return { series: [{ startdate: 1, enddate: 2 }] };
   };
 
-  const series = await api.getSleepSummary('2026-12-01', '2026-12-02');
+  const series = await api.getSleepSummary('2026-01-01', '2026-01-02');
 
   assert.deepStrictEqual(series, [{ startdate: 1, enddate: 2 }]);
   assert.strictEqual(seen.length, 2);
@@ -181,8 +181,8 @@ test('after one fallback the extended list is not retried on every call', async 
     return { series: [] };
   };
 
-  await api.getSleepSummary('2026-12-01', '2026-12-02');
-  await api.getSleepSummary('2026-12-03', '2026-12-04');
+  await api.getSleepSummary('2026-01-01', '2026-01-02');
+  await api.getSleepSummary('2026-01-03', '2026-01-04');
 
   assert.strictEqual(seen.length, 3, 'one failed attempt, then two base-list calls');
   assert.deepStrictEqual(seen[2].split(','), SUMMARY_FIELDS);
@@ -196,7 +196,7 @@ test('a rate limit is not treated as a field problem and does not fall back', as
     throw new WithingsError(429, 'HTTP 429');
   };
 
-  await assert.rejects(() => api.getSleepSummary('2026-12-01', '2026-12-02'), WithingsError);
+  await assert.rejects(() => api.getSleepSummary('2026-01-01', '2026-01-02'), WithingsError);
   assert.strictEqual(seen.length, 1);
 });
 
@@ -208,7 +208,7 @@ test('a network failure is not swallowed by the fallback', async () => {
     throw new TypeError('fetch failed');
   };
 
-  await assert.rejects(() => api.getSleepSummary('2026-12-01', '2026-12-02'), TypeError);
+  await assert.rejects(() => api.getSleepSummary('2026-01-01', '2026-01-02'), TypeError);
   assert.strictEqual(seen.length, 1);
 });
 

@@ -18,8 +18,8 @@ const { countsAsNight, minNightMinutes } = require('../lib/bed-state');
 const manifest = require('../app.json');
 
 const MINUTE = 60 * 1000;
-const NOW = Date.UTC(2026, 11, 26, 15, 48);
-const NIGHT = 586;
+const NOW = Date.UTC(2026, 0, 15, 14, 0);
+const NIGHT = 490;
 
 function makeDevice({ setting, caps = {}, store = {}, series = [] }) {
   const device = new SleepAnalyzerDevice();
@@ -28,7 +28,7 @@ function makeDevice({ setting, caps = {}, store = {}, series = [] }) {
 
   Object.assign(device, {
     fired,
-    caps: { withings_in_bed: false, withings_last_sleep_duration: NIGHT, withings_last_sleep_text: '9 h 46 min', ...caps },
+    caps: { withings_in_bed: false, withings_last_sleep_duration: NIGHT, withings_last_sleep_text: '8 h 10 min', ...caps },
     store: { ...store },
     homey: {
       __: key => (key === 'units.hour' ? 'h' : 'min'),
@@ -86,11 +86,11 @@ test('three minutes in bed leaves last night alone but still moves everything el
   const device = await stay(180, 3);
 
   assert.strictEqual(device.caps.withings_last_sleep_duration, NIGHT);
-  assert.strictEqual(device.caps.withings_last_sleep_text, '9 h 46 min');
+  assert.strictEqual(device.caps.withings_last_sleep_text, '8 h 10 min');
 
   assert.strictEqual(device.caps.withings_in_bed, false);
-  assert.strictEqual(device.caps.withings_bedtime, '16:45');
-  assert.strictEqual(device.caps.withings_wakeup_time, '16:48');
+  assert.strictEqual(device.caps.withings_bedtime, '14:57');
+  assert.strictEqual(device.caps.withings_wakeup_time, '15:00');
   assert.deepStrictEqual(device.fired, ['in', 'out']);
 });
 
@@ -128,7 +128,7 @@ test('starting up repairs a last night that a short stay had overwritten', async
   await device._backfillLastNight();
 
   assert.strictEqual(device.caps.withings_last_sleep_duration, NIGHT);
-  assert.strictEqual(device.caps.withings_last_sleep_text, '9 h 46 min');
+  assert.strictEqual(device.caps.withings_last_sleep_text, '8 h 10 min');
   assert.deepStrictEqual(device.fired, [], 'a repair is not a new night');
 });
 

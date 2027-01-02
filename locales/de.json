@@ -87,7 +87,7 @@
     "reauthorize": "Die Verbindung zu Withings muss erneut autorisiert werden. Entferne das Gerät und füge es wieder hinzu.",
     "subscription_degraded": "Die Echtzeit-Benachrichtigungen von Withings sind ausgefallen. Die Bettbelegung wird weiterhin aktualisiert, aber mit Verzögerung.",
     "not_listening": "Homey erfährt gerade nicht, wenn sich jemand ins Bett legt oder aufsteht, weil der Benachrichtigungsdienst nicht erreichbar ist. Meist ist das Internet ausgefallen, zum Beispiel nach einem Stromausfall. Die App verbindet sich von selbst wieder.",
-    "events_missed": "Homey hat von __from__ bis __to__ keine Bettmeldungen erhalten, der Bettstatus kann also falsch sein. Du kannst ihn in den Geräteeinstellungen unter Wartung korrigieren. Diese Meldung verschwindet beim nächsten Bettereignis.",
+    "events_missed": "Homey hat von __from__ bis __to__ keine Bettmeldungen erhalten, der Bettstatus kann also falsch sein. Du kannst ihn mit einer Taste in den Geräteeinstellungen korrigieren. Diese Meldung verschwindet beim nächsten Bettereignis.",
     "no_mat": "Das Withings-Profil, mit dem du dich angemeldet hast, hat keine Schlafmatte. Wenn dein Konto mehrere Profile hat, repariere das Gerät und melde dich mit dem Profil an, zu dem die Matte gehört. Wenn es nur eines hat, ist die Matte bei Withings einem Profil zugeordnet, das nicht mehr angezeigt wird: Öffne in der Withings-App die Einstellungen der Matte und weise sie dir selbst neu zu, oder entferne sie und füge sie erneut hinzu, und repariere dann das Gerät.",
     "missing_scope": "Withings hat keinen Zugriff auf Bettereignisse gewährt. Repariere das Gerät und akzeptiere alle angeforderten Berechtigungen."
   },

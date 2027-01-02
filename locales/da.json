@@ -87,7 +87,7 @@
     "reauthorize": "Forbindelsen til Withings skal godkendes igen. Fjern enheden, og tilføj den igen.",
     "subscription_degraded": "Realtidsnotifikationer fra Withings er nede. Tilstedeværelse i sengen opdateres stadig, men med forsinkelse.",
     "not_listening": "Homey får lige nu ikke besked, når nogen går i seng eller står op, fordi notifikationstjenesten ikke kan nås. Som regel er internettet nede, for eksempel efter et strømsvigt. Appen forbinder igen af sig selv.",
-    "events_missed": "Homey fik ingen sengenotifikationer fra __from__ til __to__, så sengestatussen kan være forkert. Du kan rette den i enhedens indstillinger under vedligeholdelse. Beskeden forsvinder ved næste sengehændelse.",
+    "events_missed": "Homey fik ingen sengenotifikationer fra __from__ til __to__, så sengestatussen kan være forkert. Du kan rette den med en knap i enhedens indstillinger. Beskeden forsvinder ved næste sengehændelse.",
     "no_mat": "Den Withings-profil, du loggede ind med, har ingen søvnmåtte. Hvis din konto har flere profiler, skal du reparere enheden og logge ind som den profil, måtten tilhører. Hvis der kun er én, har Withings knyttet måtten til en profil, som ikke længere vises: åbn måttens indstillinger i Withings-appen, og tildel den til dig selv, eller fjern den og tilføj den igen, og reparer derefter enheden.",
     "missing_scope": "Withings gav ikke adgang til sengehændelser. Reparer enheden, og accepter alle de tilladelser, den beder om."
   },

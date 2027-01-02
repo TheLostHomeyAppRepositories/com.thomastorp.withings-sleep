@@ -87,7 +87,7 @@
     "reauthorize": "Anslutningen till Withings måste auktoriseras på nytt. Ta bort enheten och lägg till den igen.",
     "subscription_degraded": "Realtidsnotiser från Withings fungerar inte. Närvaro i sängen uppdateras fortfarande, men med fördröjning.",
     "not_listening": "Just nu får Homey inte veta när någon lägger sig eller går upp, eftersom notistjänsten inte kan nås. Oftast ligger internet nere, till exempel efter ett strömavbrott. Appen ansluter igen av sig själv.",
-    "events_missed": "Homey fick inga sängnotiser från __from__ till __to__, så sängstatusen kan vara fel. Du kan rätta den i enhetens inställningar, under underhåll. Meddelandet försvinner vid nästa sänghändelse.",
+    "events_missed": "Homey fick inga sängnotiser från __from__ till __to__, så sängstatusen kan vara fel. Du kan rätta den med en knapp i enhetens inställningar. Meddelandet försvinner vid nästa sänghändelse.",
     "no_mat": "Withings-profilen du loggade in med har ingen sängmatta. Om ditt konto har flera profiler, reparera enheten och logga in som den som mattan tillhör. Om det bara finns en profil har Withings kopplat mattan till en profil som inte längre visas: öppna mattans inställningar i Withings-appen och tilldela den till dig själv, eller ta bort den och lägg till den igen, och reparera sedan enheten.",
     "missing_scope": "Withings gav inte åtkomst till sänghändelser. Reparera enheten och godkänn alla behörigheter som den ber om."
   },

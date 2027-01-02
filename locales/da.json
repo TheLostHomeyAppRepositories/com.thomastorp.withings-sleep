@@ -41,8 +41,6 @@
     "guide_step2_full": "Hver installation abonnerer med sit eget Homey-id tilføjet. Basis-URL'en ovenfor dækker dem alle, så du behøver normalt ikke at registrere denne:",
     "no_source": "ingen kilde, client secret mangler",
     "env_probe": "Miljøtjek: hvilke nøgler hver kilde faktisk leverer:",
-    "renew_started": "Fornyelsen er startet. Tjek status for Notifikationer på enheden om få sekunder.",
-    "refresh_started": "Opdateringen er startet. Tjek status på enheden om få sekunder.",
     "title": "Withings Sleep",
     "builtin_ready": "✓ Appen har sine egne Withings-legitimationsoplysninger. Du behøver ikke gøre noget.",
     "builtin_missing": "✗ Appen har ingen legitimationsoplysninger. Indtast dine egne under Avanceret.",
@@ -84,12 +82,24 @@
     "label_webhook": "Webhook"
   },
   "error": {
-    "reauthorize": "Forbindelsen til Withings skal godkendes igen. Fjern enheden, og tilføj den igen.",
-    "subscription_degraded": "Realtidsnotifikationer fra Withings er nede. Tilstedeværelse i sengen opdateres stadig, men med forsinkelse.",
+    "reauthorize": "Forbindelsen til Withings skal godkendes igen. Reparer enheden, og log ind hos Withings.",
+    "subscription_degraded": "Appen kunne ikke kontrollere sengenotifikationerne hos Withings, så Homey får måske ikke besked, når nogen går i seng eller står op. Appen prøver igen af sig selv.",
     "not_listening": "Homey får lige nu ikke besked, når nogen går i seng eller står op, fordi notifikationstjenesten ikke kan nås. Som regel er internettet nede, for eksempel efter et strømsvigt. Appen forbinder igen af sig selv.",
-    "events_missed": "Homey fik ingen sengenotifikationer fra __from__ til __to__, så sengestatussen kan være forkert. Du kan rette den med en knap i enhedens indstillinger. Beskeden forsvinder ved næste sengehændelse.",
-    "no_mat": "Den Withings-profil, du loggede ind med, har ingen søvnmåtte. Hvis din konto har flere profiler, skal du reparere enheden og logge ind som den profil, måtten tilhører. Hvis der kun er én, har Withings knyttet måtten til en profil, som ikke længere vises: åbn måttens indstillinger i Withings-appen, og tildel den til dig selv, eller fjern den og tilføj den igen, og reparer derefter enheden.",
+    "events_missed": "Homey fik ingen sengenotifikationer fra __from__ til __to__, så sengestatussen kan være forkert. Tryk på knappen i enhedens indstillinger med den status, der passer nu, så forsvinder beskeden. Den forsvinder også ved næste sengehændelse.",
+    "no_mat": "Den Withings-profil, du loggede ind med, har ingen søvnmåtte. Hvis din konto har flere profiler, skal du tilføje en ny enhed, logge ind som den profil, måtten tilhører, og derefter fjerne denne enhed. Hvis der kun er én, har Withings knyttet måtten til en profil, som ikke længere vises: åbn måttens indstillinger i Withings-appen, og tildel den til dig selv, eller fjern den og tilføj den igen, og reparer derefter enheden.",
     "missing_scope": "Withings gav ikke adgang til sengehændelser. Reparer enheden, og accepter alle de tilladelser, den beder om."
+  },
+  "notice": {
+    "working": "Spørger Withings. Det tager som regel nogle sekunder.",
+    "night": "Hentede den nyeste nat, Withings har, fra __from__ til __to__.",
+    "no_night": "Withings har ingen færdig nat fra de seneste to døgn.",
+    "bed_emptied": "Status stod stadig på \"I seng\" og er nu \"Ude af sengen\". Flows med kortet \"Nogen står ud af sengen\" er ikke startet.",
+    "night_failed": "Natten kunne ikke hentes fra Withings. Appen prøver igen inden for en time.",
+    "connected": "Sengenotifikationerne er forbundet.",
+    "set_in_bed": "Skiftet til \"I seng\". Eventuelle Flows med kortet \"Nogen går i seng\" er startet.",
+    "set_out_of_bed": "Skiftet til \"Ude af sengen\". Eventuelle Flows med kortet \"Nogen står ud af sengen\" er startet.",
+    "already_in_bed": "Status var allerede \"I seng\", så ingen Flows blev startet.",
+    "already_out_of_bed": "Status var allerede \"Ude af sengen\", så ingen Flows blev startet."
   },
   "units": {
     "hour": "t",
@@ -99,7 +109,7 @@
     "title": "Opret forbindelse til Withings igen",
     "instructions": "Der åbnes et loginvindue fra Withings. Log ind med den samme konto, som enheden blev tilføjet med, og giv adgang igen.",
     "done": "Forbindelsen er fornyet.",
-    "wrong_account": "Det var en anden Withings-konto end den, enheden blev tilføjet med. Log ind med den samme konto, eller tilføj en ny enhed for den anden konto.",
+    "wrong_account": "Det var en anden Withings-konto eller en anden profil end den, enheden blev tilføjet med. Log ind med den samme konto, og vælg den samme profil, eller tilføj en ny enhed til den anden.",
     "failed": "Loginnet blev ikke gennemført. Prøv igen."
   }
 }

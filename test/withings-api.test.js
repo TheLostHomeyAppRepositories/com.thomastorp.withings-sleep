@@ -630,9 +630,9 @@ test('force rebuilds a category Withings still lists', async () => {
     clientId: CLIENT_ID, clientSecret: CLIENT_SECRET, tokens: liveTokens(), fetchImpl
   });
 
-  const created = await api.ensureSubscriptions(callbackUrl, undefined, { force: true });
+  const missing = await api.ensureSubscriptions(callbackUrl, undefined, { force: true });
 
-  assert.deepStrictEqual(created, [50, 51]);
+  assert.deepStrictEqual(missing, [], 'rebuilt, but not missing');
   assert.deepStrictEqual(revoked, [50, 51]);
   assert.deepStrictEqual(subscribed, [50, 51]);
 });
@@ -691,7 +691,7 @@ test('force does not revoke a category that is already missing', async () => {
     clientId: CLIENT_ID, clientSecret: CLIENT_SECRET, tokens: liveTokens(), fetchImpl
   });
 
-  await api.ensureSubscriptions(callbackUrl, undefined, { force: true });
+  assert.deepStrictEqual(await api.ensureSubscriptions(callbackUrl, undefined, { force: true }), [50, 51]);
 
   assert.deepStrictEqual(revoked, []);
   assert.deepStrictEqual(subscribed, [50, 51]);

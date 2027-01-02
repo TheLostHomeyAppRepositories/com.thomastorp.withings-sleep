@@ -10,6 +10,9 @@ const CONFIG_KEYS = [
   'WEBHOOK_SECRET'
 ];
 
+// Homey itself has no limit when the cloud does not answer.
+const WEBHOOK_LIMIT_MS = 60 * 1000;
+
 class WithingsSleepApp extends Homey.App {
   async onInit() {
     this.registerFlowCards();
@@ -153,16 +156,25 @@ class WithingsSleepApp extends Homey.App {
     // Devices initialise in parallel; share the one registration in flight
     // instead of racing to create several.
     if (!this._webhookReady) {
-      this._webhookReady = this.homey.cloud.createWebhook(this.webhookId, this.webhookSecret, {})
-        .then(webhook => {
-          webhook.on('message', args => this._dispatchWebhook(args));
-          return webhook;
-        })
+      const webhook = this.homey.cloud.createWebhook(this.webhookId, this.webhookSecret, {})
+        .then(created => {
+          created.on('message', args => this._dispatchWebhook(args));
+          return created;
+        });
+
+      // An attempt that never ends would be the last one.
+      let timer;
+      const limit = new Promise((resolve, reject) => {
+        timer = this.homey.setTimeout(() => reject(new Error('Homey did not answer in time')), WEBHOOK_LIMIT_MS);
+      });
+
+      this._webhookReady = Promise.race([webhook, limit])
         .catch(err => {
           // Let the next device try again rather than caching a failure.
           this._webhookReady = null;
           throw err;
-        });
+        })
+        .finally(() => this.homey.clearTimeout(timer));
     }
 
     await this._webhookReady;
@@ -207,6 +219,10 @@ class WithingsSleepApp extends Homey.App {
         if (device.getCapabilityValue('withings_in_bed') !== true) return false;
         return Number(device.getCapabilityValue('withings_time_in_bed')) > Number(minutes);
       });
+
+    this.homey.flow
+      .getActionCard('withings_set_bed_status')
+      .registerRunListener(({ device, status }) => device.setBedStatus(status === 'in_bed'));
 
     this.homey.flow
       .getActionCard('withings_resubscribe')

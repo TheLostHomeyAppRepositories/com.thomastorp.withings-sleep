@@ -39,7 +39,7 @@ function fakeCloud() {
 
 function makeApp(cloud) {
   const app = new WithingsSleepApp();
-  app.homey = { cloud };
+  app.homey = { cloud, setTimeout, clearTimeout };
   app._config = key => ({ WEBHOOK_ID: 'id', WEBHOOK_SECRET: 'secret' })[key];
   app.log = () => {};
   app.errors = [];
@@ -107,6 +107,36 @@ test('a device that throws does not starve the others', async () => {
 
   assert.equal(healthy.got.length, 1);
   assert.equal(app.errors.length, 1);
+});
+
+test('a registration that never answers is given up, and the next attempt gets through', async () => {
+  const cloud = fakeCloud();
+  const app = makeApp(cloud);
+  const waits = [];
+  app.homey.setTimeout = (fn, ms) => waits.push({ fn, ms });
+  app.homey.clearTimeout = () => {};
+
+  const create = cloud.createWebhook;
+  let answer;
+  cloud.createWebhook = () => new Promise(resolve => { answer = () => resolve(create()); });
+  const first = app.subscribeWebhook(fakeDevice('a'));
+  assert.deepEqual(waits.map(wait => wait.ms), [60 * 1000]);
+  waits[0].fn();
+  await assert.rejects(first, /did not answer/);
+
+  cloud.createWebhook = create;
+  const device = fakeDevice('b');
+  await app.subscribeWebhook(device);
+  cloud.deliver({ body: { userid: '1' } });
+  await tick();
+  assert.equal(device.got.length, 1);
+
+  // The answer comes after all, and takes the place of the second one.
+  answer();
+  await tick();
+  cloud.deliver({ body: { userid: '1' } });
+  await tick();
+  assert.equal(device.got.length, 2);
 });
 
 test('a failed registration is retried by the next device', async () => {

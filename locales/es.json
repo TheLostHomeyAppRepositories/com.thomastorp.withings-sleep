@@ -41,8 +41,6 @@
     "guide_step2_full": "Cada instalación se suscribe con su propio ID de Homey añadido al final. La URL base de arriba las cubre todas, así que normalmente no necesitas registrar esta:",
     "no_source": "sin fuente, falta el client secret",
     "env_probe": "Sondeo del entorno, qué claves entrega realmente cada fuente:",
-    "renew_started": "Renovación iniciada. Comprueba el estado de Notificaciones en el dispositivo dentro de unos segundos.",
-    "refresh_started": "Actualización iniciada. Comprueba el estado en el dispositivo dentro de unos segundos.",
     "title": "Withings Sleep",
     "builtin_ready": "✓ La app tiene sus propias credenciales de Withings. No tienes que hacer nada.",
     "builtin_missing": "✗ La app no tiene credenciales. Introduce las tuyas en Avanzado.",
@@ -84,12 +82,24 @@
     "label_webhook": "Webhook"
   },
   "error": {
-    "reauthorize": "Hay que volver a autorizar la conexión con Withings. Elimina el dispositivo y vuelve a añadirlo.",
-    "subscription_degraded": "Las notificaciones en tiempo real de Withings no funcionan. La presencia en la cama sigue actualizándose, pero con retraso.",
+    "reauthorize": "Hay que volver a autorizar la conexión con Withings. Repara el dispositivo e inicia sesión en Withings.",
+    "subscription_degraded": "La app no ha podido comprobar las notificaciones de la cama con Withings, así que puede que Homey no se entere de cuándo alguien se acuesta o se levanta. La app lo vuelve a intentar sola.",
     "not_listening": "Ahora mismo Homey no se entera de cuándo alguien se acuesta o se levanta, porque no puede conectar con el servicio de notificaciones. Normalmente es porque no hay Internet, por ejemplo tras un corte de luz. La app se vuelve a conectar sola.",
-    "events_missed": "Homey no recibió notificaciones de la cama desde el __from__ hasta el __to__, así que el estado de la cama puede ser incorrecto. Puedes corregirlo con un botón en los ajustes del dispositivo. Este mensaje desaparece con el siguiente evento de la cama.",
-    "no_mat": "El perfil de Withings con el que iniciaste sesión no tiene ningún sensor de sueño. Si tu cuenta tiene varios perfiles, repara el dispositivo e inicia sesión con el perfil al que pertenece el sensor de sueño. Si solo tiene uno, Withings tiene el sensor de sueño asociado a un perfil que ya no muestra: en la app de Withings, abre los ajustes del sensor de sueño y asígnalo a tu perfil, o elimínalo y vuelve a añadirlo, y después repara el dispositivo.",
+    "events_missed": "Homey no recibió notificaciones de la cama desde el __from__ hasta el __to__, así que el estado de la cama puede ser incorrecto. En los ajustes del dispositivo, pulsa el botón que corresponde al estado actual de la cama y este mensaje desaparecerá. También desaparece con el siguiente evento de la cama.",
+    "no_mat": "El perfil de Withings con el que iniciaste sesión no tiene ningún sensor de sueño. Si tu cuenta tiene varios perfiles, añade un dispositivo nuevo, inicia sesión con el perfil al que pertenece el sensor de sueño y después elimina este dispositivo. Si solo tiene uno, Withings tiene el sensor de sueño asociado a un perfil que ya no muestra: en la app de Withings, abre los ajustes del sensor de sueño y asígnalo a tu perfil, o elimínalo y vuelve a añadirlo, y después repara el dispositivo.",
     "missing_scope": "Withings no concedió acceso a los eventos de la cama. Repara el dispositivo y acepta todos los permisos que solicita."
+  },
+  "notice": {
+    "working": "Consultando a Withings. Suele tardar unos segundos.",
+    "night": "Se ha obtenido la noche más reciente de Withings, desde el __from__ hasta el __to__.",
+    "no_night": "Withings no tiene ninguna noche terminada de los últimos dos días.",
+    "bed_emptied": "El estado seguía siendo «En la cama» y ahora es «Fuera de la cama». Los Flows con la tarjeta «Alguien se levanta de la cama» no se han iniciado.",
+    "night_failed": "No se ha podido obtener la noche de Withings. La app volverá a intentarlo en menos de una hora.",
+    "connected": "Las notificaciones de la cama están conectadas.",
+    "set_in_bed": "Cambiado a «En la cama». Los Flows con la tarjeta «Alguien se acuesta», si los hay, se han iniciado.",
+    "set_out_of_bed": "Cambiado a «Fuera de la cama». Los Flows con la tarjeta «Alguien se levanta de la cama», si los hay, se han iniciado.",
+    "already_in_bed": "El estado ya era «En la cama», así que no se ha iniciado ningún Flow.",
+    "already_out_of_bed": "El estado ya era «Fuera de la cama», así que no se ha iniciado ningún Flow."
   },
   "units": {
     "hour": "h",
@@ -99,7 +109,7 @@
     "title": "Volver a conectar con Withings",
     "instructions": "Se abrirá una ventana de inicio de sesión de Withings. Inicia sesión con la misma cuenta con la que se añadió el dispositivo y concede acceso de nuevo.",
     "done": "La conexión se ha renovado.",
-    "wrong_account": "Esa era una cuenta de Withings distinta de la que se usó para añadir el dispositivo. Inicia sesión con la misma cuenta, o añade un dispositivo nuevo para la otra cuenta.",
+    "wrong_account": "La cuenta de Withings o el perfil no son los que se usaron para añadir el dispositivo. Inicia sesión con la misma cuenta y elige el mismo perfil, o añade un dispositivo nuevo para el otro.",
     "failed": "El inicio de sesión no se completó. Inténtalo de nuevo."
   }
 }

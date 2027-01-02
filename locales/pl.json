@@ -41,8 +41,6 @@
     "guide_step2_full": "Każda instalacja subskrybuje z dołączonym własnym ID Homey. Powyższy adres bazowy obejmuje je wszystkie, więc zazwyczaj nie musisz rejestrować tego:",
     "no_source": "brak źródła, brakuje klucza tajnego klienta",
     "env_probe": "Sonda środowiska, czyli jakie klucze faktycznie dostarcza każde źródło:",
-    "renew_started": "Rozpoczęto odnawianie. Za kilka sekund sprawdź status powiadomień w urządzeniu.",
-    "refresh_started": "Rozpoczęto odświeżanie. Za kilka sekund sprawdź status w urządzeniu.",
     "title": "Withings Sleep",
     "builtin_ready": "✓ Aplikacja ma własne dane uwierzytelniające Withings. Nic nie musisz robić.",
     "builtin_missing": "✗ Aplikacja nie ma danych uwierzytelniających. Wpisz własne w sekcji Zaawansowane.",
@@ -84,12 +82,24 @@
     "label_webhook": "Webhook"
   },
   "error": {
-    "reauthorize": "Połączenie z Withings trzeba autoryzować ponownie. Usuń urządzenie i dodaj je jeszcze raz.",
-    "subscription_degraded": "Powiadomienia z Withings w czasie rzeczywistym nie działają. Obecność w łóżku nadal się aktualizuje, ale z opóźnieniem.",
+    "reauthorize": "Połączenie z Withings trzeba autoryzować ponownie. Napraw urządzenie i zaloguj się do Withings.",
+    "subscription_degraded": "Aplikacja nie mogła sprawdzić powiadomień z łóżka w Withings, więc Homey może nie otrzymać informacji, gdy ktoś kładzie się do łóżka lub z niego wstaje. Aplikacja spróbuje ponownie sama.",
     "not_listening": "Homey nie otrzymuje teraz informacji, gdy ktoś kładzie się do łóżka lub z niego wstaje, bo usługa powiadomień jest niedostępna. Zwykle nie działa internet, na przykład po awarii zasilania. Aplikacja połączy się ponownie sama.",
-    "events_missed": "Od __from__ do __to__ Homey nie otrzymywał powiadomień z łóżka, więc stan łóżka może być błędny. Możesz go poprawić przyciskiem w ustawieniach urządzenia. Ten komunikat zniknie przy następnym zdarzeniu.",
-    "no_mat": "Profil Withings, na który się zalogowano, nie ma maty do snu. Jeśli twoje konto ma kilka profili, napraw urządzenie i zaloguj się na ten, do którego należy mata. Jeśli ma tylko jeden, Withings przypisał matę do profilu, którego już nie pokazuje: w aplikacji Withings otwórz ustawienia maty i przypisz ją do siebie albo usuń ją i dodaj ponownie, a potem napraw urządzenie.",
+    "events_missed": "Od __from__ do __to__ Homey nie otrzymywał powiadomień z łóżka, więc stan łóżka może być błędny. Naciśnij w ustawieniach urządzenia przycisk zgodny z obecnym stanem łóżka, a ten komunikat zniknie. Zniknie też przy następnym zdarzeniu.",
+    "no_mat": "Profil Withings, na który się zalogowano, nie ma maty do snu. Jeśli twoje konto ma kilka profili, dodaj nowe urządzenie, zaloguj się na profil, do którego należy mata, a potem usuń obecne urządzenie. Jeśli ma tylko jeden, Withings przypisał matę do profilu, którego już nie pokazuje: w aplikacji Withings otwórz ustawienia maty i przypisz ją do siebie albo usuń ją i dodaj ponownie, a potem napraw urządzenie.",
     "missing_scope": "Withings nie przyznał dostępu do zdarzeń łóżka. Napraw urządzenie i zaakceptuj wszystkie uprawnienia, o które prosi."
+  },
+  "notice": {
+    "working": "Pobieranie danych z Withings. To zwykle trwa kilka sekund.",
+    "night": "Pobrano najnowszą noc z Withings, od __from__ do __to__.",
+    "no_night": "Withings nie ma żadnej zakończonej nocy z ostatnich dwóch dni.",
+    "bed_emptied": "Stan był nadal ustawiony na „W łóżku”, a teraz to „Poza łóżkiem”. Flow z kartą „Ktoś wstaje z łóżka” nie zostały uruchomione.",
+    "night_failed": "Nie udało się pobrać nocy z Withings. Aplikacja spróbuje ponownie w ciągu godziny.",
+    "connected": "Powiadomienia z łóżka są aktywne.",
+    "set_in_bed": "Zmieniono na „W łóżku”. Jeśli istnieją Flow z kartą „Ktoś kładzie się do łóżka”, zostały uruchomione.",
+    "set_out_of_bed": "Zmieniono na „Poza łóżkiem”. Jeśli istnieją Flow z kartą „Ktoś wstaje z łóżka”, zostały uruchomione.",
+    "already_in_bed": "Stan był już ustawiony na „W łóżku”, więc nie uruchomiono żadnego Flow.",
+    "already_out_of_bed": "Stan był już ustawiony na „Poza łóżkiem”, więc nie uruchomiono żadnego Flow."
   },
   "units": {
     "hour": "godz.",
@@ -99,7 +109,7 @@
     "title": "Połącz się ponownie z Withings",
     "instructions": "Zaloguj się na to samo konto, którego użyto do dodania urządzenia, i ponownie udziel dostępu.",
     "done": "Połączenie zostało odnowione.",
-    "wrong_account": "To było inne konto Withings niż to, którego użyto do dodania urządzenia. Zaloguj się na to samo konto albo dodaj nowe urządzenie dla drugiego konta.",
+    "wrong_account": "To było inne konto Withings lub inny profil niż przy dodawaniu urządzenia. Zaloguj się na to samo konto i wybierz ten sam profil albo dodaj nowe urządzenie dla drugiego.",
     "failed": "Logowanie nie zostało ukończone. Spróbuj ponownie."
   }
 }

@@ -41,8 +41,6 @@
     "guide_step2_full": "Elke installatie abonneert zich met zijn eigen Homey-ID erachter. De basis-URL hierboven dekt ze allemaal, dus deze hoef je normaal gesproken niet te registreren:",
     "no_source": "geen bron, client secret ontbreekt",
     "env_probe": "Omgevingscontrole, welke sleutels elke bron daadwerkelijk aanlevert:",
-    "renew_started": "Vernieuwen gestart. Controleer over een paar seconden de status Meldingen op het apparaat.",
-    "refresh_started": "Verversen gestart. Controleer over een paar seconden de status op het apparaat.",
     "title": "Withings Sleep",
     "builtin_ready": "✓ De app heeft eigen Withings-inloggegevens. Je hoeft niets te doen.",
     "builtin_missing": "✗ De app heeft geen inloggegevens. Voer je eigen gegevens in onder Geavanceerd.",
@@ -84,12 +82,24 @@
     "label_webhook": "Webhook"
   },
   "error": {
-    "reauthorize": "De verbinding met Withings moet opnieuw worden geautoriseerd. Verwijder het apparaat en voeg het opnieuw toe.",
-    "subscription_degraded": "Realtimemeldingen van Withings zijn niet beschikbaar. Aanwezigheid in bed wordt nog steeds bijgewerkt, maar met vertraging.",
+    "reauthorize": "De verbinding met Withings moet opnieuw worden geautoriseerd. Repareer het apparaat en log in bij Withings.",
+    "subscription_degraded": "De app kon de bedmeldingen niet controleren bij Withings, dus Homey krijgt mogelijk geen bericht wanneer iemand in of uit bed stapt. De app probeert het vanzelf opnieuw.",
     "not_listening": "Homey krijgt op dit moment geen bericht wanneer iemand in of uit bed stapt, omdat de meldingsdienst niet bereikbaar is. Meestal ligt het internet eruit, bijvoorbeeld na een stroomstoring. De app maakt vanzelf weer verbinding.",
-    "events_missed": "Homey kreeg van __from__ tot __to__ geen bedmeldingen, dus de bedstatus kan onjuist zijn. Je kunt die corrigeren met een knop in de apparaatinstellingen. Dit bericht verdwijnt bij de volgende bedgebeurtenis.",
-    "no_mat": "Het Withings-profiel waarmee je bent ingelogd heeft geen slaapmat. Als je account meerdere profielen heeft, repareer dan het apparaat en log in als het profiel waar de mat bij hoort. Als er maar één profiel is, heeft Withings de mat gekoppeld aan een profiel dat niet meer wordt getoond: open in de Withings-app de instellingen van de mat en wijs hem opnieuw aan jezelf toe, of verwijder hem en voeg hem opnieuw toe, en repareer daarna het apparaat.",
+    "events_missed": "Homey kreeg van __from__ tot __to__ geen bedmeldingen, dus de bedstatus kan onjuist zijn. Druk in de apparaatinstellingen op de knop met de status die nu klopt, dan verdwijnt dit bericht. Het verdwijnt ook bij de volgende bedgebeurtenis.",
+    "no_mat": "Het Withings-profiel waarmee je bent ingelogd heeft geen slaapmat. Als je account meerdere profielen heeft, voeg dan een nieuw apparaat toe, log in als het profiel waar de mat bij hoort en verwijder daarna dit apparaat. Als er maar één profiel is, heeft Withings de mat gekoppeld aan een profiel dat niet meer wordt getoond: open in de Withings-app de instellingen van de mat en wijs hem opnieuw aan jezelf toe, of verwijder hem en voeg hem opnieuw toe, en repareer daarna het apparaat.",
     "missing_scope": "Withings heeft geen toegang gegeven tot bedgebeurtenissen. Repareer het apparaat en accepteer alle gevraagde toestemmingen."
+  },
+  "notice": {
+    "working": "Bezig met opvragen bij Withings. Dit duurt meestal een paar seconden.",
+    "night": "De nieuwste nacht van Withings is opgehaald, van __from__ tot __to__.",
+    "no_night": "Withings heeft geen voltooide nacht van de afgelopen twee dagen.",
+    "bed_emptied": "De status stond nog op \"In bed\" en is nu \"Uit bed\". Flows met de kaart \"Iemand stapt uit bed\" zijn niet gestart.",
+    "night_failed": "De nacht kon niet bij Withings worden opgehaald. De app probeert het binnen een uur opnieuw.",
+    "connected": "De bedmeldingen zijn verbonden.",
+    "set_in_bed": "Gewijzigd naar \"In bed\". Eventuele Flows met de kaart \"Iemand stapt in bed\" zijn gestart.",
+    "set_out_of_bed": "Gewijzigd naar \"Uit bed\". Eventuele Flows met de kaart \"Iemand stapt uit bed\" zijn gestart.",
+    "already_in_bed": "De status was al \"In bed\", dus er zijn geen Flows gestart.",
+    "already_out_of_bed": "De status was al \"Uit bed\", dus er zijn geen Flows gestart."
   },
   "units": {
     "hour": "u",
@@ -99,7 +109,7 @@
     "title": "Opnieuw verbinden met Withings",
     "instructions": "Er opent een Withings-inlogvenster. Log in met hetzelfde account waarmee het apparaat is toegevoegd en geef opnieuw toegang.",
     "done": "De verbinding is vernieuwd.",
-    "wrong_account": "Dat was een ander Withings-account dan waarmee het apparaat is toegevoegd. Log in met hetzelfde account, of voeg een nieuw apparaat toe voor het andere account.",
+    "wrong_account": "Dat was een ander Withings-account of een ander profiel dan waarmee het apparaat is toegevoegd. Log in met hetzelfde account en kies hetzelfde profiel, of voeg een nieuw apparaat toe voor het andere.",
     "failed": "Het inloggen is niet voltooid. Probeer het opnieuw."
   }
 }

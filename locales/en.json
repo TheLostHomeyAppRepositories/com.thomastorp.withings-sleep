@@ -41,8 +41,6 @@
     "guide_step2_full": "Each installation subscribes with its own Homey id appended. The base URL above covers them all, so you normally do not need to register this one:",
     "no_source": "no source, client secret missing",
     "env_probe": "Environment probe, which keys each source actually delivers:",
-    "renew_started": "Renewal started. Check the Notifications status on the device in a few seconds.",
-    "refresh_started": "Refresh started. Check the status on the device in a few seconds.",
     "title": "Withings Sleep",
     "builtin_ready": "✓ The app has its own Withings credentials. Nothing is required of you.",
     "builtin_missing": "✗ The app has no credentials. Enter your own under Advanced.",
@@ -84,12 +82,24 @@
     "label_webhook": "Webhook"
   },
   "error": {
-    "reauthorize": "The connection to Withings must be authorized again. Remove the device and add it back.",
-    "subscription_degraded": "Realtime notifications from Withings are down. Bed presence still updates, but with a delay.",
+    "reauthorize": "The connection to Withings must be authorized again. Repair the device and sign in to Withings.",
+    "subscription_degraded": "The app could not check the bed notifications with Withings, so Homey may not be told when someone gets into or out of bed. The app tries again by itself.",
     "not_listening": "Homey is not told when someone gets into or out of bed right now, because it cannot reach the notification service. Usually the internet is down, for example after a power cut. The app reconnects by itself.",
-    "events_missed": "Homey got no bed notifications from __from__ to __to__, so the bed status may be wrong. You can correct it with a button in the device settings. This message goes away at the next bed event.",
-    "no_mat": "The Withings profile you signed in with has no sleep mat. If your account has several profiles, repair the device and sign in as the one the mat belongs to. If it has only one, Withings has the mat attached to a profile it no longer shows: in the Withings app, open the mat's settings and reassign it to yourself, or remove it and add it again, then repair the device.",
+    "events_missed": "Homey got no bed notifications from __from__ to __to__, so the bed status may be wrong. Press the button in the device settings that matches how the bed is now, and this message goes away. It also goes away at the next bed event.",
+    "no_mat": "The Withings profile you signed in with has no sleep mat. If your account has several profiles, add a new device, sign in as the one the mat belongs to, and then remove this device. If it has only one, Withings has the mat attached to a profile it no longer shows: in the Withings app, open the mat's settings and reassign it to yourself, or remove it and add it again, then repair the device.",
     "missing_scope": "Withings did not grant access to bed events. Repair the device and accept every permission it asks for."
+  },
+  "notice": {
+    "working": "Asking Withings. This usually takes a few seconds.",
+    "night": "Fetched the newest night Withings has, from __from__ to __to__.",
+    "no_night": "Withings has no finished night from the last two days.",
+    "bed_emptied": "The status was still \"In bed\" and is now \"Out of bed\". Flows with the card \"Someone gets out of bed\" have not been started.",
+    "night_failed": "Could not fetch the night from Withings. The app tries again within an hour.",
+    "connected": "The bed notifications are connected.",
+    "set_in_bed": "Changed to \"In bed\". Any Flows with the card \"Someone gets into bed\" have been started.",
+    "set_out_of_bed": "Changed to \"Out of bed\". Any Flows with the card \"Someone gets out of bed\" have been started.",
+    "already_in_bed": "The status already was \"In bed\", so no Flows were started.",
+    "already_out_of_bed": "The status already was \"Out of bed\", so no Flows were started."
   },
   "units": {
     "hour": "h",
@@ -99,7 +109,7 @@
     "title": "Reconnect to Withings",
     "instructions": "A Withings login window will open. Sign in with the same account the device was added with, and grant access again.",
     "done": "The connection has been renewed.",
-    "wrong_account": "That was a different Withings account than the device was added with. Sign in with the same account, or add a new device for the other account.",
+    "wrong_account": "That was a different Withings account or profile than the device was added with. Sign in with the same account and choose the same profile, or add a new device for the other one.",
     "failed": "Sign-in did not complete. Please try again."
   }
 }

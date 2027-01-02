@@ -41,8 +41,6 @@
     "guide_step2_full": "Varje installation prenumererar med sitt eget Homey-ID bifogat i slutet. Bas-URL:en ovan täcker alla, så du behöver normalt inte registrera den här:",
     "no_source": "ingen källa, client secret saknas",
     "env_probe": "Miljösond, vilka nycklar varje källa faktiskt levererar:",
-    "renew_started": "Förnyelsen har startat. Kontrollera statusen för Notiser på enheten om några sekunder.",
-    "refresh_started": "Uppdateringen har startat. Kontrollera statusen på enheten om några sekunder.",
     "title": "Withings Sleep",
     "builtin_ready": "✓ Appen har egna Withings-uppgifter. Du behöver inte göra något.",
     "builtin_missing": "✗ Appen saknar inloggningsuppgifter. Ange dina egna under Avancerat.",
@@ -65,7 +63,7 @@
     "profiles_none": "Ingen enhet är parkopplad än, så det finns ingen Withings-inloggning att fråga.",
     "profiles_user": "profil",
     "profiles_devices": "Enheter",
-    "profiles_no_devices": "inga. Den här inloggningen ser inga enheter alls; sängmattan ligger på en profil som Withings inte visar för dig.",
+    "profiles_no_devices": "inga. Den här inloggningen ser inga enheter alls; sömnmattan ligger på en profil som Withings inte visar för dig.",
     "profiles_nights": "Poängsatta nätter, senaste 30 dagarna",
     "profiles_weight": "Senaste vägning",
     "profiles_reported": "Senast rapporterat till Withings",
@@ -84,12 +82,24 @@
     "label_webhook": "Webhook"
   },
   "error": {
-    "reauthorize": "Anslutningen till Withings måste auktoriseras på nytt. Ta bort enheten och lägg till den igen.",
-    "subscription_degraded": "Realtidsnotiser från Withings fungerar inte. Närvaro i sängen uppdateras fortfarande, men med fördröjning.",
+    "reauthorize": "Anslutningen till Withings måste auktoriseras på nytt. Reparera enheten och logga in på Withings.",
+    "subscription_degraded": "Appen kunde inte kontrollera sängnotiserna hos Withings, så Homey kanske inte får veta när någon lägger sig eller går upp. Appen försöker igen av sig själv.",
     "not_listening": "Just nu får Homey inte veta när någon lägger sig eller går upp, eftersom notistjänsten inte kan nås. Oftast ligger internet nere, till exempel efter ett strömavbrott. Appen ansluter igen av sig själv.",
-    "events_missed": "Homey fick inga sängnotiser från __from__ till __to__, så sängstatusen kan vara fel. Du kan rätta den med en knapp i enhetens inställningar. Meddelandet försvinner vid nästa sänghändelse.",
-    "no_mat": "Withings-profilen du loggade in med har ingen sängmatta. Om ditt konto har flera profiler, reparera enheten och logga in som den som mattan tillhör. Om det bara finns en profil har Withings kopplat mattan till en profil som inte längre visas: öppna mattans inställningar i Withings-appen och tilldela den till dig själv, eller ta bort den och lägg till den igen, och reparera sedan enheten.",
+    "events_missed": "Homey fick inga sängnotiser från __from__ till __to__, så sängstatusen kan vara fel. Tryck på knappen i enhetens inställningar med den status som stämmer nu, så försvinner meddelandet. Det försvinner också vid nästa sänghändelse.",
+    "no_mat": "Withings-profilen du loggade in med har ingen sömnmatta. Om ditt konto har flera profiler, lägg till en ny enhet, logga in som den som mattan tillhör och ta sedan bort den här enheten. Om det bara finns en profil har Withings kopplat mattan till en profil som inte längre visas: öppna mattans inställningar i Withings-appen och tilldela den till dig själv, eller ta bort den och lägg till den igen, och reparera sedan enheten.",
     "missing_scope": "Withings gav inte åtkomst till sänghändelser. Reparera enheten och godkänn alla behörigheter som den ber om."
+  },
+  "notice": {
+    "working": "Frågar Withings. Det tar oftast några sekunder.",
+    "night": "Hämtade den senaste natten som Withings har, från __from__ till __to__.",
+    "no_night": "Withings har ingen färdig natt från de senaste två dygnen.",
+    "bed_emptied": "Statusen stod fortfarande på ”I sängen” och är nu ”Utanför sängen”. Flows med kortet ”Någon går upp ur sängen” har inte startats.",
+    "night_failed": "Natten kunde inte hämtas från Withings. Appen försöker igen inom en timme.",
+    "connected": "Sängnotiserna är anslutna.",
+    "set_in_bed": "Ändrat till ”I sängen”. Eventuella Flows med kortet ”Någon går och lägger sig” har startats.",
+    "set_out_of_bed": "Ändrat till ”Utanför sängen”. Eventuella Flows med kortet ”Någon går upp ur sängen” har startats.",
+    "already_in_bed": "Statusen var redan ”I sängen”, så inga Flows startades.",
+    "already_out_of_bed": "Statusen var redan ”Utanför sängen”, så inga Flows startades."
   },
   "units": {
     "hour": "h",
@@ -99,7 +109,7 @@
     "title": "Anslut till Withings igen",
     "instructions": "Ett inloggningsfönster från Withings öppnas. Logga in med samma konto som enheten lades till med och ge åtkomst på nytt.",
     "done": "Anslutningen har förnyats.",
-    "wrong_account": "Det var ett annat Withings-konto än det som enheten lades till med. Logga in med samma konto, eller lägg till en ny enhet för det andra kontot.",
+    "wrong_account": "Det var ett annat Withings-konto eller en annan profil än den som enheten lades till med. Logga in med samma konto och välj samma profil, eller lägg till en ny enhet för den andra.",
     "failed": "Inloggningen slutfördes inte. Försök igen."
   }
 }

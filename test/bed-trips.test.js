@@ -53,7 +53,7 @@ async function deliver(device, events) {
     device._onWebhookMessage({ body: { appli: inBed ? 50 : 51, userid: 1, deviceid: 'mat', startdate: ms / 1000 } });
     // lastEventMs is written in the queue, so let the queue drain only at the end.
   }
-  await device._bedEvents;
+  await device._bedTurn;
   return device;
 }
 

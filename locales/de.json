@@ -41,8 +41,6 @@
     "guide_step2_full": "Jede Installation abonniert mit angehängter eigener Homey-ID. Die Basis-URL oben deckt alle ab, daher musst du diese normalerweise nicht registrieren:",
     "no_source": "keine Quelle, Client Secret fehlt",
     "env_probe": "Umgebungsprüfung, welche Schlüssel jede Quelle tatsächlich liefert:",
-    "renew_started": "Erneuerung gestartet. Prüfe in einigen Sekunden den Status der Benachrichtigungen am Gerät.",
-    "refresh_started": "Aktualisierung gestartet. Prüfe in einigen Sekunden den Status am Gerät.",
     "title": "Withings Sleep",
     "builtin_ready": "✓ Die App hat eigene Withings-Zugangsdaten. Du musst nichts tun.",
     "builtin_missing": "✗ Die App hat keine Zugangsdaten. Gib unter Erweitert deine eigenen ein.",
@@ -84,12 +82,24 @@
     "label_webhook": "Webhook"
   },
   "error": {
-    "reauthorize": "Die Verbindung zu Withings muss erneut autorisiert werden. Entferne das Gerät und füge es wieder hinzu.",
-    "subscription_degraded": "Die Echtzeit-Benachrichtigungen von Withings sind ausgefallen. Die Bettbelegung wird weiterhin aktualisiert, aber mit Verzögerung.",
+    "reauthorize": "Die Verbindung zu Withings muss erneut autorisiert werden. Repariere das Gerät und melde dich bei Withings an.",
+    "subscription_degraded": "Die App konnte die Bettmeldungen bei Withings nicht prüfen. Homey erfährt deshalb möglicherweise nicht, wenn sich jemand ins Bett legt oder aufsteht. Die App versucht es von selbst erneut.",
     "not_listening": "Homey erfährt gerade nicht, wenn sich jemand ins Bett legt oder aufsteht, weil der Benachrichtigungsdienst nicht erreichbar ist. Meist ist das Internet ausgefallen, zum Beispiel nach einem Stromausfall. Die App verbindet sich von selbst wieder.",
-    "events_missed": "Homey hat von __from__ bis __to__ keine Bettmeldungen erhalten, der Bettstatus kann also falsch sein. Du kannst ihn mit einer Taste in den Geräteeinstellungen korrigieren. Diese Meldung verschwindet beim nächsten Bettereignis.",
-    "no_mat": "Das Withings-Profil, mit dem du dich angemeldet hast, hat keine Schlafmatte. Wenn dein Konto mehrere Profile hat, repariere das Gerät und melde dich mit dem Profil an, zu dem die Matte gehört. Wenn es nur eines hat, ist die Matte bei Withings einem Profil zugeordnet, das nicht mehr angezeigt wird: Öffne in der Withings-App die Einstellungen der Matte und weise sie dir selbst neu zu, oder entferne sie und füge sie erneut hinzu, und repariere dann das Gerät.",
+    "events_missed": "Homey hat vom __from__ bis __to__ keine Bettmeldungen erhalten, der Bettstatus kann also falsch sein. Drücke in den Geräteeinstellungen die Taste mit dem Status, der jetzt stimmt, dann verschwindet diese Meldung. Sie verschwindet auch beim nächsten Bettereignis.",
+    "no_mat": "Das Withings-Profil, mit dem du dich angemeldet hast, hat keine Schlafmatte. Wenn dein Konto mehrere Profile hat, füge ein neues Gerät hinzu, melde dich mit dem Profil an, zu dem die Matte gehört, und entferne danach dieses Gerät. Wenn es nur eines hat, ist die Matte bei Withings einem Profil zugeordnet, das nicht mehr angezeigt wird: Öffne in der Withings-App die Einstellungen der Matte und weise sie dir selbst neu zu, oder entferne sie und füge sie erneut hinzu, und repariere dann das Gerät.",
     "missing_scope": "Withings hat keinen Zugriff auf Bettereignisse gewährt. Repariere das Gerät und akzeptiere alle angeforderten Berechtigungen."
+  },
+  "notice": {
+    "working": "Withings wird abgefragt. Das dauert meist einige Sekunden.",
+    "night": "Die neueste Nacht von Withings wurde geladen, vom __from__ bis __to__.",
+    "no_night": "Withings hat keine abgeschlossene Nacht aus den letzten zwei Tagen.",
+    "bed_emptied": "Der Status stand noch auf „Im Bett“ und ist jetzt „Nicht im Bett“. Flows mit der Karte „Jemand steht aus dem Bett auf“ wurden nicht gestartet.",
+    "night_failed": "Die Nacht konnte nicht von Withings geladen werden. Die App versucht es innerhalb einer Stunde erneut.",
+    "connected": "Die Bettmeldungen sind verbunden.",
+    "set_in_bed": "Auf „Im Bett“ geändert. Falls es Flows mit der Karte „Jemand legt sich ins Bett“ gibt, wurden sie gestartet.",
+    "set_out_of_bed": "Auf „Nicht im Bett“ geändert. Falls es Flows mit der Karte „Jemand steht aus dem Bett auf“ gibt, wurden sie gestartet.",
+    "already_in_bed": "Der Status war bereits „Im Bett“, daher wurden keine Flows gestartet.",
+    "already_out_of_bed": "Der Status war bereits „Nicht im Bett“, daher wurden keine Flows gestartet."
   },
   "units": {
     "hour": "h",
@@ -99,7 +109,7 @@
     "title": "Erneut mit Withings verbinden",
     "instructions": "Ein Withings-Anmeldefenster wird geöffnet. Melde dich mit demselben Konto an, mit dem das Gerät hinzugefügt wurde, und erteile den Zugriff erneut.",
     "done": "Die Verbindung wurde erneuert.",
-    "wrong_account": "Das war ein anderes Withings-Konto als dasjenige, mit dem das Gerät hinzugefügt wurde. Melde dich mit demselben Konto an oder füge ein neues Gerät für das andere Konto hinzu.",
+    "wrong_account": "Das war ein anderes Withings-Konto oder ein anderes Profil als das, mit dem das Gerät hinzugefügt wurde. Melde dich mit demselben Konto an und wähle dasselbe Profil, oder füge für das andere ein neues Gerät hinzu.",
     "failed": "Die Anmeldung wurde nicht abgeschlossen. Bitte versuche es erneut."
   }
 }

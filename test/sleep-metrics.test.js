@@ -200,6 +200,82 @@ test('a rate limit is not treated as a field problem and does not fall back', as
   assert.strictEqual(seen.length, 1);
 });
 
+test('neither is a request that timed out, nor Withings asking for fewer of them', async () => {
+  for (const status of [0, 601]) {
+    const api = new WithingsApi({ clientId: 'c', clientSecret: 's' });
+    const seen = [];
+    let failing = true;
+    api._authed = async (p, params) => {
+      seen.push(params.data_fields);
+      if (failing) throw new WithingsError(status, 'not now');
+      return { series: [] };
+    };
+
+    await assert.rejects(() => api.getSleepSummary('2026-01-01', '2026-01-02'), WithingsError);
+    assert.strictEqual(seen.length, 1);
+    failing = false;
+    await api.getSleepSummary('2026-01-01', '2026-01-02');
+    assert.deepStrictEqual(seen[1].split(','), [...SUMMARY_FIELDS, ...EXTRA_SUMMARY_FIELDS]);
+  }
+});
+
+test('a refusal of both lists was not about the fields, and the next call asks for all of them', async () => {
+  const api = new WithingsApi({ clientId: 'c', clientSecret: 's' });
+  const seen = [];
+  let failing = true;
+  api._authed = async (p, params) => {
+    seen.push(params.data_fields);
+    if (failing) throw new WithingsError(2555, 'an error occurred');
+    return { series: [] };
+  };
+
+  await assert.rejects(() => api.getSleepSummary('2026-01-01', '2026-01-02'), WithingsError);
+  failing = false;
+  await api.getSleepSummary('2026-01-01', '2026-01-02');
+  assert.deepStrictEqual(seen.at(-1).split(','), [...SUMMARY_FIELDS, ...EXTRA_SUMMARY_FIELDS]);
+});
+
+test('the extended list is asked for again a day after it was refused', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-01-02T08:00:00Z') });
+  const api = new WithingsApi({ clientId: 'c', clientSecret: 's' });
+  const seen = [];
+  let refusing = true;
+  api._authed = async (p, params) => {
+    seen.push(params.data_fields);
+    if (refusing && params.data_fields.includes('wakeupcount')) throw new WithingsError(2555, 'an error occurred');
+    return { series: [] };
+  };
+
+  await api.getSleepSummary('2026-01-01', '2026-01-02');
+  refusing = false;
+  t.mock.timers.setTime(Date.parse('2026-01-03T07:00:00Z'));
+  await api.getSleepSummary('2026-01-02', '2026-01-03');
+  assert.deepStrictEqual(seen.at(-1).split(','), SUMMARY_FIELDS);
+  t.mock.timers.setTime(Date.parse('2026-01-03T09:00:00Z'));
+  await api.getSleepSummary('2026-01-02', '2026-01-03');
+  assert.deepStrictEqual(seen.at(-1).split(','), [...SUMMARY_FIELDS, ...EXTRA_SUMMARY_FIELDS]);
+});
+
+test('asked to, it goes for the extended list again at once', async () => {
+  const api = new WithingsApi({ clientId: 'c', clientSecret: 's' });
+  const seen = [];
+  api._authed = async (p, params) => {
+    const asked = params.data_fields.split(',').length;
+    seen.push(asked);
+    if (seen.length === 1) throw new WithingsError(293, 'invalid data field');
+    return { series: [] };
+  };
+
+  await api.getSleepSummary('2026-01-01', '2026-01-02');
+  await api.getSleepSummary('2026-01-03', '2026-01-04');
+  api.askForAllFigures();
+  await api.getSleepSummary('2026-01-05', '2026-01-06');
+
+  const [all, few] = [seen[0], SUMMARY_FIELDS.length];
+  assert.deepStrictEqual(seen, [all, few, few, all]);
+  assert.ok(all > few);
+});
+
 test('a network failure is not swallowed by the fallback', async () => {
   const api = new WithingsApi({ clientId: 'c', clientSecret: 's' });
   const seen = [];

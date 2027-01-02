@@ -41,8 +41,6 @@
     "guide_step2_full": "Chaque installation s'abonne avec son propre ID Homey en suffixe. L'URL de base ci-dessus les couvre toutes, vous n'avez donc normalement pas besoin d'enregistrer celle-ci :",
     "no_source": "aucune source, secret client manquant",
     "env_probe": "Sonde d'environnement, avec les clés réellement fournies par chaque source :",
-    "renew_started": "Renouvellement lancé. Vérifiez l'état des notifications sur l'appareil dans quelques secondes.",
-    "refresh_started": "Actualisation lancée. Vérifiez l'état sur l'appareil dans quelques secondes.",
     "title": "Withings Sleep",
     "builtin_ready": "✓ L'app dispose de ses propres identifiants Withings. Vous n'avez rien à faire.",
     "builtin_missing": "✗ L'app n'a pas d'identifiants. Saisissez les vôtres sous Avancé.",
@@ -84,12 +82,24 @@
     "label_webhook": "Webhook"
   },
   "error": {
-    "reauthorize": "La connexion à Withings doit être autorisée à nouveau. Supprimez l'appareil, puis ajoutez-le de nouveau.",
-    "subscription_degraded": "Les notifications en temps réel de Withings sont interrompues. La présence au lit est toujours mise à jour, mais avec un délai.",
+    "reauthorize": "La connexion à Withings doit être autorisée à nouveau. Réparez l'appareil et connectez-vous à Withings.",
+    "subscription_degraded": "L'app n'a pas pu vérifier les notifications du lit auprès de Withings. Homey risque donc de ne pas être averti quand quelqu'un se couche ou se lève. L'app réessaie d'elle-même.",
     "not_listening": "Homey n'est pas averti en ce moment quand quelqu'un se couche ou se lève, car le service de notification est injoignable. En général, Internet est coupé, par exemple après une coupure de courant. L'app se reconnecte d'elle-même.",
-    "events_missed": "Homey n'a reçu aucune notification du lit du __from__ au __to__, l'état du lit est donc peut-être faux. Vous pouvez le corriger avec un bouton dans les réglages de l'appareil. Ce message disparaît au prochain événement du lit.",
-    "no_mat": "Le profil Withings avec lequel vous vous êtes connecté n'a pas de tapis de sommeil. Si votre compte comporte plusieurs profils, réparez l'appareil et connectez-vous avec celui auquel le tapis appartient. S'il n'en comporte qu'un, Withings a rattaché le tapis à un profil qu'il n'affiche plus : dans l'app Withings, ouvrez les réglages du tapis et réattribuez-le à votre profil, ou supprimez-le puis ajoutez-le à nouveau, puis réparez l'appareil.",
+    "events_missed": "Homey n'a reçu aucune notification du lit du __from__ au __to__, l'état du lit est donc peut-être faux. Dans les réglages de l'appareil, appuyez sur le bouton qui correspond à l'état actuel du lit, et ce message disparaîtra. Il disparaît aussi au prochain événement du lit.",
+    "no_mat": "Le profil Withings avec lequel vous vous êtes connecté n'a pas de tapis de sommeil. Si votre compte comporte plusieurs profils, ajoutez un nouvel appareil, connectez-vous avec le profil auquel le tapis appartient, puis supprimez cet appareil-ci. S'il n'en comporte qu'un, Withings a rattaché le tapis à un profil qu'il n'affiche plus : dans l'app Withings, ouvrez les réglages du tapis et réattribuez-le à votre profil, ou supprimez-le puis ajoutez-le à nouveau, puis réparez l'appareil.",
     "missing_scope": "Withings n'a pas accordé l'accès aux événements de lit. Réparez l'appareil et acceptez toutes les autorisations demandées."
+  },
+  "notice": {
+    "working": "Interrogation de Withings en cours. Cela prend généralement quelques secondes.",
+    "night": "La nuit la plus récente de Withings a été récupérée, du __from__ au __to__.",
+    "no_night": "Withings n'a aucune nuit terminée pour les deux derniers jours.",
+    "bed_emptied": "L'état était encore « Au lit » et il est maintenant « Hors du lit ». Les Flows avec la carte « Quelqu'un se lève » n'ont pas été lancés.",
+    "night_failed": "La nuit n'a pas pu être récupérée auprès de Withings. L'app réessaiera dans l'heure.",
+    "connected": "Les notifications du lit sont connectées.",
+    "set_in_bed": "Passé à « Au lit ». Les éventuels Flows avec la carte « Quelqu'un se couche » ont été lancés.",
+    "set_out_of_bed": "Passé à « Hors du lit ». Les éventuels Flows avec la carte « Quelqu'un se lève » ont été lancés.",
+    "already_in_bed": "L'état était déjà « Au lit », donc aucun Flow n'a été lancé.",
+    "already_out_of_bed": "L'état était déjà « Hors du lit », donc aucun Flow n'a été lancé."
   },
   "units": {
     "hour": "h",
@@ -99,7 +109,7 @@
     "title": "Reconnexion à Withings",
     "instructions": "Une fenêtre de connexion Withings va s'ouvrir. Connectez-vous avec le même compte que celui utilisé pour ajouter l'appareil, puis accordez de nouveau l'accès.",
     "done": "La connexion a été renouvelée.",
-    "wrong_account": "Il s'agissait d'un autre compte Withings que celui utilisé pour ajouter l'appareil. Connectez-vous avec le même compte, ou ajoutez un nouvel appareil pour l'autre compte.",
+    "wrong_account": "Il s'agissait d'un autre compte Withings ou d'un autre profil que celui utilisé pour ajouter l'appareil. Connectez-vous avec le même compte et choisissez le même profil, ou ajoutez un nouvel appareil pour l'autre.",
     "failed": "La connexion n'a pas abouti. Veuillez réessayer."
   }
 }

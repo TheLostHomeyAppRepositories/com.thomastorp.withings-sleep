@@ -22,16 +22,18 @@ integration: Withings can drop the bed notifications without anything reporting 
 
 ## Highlights
 
-- **Bed in, bed out.** Withings calls Homey when someone gets into or out of bed, so
-  Flows start right away.
+- **Bed in, bed out.** Withings calls Homey when someone gets into or out of bed, and Flows
+  start as soon as the call arrives. Some mats are minutes behind.
 - **Watches its own subscriptions.** The app checks both bed subscriptions on a timer and
   recreates any that have vanished. The state is shown on the device, and a Flow can warn you.
 - **Corrects missed events.** If a scored night has no out-of-bed event, the state is put
   right afterwards and the subscriptions are rebuilt.
 - **Recovers from a power cut.** The app keeps trying until its notifications work again. If
   it may have missed something, the device says so, and two buttons put the bed status right.
-- **Sleep data.** Bedtime, wake-up time, time in bed and the length of the night, with
-  history in Insights.
+- **Asks again on request.** One button in the device settings fetches the newest night and
+  reconnects the notifications, and the device shows how it went.
+- **Sleep data.** Bedtime and wake-up time, and with history in Insights the time in bed, the
+  length of the night and the figures Withings has for it.
 - **13 languages.**
 
 ## Installation
@@ -63,10 +65,20 @@ The times and sleep values shown are sample data.
 | Trigger | The Withings connection needs authorizing again |
 | Condition | Someone is / isn't in bed |
 | Condition | Time in bed is / is not more than |
+| Action | Change the bed status to In bed / Out of bed |
 | Action | Renew the Withings notification subscription |
 
-The subscription triggers are the point: if the callback ever lapses or starts
-dropping deliveries, you get told rather than discovering it weeks later.
+"Change the bed status" does what an event from the mat does, and starts the same Flows.
+With it a button or another sensor can step in where Withings is slow or silent. An event
+from before the card ran does not change the status back, however late it arrives.
+
+Three triggers are there so that you hear about a fault instead of discovering it weeks
+later: one for a sign-in that Withings no longer accepts, which only you can renew, one for
+a subscription that a check finds gone at Withings, and one for a scored night that no
+out-of-bed event arrived for. If Withings still lists the subscriptions but drops both
+events of a night, none of them starts. The app then sees that the mat has reported to
+Withings in the meantime, and rebuilds the subscriptions by itself. "Last bed event" on
+the device shows the time of the last one that came in, as Withings stamped it.
 
 "An out-of-bed event went missing" fires when Withings has scored a night that
 no out-of-bed notification arrived for. The app corrects the state itself at
@@ -75,8 +87,13 @@ morning routine hours late. The trigger exists for the things that must simply
 be true regardless, such as a sleeping flag, and it carries the time Withings
 says you got up along with how late the correction was. The same evidence also
 rebuilds the notification subscriptions at once: Withings will happily list a
-subscription that no longer delivers, so a scored night with no bed-out is the
-only proof that the pipe dropped something.
+subscription that no longer delivers, but a scored night with no bed-out is
+proof that the pipe dropped something. When something newer says that someone is in
+bed, the night is left at that: a power cut at the mat ends a night too.
+
+If nothing has corrected a lost get-up, the device still says "In bed" the next evening.
+Getting into bed after more than twelve hours in it therefore counts as a new night, and
+starts its Flows.
 
 ## How it works
 
@@ -84,8 +101,8 @@ only proof that the pipe dropped something.
 Sleep Analyzer  ──▶  Withings cloud  ──webhook──▶  Homey  ──▶  Flows
 ```
 
-A poll of the sleep series runs alongside as a safety net, and a subscription check runs
-every few hours (configurable per device).
+The subscriptions are checked every six hours. When no bed event has come in for 30 hours, the
+app also asks Withings for live sleep data every minute, which not every mat has.
 
 ### Why bed events go missing
 
@@ -104,13 +121,18 @@ visible instead of silent.
 
 Homey is often up minutes before the internet, and what happens at the bed in the
 meantime is not sent again. The app keeps setting up its webhook until it succeeds:
-every half minute at first, later less often.
+every half minute for ten minutes, and after that at least every five minutes.
 
 If it was without notifications for five minutes or more, the device shows a warning
 with the times, since the bed status may be wrong. The next bed event clears it. So do
 the two buttons under maintenance in the device settings, **Change to "In bed"** and
 **Change to "Out of bed"**. They start the same Flows as the real event and renew the
-subscriptions.
+subscriptions. The wrong one is taken back by pressing the other within ten minutes.
+
+There is no warning when the internet goes while Homey keeps running. The two buttons put
+the status right then too.
+
+After a press the device shows what happened, as a yellow message that goes away by itself.
 
 ## Development
 

@@ -28,6 +28,8 @@ integration: Withings can drop the bed notifications without anything reporting 
   recreates any that have vanished. The state is shown on the device, and a Flow can warn you.
 - **Corrects missed events.** If a scored night has no out-of-bed event, the state is put
   right afterwards and the subscriptions are rebuilt.
+- **Recovers from a power cut.** The app keeps trying until its notifications work again. If
+  it may have missed something, the device says so, and two buttons put the bed status right.
 - **Sleep data.** Bedtime, wake-up time, time in bed and the length of the night, with
   history in Insights.
 - **13 languages.**
@@ -97,6 +99,18 @@ again, with nothing anywhere reporting an error.
 This app verifies both bed subscriptions on a timer and recreates any that have
 vanished, exposing the subscription state as a capability so the failure is
 visible instead of silent.
+
+### After a power cut
+
+Homey is often up minutes before the internet, and what happens at the bed in the
+meantime is not sent again. The app keeps setting up its webhook until it succeeds:
+every half minute at first, later less often.
+
+If it was without notifications for five minutes or more, the device shows a warning
+with the times, since the bed status may be wrong. The next bed event clears it. So do
+the two buttons under maintenance in the device settings, **Change to "In bed"** and
+**Change to "Out of bed"**. They start the same Flows as the real event and renew the
+subscriptions.
 
 ## Development
 

@@ -86,6 +86,8 @@
   "error": {
     "reauthorize": "Hay que volver a autorizar la conexión con Withings. Elimina el dispositivo y vuelve a añadirlo.",
     "subscription_degraded": "Las notificaciones en tiempo real de Withings no funcionan. La presencia en la cama sigue actualizándose, pero con retraso.",
+    "not_listening": "Ahora mismo Homey no se entera de cuándo alguien se acuesta o se levanta, porque no puede conectar con el servicio de notificaciones. Normalmente es porque no hay Internet, por ejemplo tras un corte de luz. La app se vuelve a conectar sola.",
+    "events_missed": "Homey no recibió notificaciones de la cama desde el __from__ hasta el __to__, así que el estado de la cama puede ser incorrecto. Puedes corregirlo en los ajustes del dispositivo, en mantenimiento. Este mensaje desaparece con el siguiente evento de la cama.",
     "no_mat": "El perfil de Withings con el que iniciaste sesión no tiene ningún sensor de sueño. Si tu cuenta tiene varios perfiles, repara el dispositivo e inicia sesión con el perfil al que pertenece el sensor de sueño. Si solo tiene uno, Withings tiene el sensor de sueño asociado a un perfil que ya no muestra: en la app de Withings, abre los ajustes del sensor de sueño y asígnalo a tu perfil, o elimínalo y vuelve a añadirlo, y después repara el dispositivo.",
     "missing_scope": "Withings no concedió acceso a los eventos de la cama. Repara el dispositivo y acepta todos los permisos que solicita."
   },

@@ -51,7 +51,8 @@ test('nothing is both wanted and retired', () => {
 test('every capability the driver lists is defined in the manifest', () => {
   const driver = manifest.drivers.find(d => d.id === 'sleep_analyzer');
 
-  for (const capability of driver.capabilities) {
+  // Homey brings its own definition of a button.
+  for (const capability of driver.capabilities.filter(id => !id.startsWith('button.'))) {
     assert.ok(
       capability in manifest.capabilities,
       `${capability} is on the driver but has no definition`

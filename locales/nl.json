@@ -86,6 +86,8 @@
   "error": {
     "reauthorize": "De verbinding met Withings moet opnieuw worden geautoriseerd. Verwijder het apparaat en voeg het opnieuw toe.",
     "subscription_degraded": "Realtimemeldingen van Withings zijn niet beschikbaar. Aanwezigheid in bed wordt nog steeds bijgewerkt, maar met vertraging.",
+    "not_listening": "Homey krijgt op dit moment geen bericht wanneer iemand in of uit bed stapt, omdat de meldingsdienst niet bereikbaar is. Meestal ligt het internet eruit, bijvoorbeeld na een stroomstoring. De app maakt vanzelf weer verbinding.",
+    "events_missed": "Homey kreeg van __from__ tot __to__ geen bedmeldingen, dus de bedstatus kan onjuist zijn. Je kunt die corrigeren in de apparaatinstellingen, onder onderhoud. Dit bericht verdwijnt bij de volgende bedgebeurtenis.",
     "no_mat": "Het Withings-profiel waarmee je bent ingelogd heeft geen slaapmat. Als je account meerdere profielen heeft, repareer dan het apparaat en log in als het profiel waar de mat bij hoort. Als er maar één profiel is, heeft Withings de mat gekoppeld aan een profiel dat niet meer wordt getoond: open in de Withings-app de instellingen van de mat en wijs hem opnieuw aan jezelf toe, of verwijder hem en voeg hem opnieuw toe, en repareer daarna het apparaat.",
     "missing_scope": "Withings heeft geen toegang gegeven tot bedgebeurtenissen. Repareer het apparaat en accepteer alle gevraagde toestemmingen."
   },

@@ -86,6 +86,8 @@
   "error": {
     "reauthorize": "La connexion à Withings doit être autorisée à nouveau. Supprimez l'appareil, puis ajoutez-le de nouveau.",
     "subscription_degraded": "Les notifications en temps réel de Withings sont interrompues. La présence au lit est toujours mise à jour, mais avec un délai.",
+    "not_listening": "Homey n'est pas averti en ce moment quand quelqu'un se couche ou se lève, car le service de notification est injoignable. En général, Internet est coupé, par exemple après une coupure de courant. L'app se reconnecte d'elle-même.",
+    "events_missed": "Homey n'a reçu aucune notification du lit du __from__ au __to__, l'état du lit est donc peut-être faux. Vous pouvez le corriger dans les réglages de l'appareil, sous Maintenance. Ce message disparaît au prochain événement du lit.",
     "no_mat": "Le profil Withings avec lequel vous vous êtes connecté n'a pas de tapis de sommeil. Si votre compte comporte plusieurs profils, réparez l'appareil et connectez-vous avec celui auquel le tapis appartient. S'il n'en comporte qu'un, Withings a rattaché le tapis à un profil qu'il n'affiche plus : dans l'app Withings, ouvrez les réglages du tapis et réattribuez-le à votre profil, ou supprimez-le puis ajoutez-le à nouveau, puis réparez l'appareil.",
     "missing_scope": "Withings n'a pas accordé l'accès aux événements de lit. Réparez l'appareil et acceptez toutes les autorisations demandées."
   },

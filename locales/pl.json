@@ -86,6 +86,8 @@
   "error": {
     "reauthorize": "Połączenie z Withings trzeba autoryzować ponownie. Usuń urządzenie i dodaj je jeszcze raz.",
     "subscription_degraded": "Powiadomienia z Withings w czasie rzeczywistym nie działają. Obecność w łóżku nadal się aktualizuje, ale z opóźnieniem.",
+    "not_listening": "Homey nie otrzymuje teraz informacji, gdy ktoś kładzie się do łóżka lub z niego wstaje, bo usługa powiadomień jest niedostępna. Zwykle nie działa internet, na przykład po awarii zasilania. Aplikacja połączy się ponownie sama.",
+    "events_missed": "Od __from__ do __to__ Homey nie otrzymywał powiadomień z łóżka, więc stan łóżka może być błędny. Możesz go poprawić w ustawieniach urządzenia, w sekcji konserwacji. Ten komunikat zniknie przy następnym zdarzeniu.",
     "no_mat": "Profil Withings, na który się zalogowano, nie ma maty do snu. Jeśli twoje konto ma kilka profili, napraw urządzenie i zaloguj się na ten, do którego należy mata. Jeśli ma tylko jeden, Withings przypisał matę do profilu, którego już nie pokazuje: w aplikacji Withings otwórz ustawienia maty i przypisz ją do siebie albo usuń ją i dodaj ponownie, a potem napraw urządzenie.",
     "missing_scope": "Withings nie przyznał dostępu do zdarzeń łóżka. Napraw urządzenie i zaakceptuj wszystkie uprawnienia, o które prosi."
   },

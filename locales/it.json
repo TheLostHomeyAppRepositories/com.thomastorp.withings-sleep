@@ -86,6 +86,8 @@
   "error": {
     "reauthorize": "La connessione a Withings deve essere autorizzata di nuovo. Rimuovi il dispositivo e aggiungilo di nuovo.",
     "subscription_degraded": "Le notifiche in tempo reale di Withings non funzionano. La presenza a letto si aggiorna comunque, ma con ritardo.",
+    "not_listening": "In questo momento Homey non viene avvisato quando qualcuno va a letto o si alza, perché il servizio di notifica non è raggiungibile. Di solito manca Internet, per esempio dopo un'interruzione di corrente. L'app si ricollega da sola.",
+    "events_missed": "Homey non ha ricevuto notifiche del letto dal __from__ al __to__, quindi lo stato del letto potrebbe essere errato. Puoi correggerlo nelle impostazioni del dispositivo, alla voce manutenzione. Questo messaggio scompare al prossimo evento del letto.",
     "no_mat": "Il profilo Withings con cui hai effettuato l'accesso non ha alcun materassino per il sonno. Se il tuo account ha più profili, ripara il dispositivo e accedi con quello a cui appartiene il materassino. Se ne ha uno solo, Withings ha il materassino collegato a un profilo che non mostra più: nell'app Withings apri le impostazioni del materassino e riassegnalo al tuo profilo, oppure rimuovilo e aggiungilo di nuovo, poi ripara il dispositivo.",
     "missing_scope": "Withings non ha concesso l'accesso agli eventi del letto. Ripara il dispositivo e accetta tutte le autorizzazioni richieste."
   },

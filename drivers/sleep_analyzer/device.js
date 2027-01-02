@@ -6,6 +6,7 @@ const { SLEEP_METRICS, METRIC_CAPABILITIES } = require('../../lib/sleep-metrics'
 const {
   parseNotification,
   deriveBedState,
+  lastAliveMs,
   shouldAcceptEvent,
   rememberEvent,
   shouldPoll,
@@ -61,6 +62,28 @@ const WEBHOOK_TRUSTED_MS = 30 * 60 * 60 * 1000;
 /** How often to ask Withings whether a newer scored night has appeared. */
 const SUMMARY_SWEEP_MS = 60 * 60 * 1000;
 
+/**
+ * Waits between attempts to set up Homey's webhook, the last one repeating. No
+ * bed event gets here without it. After a power cut Homey is often up minutes
+ * before the internet, so the first ten minutes are spent trying often.
+ */
+const WEBHOOK_RETRY_MS = [...Array(20).fill(30), 60, 120, 300, 600, 1800].map(seconds => seconds * 1000);
+
+/**
+ * The same when it is Withings that does not answer. Every installation shares
+ * one request quota there, so an outage must not set them all hammering.
+ */
+const WITHINGS_RETRY_MS = [60, 120, 300, 600, 1800].map(seconds => seconds * 1000);
+
+/** A plain restart takes two or three minutes and is not worth a message. */
+const GAP_WORTH_TELLING_MS = 5 * 60 * 1000;
+
+/** The buttons under maintenance actions, and the bed status each one sets. */
+const BED_BUTTONS = {
+  'button.set_in_bed': true,
+  'button.set_out_of_bed': false
+};
+
 /** How long a repeating log line may stay silent before it repeats itself. */
 const HEARTBEAT_MS = 15 * 60 * 1000;
 
@@ -76,7 +99,12 @@ class SleepAnalyzerDevice extends Homey.Device {
       onTokens: tokens => this._persistTokens(tokens)
     });
 
+    // A warning outlives a restart of the app, and nothing else would clear one
+    // that no longer applies.
+    await this._showWarning();
+
     await this._addMissingCapabilities();
+    await this._registerBedButtons();
 
     // Known from before an update that added the tile, and rewritten on every
     // start so it follows a change of language or timezone.
@@ -91,6 +119,7 @@ class SleepAnalyzerDevice extends Homey.Device {
       this.log('No previous state timestamp, anchoring duration counters to now.');
     }
 
+    await this._rememberSilence();
     await this._setupWebhook();
     this._startTimers();
     await this._updateDurations();
@@ -186,7 +215,8 @@ class SleepAnalyzerDevice extends Homey.Device {
       ...METRIC_CAPABILITIES,
       'withings_data_fetched',
       'withings_last_bed_event',
-      'withings_bed_trips'
+      'withings_bed_trips',
+      ...Object.keys(BED_BUTTONS)
     ];
 
     // Capabilities dropped from the app stay on devices that already have
@@ -213,6 +243,33 @@ class SleepAnalyzerDevice extends Homey.Device {
       } catch (err) {
         this.error(`Could not add capability ${capability}:`, err);
       }
+    }
+  }
+
+  /**
+   * Homey lists a button under maintenance actions, and keeps it off the device
+   * itself, only when its options say so. A capability added to a device that
+   * already exists is not guaranteed to bring the manifest's options along.
+   */
+  async _registerBedButtons() {
+    const manifest = (this.driver.manifest && this.driver.manifest.capabilitiesOptions) || {};
+
+    for (const [capability, inBed] of Object.entries(BED_BUTTONS)) {
+      if (!this.hasCapability(capability)) continue;
+
+      let options = {};
+      try {
+        options = this.getCapabilityOptions(capability) || {};
+      } catch {
+        // Homey throws when a capability has no options yet.
+      }
+
+      if (options.maintenanceAction !== true && manifest[capability]) {
+        await this.setCapabilityOptions(capability, { ...options, ...manifest[capability] })
+          .catch(err => this.error(`Could not set up ${capability}:`, err.message));
+      }
+
+      this.registerCapabilityListener(capability, () => this._correctBedState(inBed));
     }
   }
 
@@ -275,15 +332,90 @@ class SleepAnalyzerDevice extends Homey.Device {
   }
 
   /**
-   * Set or clear the device warning without assuming the method exists.
+   * Say on the device what is wrong right now. Null once it no longer is.
+   *
+   * @param {?string} message
+   */
+  async _warn(message) {
+    this._fault = message || null;
+    await this._showWarning();
+  }
+
+  /**
+   * Nothing that happened at the bed since the app last ran has been heard.
+   * Called before the counters move on, since they are what tells when that was.
+   * Stored, because an app that starts without internet may be restarted again
+   * before it ever gets to listen.
+   */
+  async _rememberSilence() {
+    if (!this.homey.app.hasWebhookConfig || this.getStoreValue('silentSinceMs')) return;
+
+    const lastAlive = lastAliveMs({
+      stateSinceMs: this.getStoreValue('stateSince'),
+      inBed: this.getCapabilityValue('withings_in_bed'),
+      minutesInBed: this.getCapabilityValue('withings_time_in_bed'),
+      minutesOutOfBed: this.getCapabilityValue('withings_time_out_of_bed')
+    });
+    await this.setStoreValue('silentSinceMs', lastAlive || Date.now()).catch(this.error);
+  }
+
+  /** Without bed notifications for long enough that the bed status is in doubt. */
+  get _silentTooLong() {
+    const since = Number(this.getStoreValue('silentSinceMs')) || Date.now();
+    return Date.now() - since >= GAP_WORTH_TELLING_MS;
+  }
+
+  /**
+   * Bed events are heard from here on. Those from before are never sent again,
+   * so the status can be wrong while everything looks healthy. The device says
+   * so until a bed event or a correction settles it.
+   */
+  async _endSilence() {
+    const since = Number(this.getStoreValue('silentSinceMs')) || null;
+    if (!since) return;
+
+    if (this._silentTooLong) {
+      // A doubt nothing has settled yet only grows wider.
+      const earlier = this.getStoreValue('unheard');
+      const unheard = { fromMs: earlier ? earlier.fromMs : since, toMs: Date.now() };
+      await this.setStoreValue('unheard', unheard).catch(this.error);
+      this.log(`No bed notifications for ${Math.round((Date.now() - since) / 60000)} min, the bed status may be wrong.`);
+    }
+
+    await this.unsetStoreValue('silentSinceMs').catch(this.error);
+  }
+
+  /** The bed status is certain as of now, so a message doubting it has to go. */
+  async _bedStatusKnown() {
+    if (this.getStoreValue('silentSinceMs')) {
+      await this.setStoreValue('silentSinceMs', Date.now()).catch(this.error);
+    }
+    if (!this.getStoreValue('unheard')) return;
+
+    await this.unsetStoreValue('unheard').catch(this.error);
+    await this._showWarning();
+  }
+
+  /** Null unless the bed status is in doubt. */
+  get _doubt() {
+    const unheard = this.getStoreValue('unheard');
+    if (!unheard) return null;
+
+    return this.homey.__('error.events_missed', {
+      from: this._formatMoment(unheard.fromMs),
+      to: this._formatMoment(unheard.toMs)
+    });
+  }
+
+  /**
+   * A fault that is going on comes before a message about one that is over.
    *
    * setWarning and unsetWarning are not on every Homey firmware, and calling a
    * missing method throws synchronously, before any .catch() can attach. That
    * is exactly how a successful repair came to report itself as failed.
-   *
-   * @param {?string} message Null clears the warning.
    */
-  async _warn(message) {
+  async _showWarning() {
+    const message = this._fault || this._doubt;
     const method = message ? 'setWarning' : 'unsetWarning';
     if (typeof this[method] !== 'function') return;
 
@@ -327,6 +459,8 @@ class SleepAnalyzerDevice extends Homey.Device {
       // see subscribeWebhook in app.js for why a per-device registration
       // left all but the newest mat deaf.
       await this.homey.app.subscribeWebhook(this);
+      this._reconnectAttempts = 0;
+      await this._endSilence();
 
       // The URL carries the webhook id and this Homey's id. Neither is a
       // secret on its own, but the app log is not the place for either.
@@ -767,6 +901,8 @@ class SleepAnalyzerDevice extends Homey.Device {
    *   automations hours late, in the middle of the night.
    */
   async _setBedState(inBed, eventMs = Date.now(), { silent = false } = {}) {
+    await this._bedStatusKnown();
+
     const previous = this.getCapabilityValue('withings_in_bed');
     await this.setCapabilityValue('withings_in_bed', inBed).catch(this.error);
 
@@ -838,6 +974,29 @@ class SleepAnalyzerDevice extends Homey.Device {
 
     const trigger = inBed ? this.driver.bedInTrigger : this.driver.bedOutTrigger;
     trigger.trigger(this).catch(err => this.error('Trigger failed:', err));
+  }
+
+  /**
+   * The user says whether the bed is occupied. Until a status left wrong by a
+   * lost event is put right, the next event is no change and starts no Flows.
+   *
+   * Flows do start here, unlike when the app corrects itself in silence:
+   * someone is standing by, and what those Flows should have done is usually
+   * the reason for pressing the button.
+   */
+  async _correctBedState(inBed) {
+    this.log(`Bed status set by hand to ${inBed ? 'in bed' : 'out of bed'}.`);
+
+    // Through the same queue as the deliveries, so that neither starts while
+    // the other is halfway.
+    const corrected = (this._bedEvents || Promise.resolve()).then(() => this._setBedState(inBed));
+    this._bedEvents = corrected.catch(err => this.error('Could not correct the bed status:', err));
+    await corrected;
+
+    // An event never got here, so the subscription listing proves nothing. Not
+    // awaited: the status is what the user is waiting to see.
+    this.renewSubscriptions({ force: true })
+      .catch(err => this.error('Renewal after a correction failed:', err));
   }
 
   /**
@@ -925,8 +1084,19 @@ class SleepAnalyzerDevice extends Homey.Device {
    * official integration subscribes once at pair time and never checks again.
    */
   async renewSubscriptions({ force: requested = false } = {}) {
+    if (this._stopped) return false;
+
+    // Setting up the webhook needs the internet, and the attempt at startup may
+    // have come before the router did. Without this, nothing tried again until
+    // the app was restarted.
+    if (!this.webhookUrl) await this._setupWebhook();
+
     if (!this.webhookUrl) {
       await this.setCapabilityValue('withings_subscription_ok', false).catch(this.error);
+      if (this.homey.app.hasWebhookConfig) {
+        if (this._silentTooLong) await this._warn(this.homey.__('error.not_listening'));
+        this._scheduleReconnect(WEBHOOK_RETRY_MS);
+      }
       return false;
     }
 
@@ -1013,6 +1183,7 @@ class SleepAnalyzerDevice extends Homey.Device {
         this.log(`Withings reports ${profiles.length} subscription(s) for appli ${appli}.`);
       }
 
+      this._cancelReconnect();
       await this.setCapabilityValue('withings_subscription_ok', true).catch(this.error);
       await this._warn(null);
       await this.setAvailable().catch(this.error);
@@ -1044,12 +1215,36 @@ class SleepAnalyzerDevice extends Homey.Device {
         await this.setUnavailable(this.homey.__('error.reauthorize')).catch(this.error);
         this.driver.reauthorizeTrigger.trigger(this).catch(e => this.error('Reauth trigger failed:', e.message));
       } else {
+        // Trying again helps here, unlike with an authorization only the user
+        // can renew. The regular check can be six hours away.
+        this._scheduleReconnect(WITHINGS_RETRY_MS);
         await this._warn(this.homey.__('error.subscription_degraded'));
         await this.setAvailable().catch(this.error);
       }
 
       return false;
     }
+  }
+
+  /** Plans one more attempt, waiting longer as they fail. Never more than one. */
+  _scheduleReconnect(waitsMs) {
+    if (this._stopped || this._reconnectTimer) return;
+
+    const attempt = this._reconnectAttempts || 0;
+    const delayMs = waitsMs[Math.min(attempt, waitsMs.length - 1)];
+    this._reconnectAttempts = attempt + 1;
+    this._logRepeating('reconnect', String(delayMs), `Bed notifications are not active, trying again in ${delayMs / 1000}s.`);
+
+    this._reconnectTimer = this.homey.setTimeout(() => {
+      this._reconnectTimer = null;
+      this.renewSubscriptions().catch(err => this.error('Reconnect failed:', err));
+    }, delayMs);
+  }
+
+  _cancelReconnect() {
+    if (this._reconnectTimer) this.homey.clearTimeout(this._reconnectTimer);
+    this._reconnectTimer = null;
+    this._reconnectAttempts = 0;
   }
 
   async _poll() {
@@ -1220,11 +1415,15 @@ class SleepAnalyzerDevice extends Homey.Device {
   }
 
   async onUninit() {
+    this._stopped = true;
+    this._cancelReconnect();
     this._stopTimers();
     this.homey.app.unsubscribeWebhook(this);
   }
 
   async onDeleted() {
+    this._stopped = true;
+    this._cancelReconnect();
     this._stopTimers();
 
     // Stop listening, but leave the shared webhook to the app: unregistering

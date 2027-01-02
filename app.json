@@ -1,6 +1,6 @@
 {
   "id": "com.thomastorp.withings-sleep",
-  "version": "1.8.11",
+  "version": "1.8.12",
   "compatibility": ">=12.2.0",
   "sdk": 3,
   "platforms": [
@@ -1712,7 +1712,9 @@
         "withings_out_of_bed_count",
         "withings_data_fetched",
         "withings_last_bed_event",
-        "withings_bed_trips"
+        "withings_bed_trips",
+        "button.set_in_bed",
+        "button.set_out_of_bed"
       ],
       "capabilitiesOptions": {
         "withings_in_bed": {
@@ -1777,6 +1779,74 @@
             "pl": "Utracona",
             "ko": "끊김",
             "ar": "مفقود"
+          }
+        },
+        "button.set_in_bed": {
+          "maintenanceAction": true,
+          "uiQuickAction": false,
+          "title": {
+            "en": "Change to \"In bed\"",
+            "no": "Endre til «I sengen»",
+            "nl": "Wijzig naar \"In bed\"",
+            "de": "Auf „Im Bett“ ändern",
+            "fr": "Passer à « Au lit »",
+            "it": "Cambia in \"A letto\"",
+            "sv": "Ändra till ”I sängen”",
+            "es": "Cambiar a «En la cama»",
+            "da": "Skift til \"I seng\"",
+            "ru": "Изменить на «В постели»",
+            "pl": "Zmień na „W łóżku”",
+            "ko": "“침대에 있음”으로 변경",
+            "ar": "التغيير إلى «في السرير»"
+          },
+          "desc": {
+            "en": "Use this when someone is in bed but Homey missed it, for example after a power cut. Starts your Flows with \"Someone gets into bed\" and reconnects the notifications from Withings.",
+            "no": "Bruk denne når noen ligger i sengen uten at Homey har fått det med seg, for eksempel etter et strømbrudd. Starter Flowene dine med «Noen legger seg i sengen» og kobler til varslene fra Withings på nytt.",
+            "nl": "Gebruik dit als er iemand in bed ligt maar Homey dat heeft gemist, bijvoorbeeld na een stroomstoring. Start je Flows met \"Iemand stapt in bed\" en verbindt de meldingen van Withings opnieuw.",
+            "de": "Nutze das, wenn jemand im Bett liegt, Homey es aber nicht mitbekommen hat, zum Beispiel nach einem Stromausfall. Startet deine Flows mit „Jemand legt sich ins Bett“ und verbindet die Benachrichtigungen von Withings neu.",
+            "fr": "À utiliser quand quelqu'un est au lit mais que Homey ne l'a pas remarqué, par exemple après une coupure de courant. Lance vos Flows avec « Quelqu'un se couche » et reconnecte les notifications de Withings.",
+            "it": "Usalo quando qualcuno è a letto ma Homey non se n'è accorto, per esempio dopo un'interruzione di corrente. Avvia i tuoi Flow con \"Qualcuno va a letto\" e ricollega le notifiche di Withings.",
+            "sv": "Använd detta när någon ligger i sängen utan att Homey har märkt det, till exempel efter ett strömavbrott. Startar dina Flows med ”Någon går och lägger sig” och ansluter notiserna från Withings på nytt.",
+            "es": "Úsalo cuando haya alguien en la cama pero Homey no se haya enterado, por ejemplo tras un corte de luz. Inicia tus Flows con «Alguien se acuesta» y vuelve a conectar las notificaciones de Withings.",
+            "da": "Brug den, når nogen ligger i sengen, uden at Homey har opdaget det, for eksempel efter et strømsvigt. Starter dine Flows med \"Nogen går i seng\" og forbinder notifikationerne fra Withings igen.",
+            "ru": "Используйте, когда кто-то лежит в постели, а Homey этого не заметил, например после отключения электричества. Запускает ваши Flow с карточкой «Кто-то ложится в постель» и заново подключает уведомления от Withings.",
+            "pl": "Użyj tego, gdy ktoś leży w łóżku, ale Homey tego nie zauważył, na przykład po awarii zasilania. Uruchamia Twoje Flow z kartą „Ktoś kładzie się do łóżka” i ponownie łączy powiadomienia z Withings.",
+            "ko": "누군가 침대에 있는데 Homey가 알아차리지 못했을 때 사용하세요. 정전 후에 그럴 수 있어요. “누군가 침대에 누웠을 때” 카드를 쓰는 Flow가 시작되고 Withings 알림이 다시 연결돼요.",
+            "ar": "استخدمه عندما يكون شخص ما في السرير دون أن يلاحظ Homey ذلك، مثلاً بعد انقطاع الكهرباء. يشغّل مسارات Flow التي تستخدم «شخص يدخل السرير» ويعيد توصيل إشعارات Withings."
+          }
+        },
+        "button.set_out_of_bed": {
+          "maintenanceAction": true,
+          "uiQuickAction": false,
+          "title": {
+            "en": "Change to \"Out of bed\"",
+            "no": "Endre til «Ute av sengen»",
+            "nl": "Wijzig naar \"Uit bed\"",
+            "de": "Auf „Nicht im Bett“ ändern",
+            "fr": "Passer à « Hors du lit »",
+            "it": "Cambia in \"Fuori dal letto\"",
+            "sv": "Ändra till ”Utanför sängen”",
+            "es": "Cambiar a «Fuera de la cama»",
+            "da": "Skift til \"Ude af sengen\"",
+            "ru": "Изменить на «Вне постели»",
+            "pl": "Zmień na „Poza łóżkiem”",
+            "ko": "“침대 밖”으로 변경",
+            "ar": "التغيير إلى «خارج السرير»"
+          },
+          "desc": {
+            "en": "Use this when the bed is empty but Homey still shows someone in it. Starts your Flows with \"Someone gets out of bed\" and reconnects the notifications from Withings.",
+            "no": "Bruk denne når sengen er tom, men Homey fortsatt viser at noen ligger i den. Starter Flowene dine med «Noen står opp av sengen» og kobler til varslene fra Withings på nytt.",
+            "nl": "Gebruik dit als het bed leeg is maar Homey nog steeds iemand in bed toont. Start je Flows met \"Iemand stapt uit bed\" en verbindt de meldingen van Withings opnieuw.",
+            "de": "Nutze das, wenn das Bett leer ist, Homey aber immer noch jemanden darin anzeigt. Startet deine Flows mit „Jemand steht aus dem Bett auf“ und verbindet die Benachrichtigungen von Withings neu.",
+            "fr": "À utiliser quand le lit est vide mais que Homey y voit encore quelqu'un. Lance vos Flows avec « Quelqu'un se lève » et reconnecte les notifications de Withings.",
+            "it": "Usalo quando il letto è vuoto ma Homey mostra ancora qualcuno a letto. Avvia i tuoi Flow con \"Qualcuno si alza dal letto\" e ricollega le notifiche di Withings.",
+            "sv": "Använd detta när sängen är tom men Homey fortfarande visar att någon ligger i den. Startar dina Flows med ”Någon går upp ur sängen” och ansluter notiserna från Withings på nytt.",
+            "es": "Úsalo cuando la cama esté vacía pero Homey siga mostrando a alguien en ella. Inicia tus Flows con «Alguien se levanta de la cama» y vuelve a conectar las notificaciones de Withings.",
+            "da": "Brug den, når sengen er tom, men Homey stadig viser, at nogen ligger i den. Starter dine Flows med \"Nogen står ud af sengen\" og forbinder notifikationerne fra Withings igen.",
+            "ru": "Используйте, когда кровать пуста, а Homey всё ещё показывает, что в ней кто-то есть. Запускает ваши Flow с карточкой «Кто-то встаёт с постели» и заново подключает уведомления от Withings.",
+            "pl": "Użyj tego, gdy łóżko jest puste, ale Homey nadal pokazuje, że ktoś w nim leży. Uruchamia Twoje Flow z kartą „Ktoś wstaje z łóżka” i ponownie łączy powiadomienia z Withings.",
+            "ko": "침대가 비어 있는데 Homey에는 아직 누군가 있는 것으로 표시될 때 사용하세요. “누군가 침대에서 일어났을 때” 카드를 쓰는 Flow가 시작되고 Withings 알림이 다시 연결돼요.",
+            "ar": "استخدمه عندما يكون السرير فارغًا لكن Homey لا يزال يُظهر وجود شخص فيه. يشغّل مسارات Flow التي تستخدم «شخص ينهض من السرير» ويعيد توصيل إشعارات Withings."
           }
         }
       },
